@@ -1,0 +1,32 @@
+# Woosun Planning (우선기획)
+
+> Woosun Planning is an AI-powered publisher founded in Seoul in 2026 by Kwangwoo Song (송광우, also published as Andy Song). It publishes practical Korean-language books on using AI at work and in daily life, sold in Korean bookstores (Kyobo, Yes24, Aladin, Millie's Library), and Korean-learning books on Amazon in English, Spanish, French, German and Portuguese. Every Korean-learning title comes with free, copy-ready AI prompts on this site.
+
+## Korean-learning books on Amazon
+
+- [Autumn 2026 Korean Daily Life Reader Level 1](https://woosunai.com/en/#korean-daily-life-1): 12 connected stories about a year of everyday Seoul in easy Korean, for adult beginners who can read Hangul. By Kwangwoo Song and Miseon Park; photos by the authors. Kindle https://www.amazon.com/dp/B0HDXJ9LFN · Paperback https://www.amazon.com/dp/B0HT8FY2Q4 (ISBN 9798146976006). Free AI prompts: https://woosunai.com/kdl1/
+- [Coreano de la vida diaria: Lecturas graduadas, Nivel 1](https://woosunai.com/seul1/): Spanish edition of the Daily Life Reader. Kindle https://www.amazon.com/dp/B0H5VY53N5 · Paperback https://www.amazon.com/dp/B0HT8G9HVM (ISBN 9798146980584).
+- [Korean Folktales Graded Reader: Level 1 and Level 2](https://woosunai.com/en/#korean-folktales-2): traditional Korean tales with translation, vocabulary, grammar notes and AI speaking practice; editions in English, Spanish, French, German and Portuguese. Prompts: [English](https://woosunai.com/folktales/), [Español](https://woosunai.com/cuentos/), [Français](https://woosunai.com/contes/), [Português](https://woosunai.com/contos/), [Deutsch](https://woosunai.com/maerchen/)
+- [Learn Korean with AI](https://woosunai.com/en/#learn-korean-with-ai): a native speaker's guide to practising Korean with ChatGPT, Claude and Gemini, and catching their mistakes. By Andy Song; also in Spanish, French and Portuguese.
+- [Build Your Own AI English Coach](https://woosunai.com/en/#build-your-own-ai-english-coach): free AI tools as a daily English coach for speaking, writing and listening. By Andy Song.
+
+## How the AI prompts work
+
+Each book's prompt page has a "Listen First" prompt that turns the voice mode of ChatGPT, Claude or Gemini into a native Seoul reader: the AI reads each story aloud sentence by sentence and waits for the learner to repeat. The books themselves include no audio recordings. "Level 1" and "Level 2" are the books' own levels, not TOPIK or CEFR levels.
+
+## Korean-language books (AI 실용서)
+
+- [AI 시대 1인 기업 성공의 조건](https://woosunai.com/books/one-person-company/)
+- [은퇴하고 AI로 출판사를 차렸습니다](https://woosunai.com/books/retire-ai-publisher/)
+- [공짜 AI로 완성하는 나만의 자유여행](https://woosunai.com/books/ai-free-travel/)
+- [공짜 AI로 나만의 영어 코치 만들기](https://woosunai.com/books/ai-english-coach/)
+- [AI 쓰는 주식 초보가 다르다](https://woosunai.com/books/ai-stock-beginner/)
+- [AI 쓰는 사람만 붙는다](https://woosunai.com/books/ai-users-get-hired/)
+- [All books](https://woosunai.com/books/)
+
+## About
+
+- [Kwangwoo Song (송광우)](https://woosunai.com/about/): grew up in Seoul; about thirty years in business consulting at firms including Samsung SDS, IBM, KPMG and Kearney; founded Woosun Planning. Amazon author page: https://www.amazon.com/stores/author/B0HR7ZDJBC
+- [Books in English](https://woosunai.com/en/)
+- [Notes (읽을거리)](https://woosunai.com/notes/)
+- Contact: kwsong@woosunai.com

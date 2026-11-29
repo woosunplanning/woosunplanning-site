@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://woosunai.com/</loc></url>
-  <url><loc>https://woosunai.com/books/</loc></url>
+  <url><loc>https://woosunai.com/books/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://woosunai.com/books/one-person-company/</loc></url>
   <url><loc>https://woosunai.com/books/retire-ai-publisher/</loc></url>
   <url><loc>https://woosunai.com/books/ai-free-travel/</loc></url>
@@ -10,7 +10,7 @@
   <url><loc>https://woosunai.com/books/ai-users-get-hired/</loc></url>
   <url><loc>https://woosunai.com/about/</loc></url>
   <url><loc>https://woosunai.com/contact/</loc></url>
-  <url><loc>https://woosunai.com/en/</loc></url>
+  <url><loc>https://woosunai.com/en/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://woosunai.com/notes/chatgpt-english-conversation-prompts/</loc></url>
   <url><loc>https://woosunai.com/notes/ai-mock-interview/</loc></url>
   <url><loc>https://woosunai.com/notes/ai-japanese-travel-2weeks/</loc></url>
@@ -25,4 +25,6 @@
   <url><loc>https://woosunai.com/contes/</loc></url>
   <url><loc>https://woosunai.com/contos/</loc></url>
   <url><loc>https://woosunai.com/maerchen/</loc></url>
+  <url><loc>https://woosunai.com/kdl1/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://woosunai.com/seul1/</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>
