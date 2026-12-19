@@ -11,207 +11,454 @@
 <meta property="og:site_name" content="Woosun Planning">
 <meta name="description" content="Copy-ready AI prompts for TOPIK I with AI: listening voice prompts, the Day 0 diagnostic, the mock test and study prompts.">
 <style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5f5d57;--card:#fff;--line:#dcd8cf;--acc:#2f5d8a}
-@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--muted:#a8a59c;--card:#1f1f1d;--line:#34332f;--acc:#8db4dc}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:0 0 4px}.lead{color:var(--muted);margin:0 0 16px}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px}nav a{min-width:52px;text-align:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;color:var(--acc);text-decoration:none;font-size:.9rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px;scroll-margin-top:12px}
-.card:target{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-h2{font-size:1.1rem;margin:0 0 4px}.code{color:var(--acc)}.focus{color:var(--muted);margin:0 0 8px;font-size:.95rem}
-.prompt{white-space:pre-wrap;word-break:break-word;font:inherit;background:transparent;margin:0 0 12px}
-details{margin:0 0 12px}summary{cursor:pointer;color:var(--muted)}
-button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
-h3{font-size:1rem;margin:28px 0 8px}.note{color:var(--muted);font-size:.9rem}
-table.log{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:.85rem}table.log th,table.log td{border:1px solid var(--line);padding:6px;height:30px}
-@media print{body.printlog main>*:not(#log){display:none}body.printlog #log button,body.printlog #log .focus{display:none}body.printlog #log{border:0}}
+:root{--ink:#152846;--blue:#174e98;--red:#b93437;--paper:#fbf8ee;--line:#d6d5ca}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.52 system-ui,sans-serif}
+header,nav,main,footer{width:min(100% - 2rem,49rem);margin:auto}
+header{padding:1.65rem 0 1rem}
+.brand{display:flex;align-items:center;gap:.4rem;font-size:.83rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.brand:before,.brand:after{content:"";width:.82rem;height:.82rem;border-radius:50%;background:var(--red);order:-2}
+.brand:after{order:-1;background:var(--blue);margin-right:.35rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.15rem,7vw,3.5rem);letter-spacing:-.05em;line-height:1.1;margin:.65rem 0}
+p{margin:.55rem 0;color:#384963}
+a{color:var(--blue);text-underline-offset:.19em}
+nav{border-block:1px solid var(--ink);padding:.85rem 0 .4rem}
+nav label{font-weight:700;font-size:.87rem;display:block;min-width:0}
+select,button{font:inherit;font-size:1rem;cursor:pointer;color:var(--ink);border-radius:.45rem;border:1px solid var(--ink);min-height:2.8rem;background:#fff;padding:.52rem .85rem}
+select{width:100%;font-weight:400;margin-top:.25rem;text-overflow:ellipsis;padding-inline:.45rem}
+.links{display:flex;flex-wrap:wrap;gap:0 1.1rem}
+.links a,.up,summary{display:inline-flex;align-items:center;min-height:2.8rem;font-weight:600;font-size:.93rem}
+:focus-visible,article:target{outline:3px solid var(--blue);outline-offset:3px}
+article,section,nav{scroll-margin-top:1rem}
+h2{font-size:1.48rem;letter-spacing:-.035em;line-height:1.25;margin:2rem 0 .6rem}
+h2 span{font-size:.84rem;margin-right:.72rem;color:var(--red);letter-spacing:.04em}
+article{margin:.95rem 0 .5rem;padding:1rem 1rem .5rem;border:1px solid var(--line);border-radius:.8rem;background:#fffefa}
+article p{font-size:.95rem}
+h3{display:flex;align-items:baseline;font-size:1.09rem;gap:.8rem;line-height:1.32}
+h3 a{font-size:.91rem;flex:none;min-width:3.25rem;text-decoration:none;color:var(--blue);font-variant-numeric:tabular-nums}
+h3 a:hover{text-decoration:underline}
+.actions{display:flex;gap:.7rem;align-items:center;margin-top:.82rem}
+button{background:var(--ink);color:white;font-weight:640;font-size:.95rem;flex:none}
+button:hover{background:var(--blue)}
+[role=status]{color:#14534c;font-weight:620;font-size:.88rem}
+summary{cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
+summary:before{content:"+";margin-right:.45rem}
+details[open] summary:before{content:"−"}
+.select{display:block;margin-top:.35rem;background:white;color:var(--blue)}
+.select:hover{color:#fff}
+pre{font:1rem/1.55 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;background:var(--paper);padding:.7rem}
+.note{padding:.7rem .85rem;border-left:3px solid var(--blue);background:#edf2f8}
+.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.scroll{overflow:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.9rem}
+th,td{border:1px solid #667184;padding:.38rem;text-align:center}
+td{height:2.75rem;background:white}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.28rem 1rem;padding:0;list-style:none}
+.codes b{color:var(--blue);display:inline-block;width:1.6rem}
+footer{margin:2rem auto;padding:1rem 0;border-top:1px solid var(--line);font-size:.85rem}
+@media(min-width:42rem){article{padding:1.25rem 1.45rem .65rem}header{padding-top:3rem}h3{font-size:1.25rem}h3 a{min-width:4rem}h2{font-size:1.8rem}nav label{display:flex;align-items:center;gap:1rem}select{margin:0;flex:1;min-width:0}.links{gap:2rem}}
+@page{margin:15mm}
+@media print{header,nav,footer,button,.group,.up,noscript{display:none!important}body{color:black;background:white;font-size:11pt}main{width:100%}h2{margin-top:0}h2:before{content:"TOPIK I with AI  /  ";font-size:12pt}h2 span{display:none}.scroll{overflow:visible}table{min-width:0}td{height:14mm}.codes{grid-template-columns:1fr 1fr}#log{break-inside:avoid}}
+.starts{display:flex;flex-wrap:wrap;gap:.45rem;margin:.95rem 0 .4rem}
+.starts a{display:inline-flex;align-items:center;padding:.56rem .75rem;border-radius:.42rem;text-decoration:none;font-size:.88rem;font-weight:650;border:1px solid var(--line);min-height:44px;background:var(--panel)}
+.starts a:hover{border-color:var(--blue)}.by{font-size:.85rem}
+article p{word-break:keep-all;overflow-wrap:anywhere}h3{overflow-wrap:anywhere}.actions{flex-wrap:wrap}
+article .keyline{border-top:1px solid var(--line);padding-top:.64rem;font-size:.9rem}
+article .how{color:var(--blue);font-size:.87rem;font-weight:550}
+:root{--panel:#fffefa}
+article,select,.select{background:var(--panel)}
+pre{margin:.45rem 0}
+@media(prefers-color-scheme:dark){:root{--ink:#f0f1f6;--blue:#9dc8ff;--paper:#111b2a;--panel:#1c293d;--red:#ffada7;--line:#425370}p,footer{color:#d0ddeb}button,button:hover,.select:hover{color:#162740}.note{background:#243755}[role=status]{color:#a2e4cb}td{background:var(--panel)}}
+@media print{:root{--ink:#111;--blue:#111;--paper:white;--panel:white;--line:#555}p,td,li,.codes b{color:black}td{background:white}#log{max-width:100%}}
 </style>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://woosunai.com/topik1/#webpage","url":"https://woosunai.com/topik1/","name":"TOPIK I with AI — AI Prompts","inLanguage":"en","about":{"@id":"https://woosunai.com/topik1/#book"},"publisher":{"@id":"https://woosunai.com/#org"}},{"@type":"Book","@id":"https://woosunai.com/topik1/#book","name":"TOPIK I with AI","inLanguage":"en","author":[{"@id":"https://woosunai.com/about/#person"},{"@type":"Person","name":"Miseon Park","alternateName":"박미선"}],"publisher":{"@id":"https://woosunai.com/#org"},"about":"Korean language"},{"@type":"Person","@id":"https://woosunai.com/about/#person","name":"Kwangwoo Song","alternateName":["송광우","Andy Song"],"url":"https://woosunai.com/about/"},{"@type":"Organization","@id":"https://woosunai.com/#org","name":"Woosun Planning","alternateName":"우선기획","url":"https://woosunai.com/"}]}</script>
-</head><body><main>
-<h1>TOPIK I with AI</h1>
-<p class="lead">AI prompts for the book by Kwangwoo Song and Miseon Park. Tap a code, then <strong>Copy prompt</strong> and paste it into any AI chat app that understands Korean. For listening prompts, paste first, then switch the same chat to voice mode and say “시작”: typed chat does not speak.</p>
-<p class="note">Do not share personal details in the chat. AI tools can make mistakes; check odd items with P12. This page is not affiliated with NIIED or the TOPIK test.</p>
-<nav aria-label="Prompts"><a href="#vc">VC</a><a href="#d01">D01</a><a href="#c01">C01</a><a href="#m01a">M01-A</a><a href="#m01b">M01-B</a><a href="#m01c">M01-C</a><a href="#l01">L01</a><a href="#l02">L02</a><a href="#l03">L03</a><a href="#l04">L04</a><a href="#l05">L05</a><a href="#l06">L06</a><a href="#l07">L07</a><a href="#l08">L08</a><a href="#l09">L09</a><a href="#p01">P01</a><a href="#p02">P02</a><a href="#p03">P03</a><a href="#p04h">P04-H</a><a href="#p04">P04</a><a href="#p05">P05</a><a href="#p06">P06</a><a href="#p07">P07</a><a href="#p08">P08</a><a href="#p09">P09</a><a href="#p10">P10</a><a href="#p11">P11</a><a href="#p12">P12</a><a href="#p13">P13</a><a href="#p14">P14</a><a href="#b">B</a><a href="#log">LOG</a></nav>
-<h3 id="start">Start here: voice check (Day 0)</h3><p class="note">Do this once before the diagnostic. Paste, wait for “준비됐습니다”, switch the same chat to voice mode and say “시작”. You should hear two lines twice, then four options, with nothing on screen. The answer is ②.</p><section class="card" id="vc"><h2><span class="code">VC</span> Voice check before Day 0</h2><p class="focus">Voice mode. Safe to open: this prompt is not part of the diagnostic.</p><pre class="prompt">When I paste this as a typed message, reply only "준비됐습니다" and wait until I say "시작". Then, speaking only Korean, read the dialogue below exactly twice as a man and a woman, with about 3 seconds of silence between the readings. Never say the pause or the labels 남자 and 여자 aloud and do not show the text on screen. After the second reading, read the four options once, then wait for my answer. When I answer, say only "맞습니다" or "틀렸습니다".
+</head><body>
+<header><div class="brand">TOPIK I with AI</div>
+<h1>Prompt cards</h1>
+<p>Copy a card into your AI chat. Replace the bracketed examples with your own material. Keep personal details and official exam questions out of the chat.</p>
+<p class="by">Kwangwoo Song &amp; Miseon Park · 30-day plan</p>
+<div class="starts"><a href="#vc">Check your voice app</a> <a href="#d01">Day 0 test</a> <a href="#c01">Day 14 check</a> <a href="#m01a">Day 28 mock</a></div>
+<noscript><style>button,.actions,nav label{display:none}</style>JavaScript is off. Open a prompt to copy it manually. Ask a helper to copy test scripts for you.</noscript></header>
+<nav id="menu" aria-label="Card menu"><label>Jump to a card
+<select id="jump"><option value="">Choose one of 32 cards</option><optgroup label="Study & review"><option value="p01">P01 · Write a question set</option><option value="p02">P02 · Read a dialogue aloud</option><option value="p03">P03 · Check your answers</option><option value="p04h">P04-H · Read Hangul</option><option value="p04">P04 · Round 1 · Recall the meaning</option><option value="p05">P05 · Round 2 · Spell the word</option><option value="p06">P06 · Round 3 · Read short dialogues</option><option value="p07">P07 · Practise one grammar point</option><option value="p08">P08 · Mix grammar points</option><option value="p09">P09 · Short texts · 31–48</option><option value="p10">P10 · Longer texts · 49–70</option><option value="p11">P11 · Study book · 1 fresh question</option><option value="p11o">P11o · Official paper · 3 fresh questions</option><option value="p12">P12 · Check a disputed question</option><option value="p13">P13 · Check vocabulary and grammar</option><option value="p14">P14 · Daily mini set</option><option value="b">B · Extend a word list</option></optgroup><optgroup label="Listening practice"><option value="vc">VC · Check voice mode</option><option value="l01">L01 · 1–4 · Answer a question</option><option value="l02">L02 · 5–6 · Choose a natural reply</option><option value="l03">L03 · 7–10 · Identify the place</option><option value="l04">L04 · 11–14 · Find the topic</option><option value="l05">L05 · 15–16 · Picture captions</option><option value="l06">L06 · 17–21 · Match the facts</option><option value="l07">L07 · 22–24 · Identify an opinion</option><option value="l08">L08 · 25–26 · An announcement</option><option value="l09">L09 · 27–30 · A longer conversation</option></optgroup><optgroup label="Book tests"><option value="d01">D01 · Day 0 · Diagnostic</option><option value="c01">C01 · Day 14 · Mini check</option><option value="m01a">M01-A · Mock test · 1–14</option><option value="m01b">M01-B · Mock test · 15–24</option><option value="m01c">M01-C · Mock test · 25–30</option></optgroup><option value="log">LOG · Mistake log</option></select></label>
+<div class="links"><a href="#study">Study</a><a href="#listen">Listening</a><a href="#tests">Tests</a><a href="#log">Mistake log</a></div></nav>
+<main><section id="study" class="group"><span id="text"></span><h2><span>01</span>Study & review</h2><p>Choose a card by its book code. Edit any placeholders in the chat before you send it.</p><article id="p01" tabindex="-1" aria-labelledby="h-p01">
+        <h3 id="h-p01"><a href="#p01">P01</a>Write a question set</h3><p>Set the number once. Use 5 for a normal set, 10 for a longer drill or just the number still needed.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P01">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P01</span></summary>
+        <button class="select" aria-label="Select text for P01">Select text</button>
+        <pre tabindex="0" aria-label="P01 prompt">Write [5] new TOPIK I multiple-choice questions of this type: [e.g. Reading 34–39, choose the word that fits the blank]. Use the requested count throughout. Number the items from 1 to that count. Use only Level 1–2 vocabulary and grammar. Write in Korean only. Give four choices per item. Check that exactly one fits the context and vary its position. Do not give hints or answers. If any responses are missing, ask only for those numbers. Once I have answered every item, mark my answers and explain each one in English.</pre></details></article><article id="p02" tabindex="-1" aria-labelledby="h-p02">
+        <h3 id="h-p02"><a href="#p02">P02</a>Read a dialogue aloud</h3><p>Paste a study script with or without four options, or ask for a new item. Add speaker names to a dialogue. For a script alone, answer in your own words.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P02">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P02</span></summary>
+        <button class="select" aria-label="Select text for P02">Select text</button>
+        <pre tabindex="0" aria-label="P02 prompt">On paste, reply only "준비됐습니다" and wait for "시작". Use my study script exactly as supplied. Only if I request a new item, create a new TOPIK I dialogue with four choices and one correct answer. Speak only Korean. Read the script twice at a slightly slow, natural pace. Pause silently for about 3 seconds between readings. In a dialogue, on both readings say "남자" or "여자" before the first turn and whenever the speaker changes. Pause briefly after each label. Add no labels to a solo line or choices. Do not display or translate the script. Read the choices once after the second reading. If my script has no choices, invent none. Say "답을 말해 보세요" instead. Wait for my answer without hints.
+[Study script with or without choices, or "Create a new item of type ...". No official exam text.]</pre></details></article><article id="p03" tabindex="-1" aria-labelledby="h-p03">
+        <h3 id="h-p03"><a href="#p03">P03</a>Check your answers</h3><p>Include the questions, options, source text, key and your answers. Items marked “review” stay out of the score.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P03">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P03</span></summary>
+        <button class="select" aria-label="Select text for P03">Select text</button>
+        <pre tabindex="0" aria-label="P03 prompt">Check my answers against the key and the evidence. First ask for any missing answers by number and wait. If the key or evidence is missing, the key conflicts with the text, or zero or multiple options fit, mark that item "review" and exclude it from the score. Give the score out of valid items only. For each confirmed error write two English sentences. Quote the clue and explain the correct answer, then suggest a possible reason for my choice. List words or grammar to review.
+[Questions, options and source text] [Key] [My answers]</pre></details></article><article id="p04h" tabindex="-1" aria-labelledby="h-p04h">
+        <h3 id="h-p04h"><a href="#p04h">P04-H</a>Read Hangul</h3><p>Predict the sounds in Roman letters. This checks a written prediction, not recorded speech.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P04-H">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P04-H</span></summary>
+        <button class="select" aria-label="Select text for P04-H">Select text</button>
+        <pre tabindex="0" aria-label="P04-H prompt">Give me 20 two-syllable Korean words for TOPIK I. Include at least 5 with sound changes such as linking, nasalisation (final ㅂ sounds like ㅁ before ㄴ or ㅁ), tense sounds, silent ㅎ or aspiration. Show only Hangul. After I type each reading in Roman letters, check my prediction and show the standard pronunciation in [brackets] if it differs from the spelling. Accept any romanisation that conveys the sounds. You are checking my written prediction, not a recording.</pre></details></article><article id="p04" tabindex="-1" aria-labelledby="h-p04">
+        <h3 id="h-p04"><a href="#p04">P04</a>Round 1 · Recall the meaning</h3><p>Count each word in a pair. Record your first and final scores out of the same total. On Day 7 use the full list for your track.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P04">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P04</span></summary>
+        <button class="select" aria-label="Select text for P04">Select text</button>
+        <pre tabindex="0" aria-label="P04 prompt">Here is my list: [words]. Ask for it if missing. Count each distinct target separately, including both words in pairs such as 앞/뒤. Tell me the total first. Shuffle the list. Show one Korean word at a time. Wait for the English meaning and accept close synonyms. Correct misses and retry only those words once at the end. Report my first score and my final score out of the same original total. A successful retry replaces a miss only in the final score.</pre></details></article><article id="p05" tabindex="-1" aria-labelledby="h-p05">
+        <h3 id="h-p05"><a href="#p05">P05</a>Round 2 · Spell the word</h3><p>Use the same list. A word that sounds right can still be spelled wrong. Check meaning and spelling separately.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P05">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P05</span></summary>
+        <button class="select" aria-label="Select text for P05">Select text</button>
+        <pre tabindex="0" aria-label="P05 prompt">Use the same list: [paste it or refer to Round 1 in this chat]. Ask for it if missing. Give one English meaning at a time. I type the Korean. Score meaning and spelling separately. For a homophone such as 낫 for 낮, ask what I meant before awarding meaning credit. Only the exact target earns spelling credit. Show correct spellings and both scores at the end.</pre></details></article><article id="p06" tabindex="-1" aria-labelledby="h-p06">
+        <h3 id="h-p06"><a href="#p06">P06</a>Round 3 · Read short dialogues</h3><p>Paste the list again in a new chat. Read four topic questions and four place questions on screen.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P06">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P06</span></summary>
+        <button class="select" aria-label="Select text for P06">Select text</button>
+        <pre tabindex="0" aria-label="P06 prompt">Use my words [paste list]. If missing, ask for them and wait. Write 8 Korean text questions, each with a two-line dialogue. For 1–4 ask what the topic is and give four one-word nouns. For 5–8 ask where the speakers are and give four places. Add basic place words if needed. Keep the answer word out of each dialogue. Check that only one option fits the clues. Show text only. Wait for all eight answers before marking.</pre></details></article><article id="p07" tabindex="-1" aria-labelledby="h-p07">
+        <h3 id="h-p07"><a href="#p07">P07</a>Practise one grammar point</h3><p>Use one row and one meaning. Submit all five answers. Flag a doubtful item for review and check it with <a href="#p12">P12</a>.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P07">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P07</span></summary>
+        <button class="select" aria-label="Select text for P07">Select text</button>
+        <pre tabindex="0" aria-label="P07 prompt">Write 5 TOPIK I reading items of type 34–39 using one grammar point [paste one row] in one sense [e.g. reason]. For each, write one or two short Korean sentences with one blank and four real, correctly formed choices. Check that exactly one is natural in context and that the other three are ruled out. Vary the key position. Show only the questions and choices in Korean. Wait for all five answers. Give the key and explain errors in English. If two choices fit, mark the item "review", exclude it and offer a fresh item without its key.</pre></details></article><article id="p08" tabindex="-1" aria-labelledby="h-p08">
+        <h3 id="h-p08"><a href="#p08">P08</a>Mix grammar points</h3><p>Use 1–10 grammar rows with examples per batch. Answer all ten items. Check that each row appears. Retry each mistake with a fresh item.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P08">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P08</span></summary>
+        <button class="select" aria-label="Select text for P08">Select text</button>
+        <pre tabindex="0" aria-label="P08 prompt">Use [1–10 grammar rows with examples]. If none or more than 10, ask me for 1–10 rows and stop. Make 10 mixed TOPIK I gap questions in Korean. Test each row at least once. Use one or two short sentences, one blank and four real choices per item. Check that exactly one fits the grammar and context. Vary its position. Wait for all 10 answers. Give the key, explain mistakes in English and write one new item per mistake without its answer.</pre></details></article><article id="p09" tabindex="-1" aria-labelledby="h-p09">
+        <h3 id="h-p09"><a href="#p09">P09</a>Short texts · 31–48</h3><p>Three items per type. If time runs out, enter the item number and “skip”. A skip receives no credit.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P09">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P09</span></summary>
+        <button class="select" aria-label="Select text for P09">Select text</button>
+        <pre tabindex="0" aria-label="P09 prompt">Write 15 TOPIK I reading items, three per type in this order: 31–33, 34–39, 40–42, 43–45 and 46–48. Number them 1–15. Use Level 1–2 Korean with formal written endings. Allow 해요 style in personal messages. Keep short passages to 2–4 sentences. For 40–42 use notices or messages, ask which statement is NOT true and check all numbers, times and prices. Give four options with exactly one correct answer per item. Show only Korean questions, texts and options. Wait for 15 numbered responses. Accept "skip" as a completed response with no credit. Ask only for missing numbers. Then give the key, show skips separately from wrong answers and explain both in English.</pre></details></article><article id="p10" tabindex="-1" aria-labelledby="h-p10">
+        <h3 id="h-p10"><a href="#p10">P10</a>Longer texts · 49–70</h3><p>Day 19 covers 1–6. Return to this chat and type <strong>Day 20</strong> for 7–10. Type <strong>Extra</strong> for two more passage pairs after those four answers.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P10">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P10</span></summary>
+        <button class="select" aria-label="Select text for P10">Select text</button>
+        <pre tabindex="0" aria-label="P10 prompt">Make a two-day TOPIK I reading set in Level 1–2 Korean with formal written endings. Give four choices per question with exactly one correct answer. On Day 19 show only 1–6. Write three 5–7 sentence passages with two questions each: fill blank ㉠ with a connector or word, then choose the matching statement. Wait for six answers. Mark only 1–6 and explain mistakes in English. Then stop.
+When I type "Day 20", give only 7–10. For 7 and 8, order four sentences 가–라. Start each option with one of two plausible first sentences. For 9, insert a boxed sentence at one of four positions ㉠–㉣. For 10, ask why the writer wrote a short notice or email. End choices in -(으)려고. Wait for all four answers before marking and explaining errors in English. In each block, request missing numbers without hints. Only on "Extra" give two fresh passage pairs like 1–6, numbered 1–4, and wait for all four answers before marking.</pre></details></article><article id="p11" tabindex="-1" aria-labelledby="h-p11">
+        <h3 id="h-p11"><a href="#p11">P11</a>Study book · 1 fresh question</h3><p>Use a book item with all four choices, the source text, the key and your answer. For an official test, go to <a href="#p11o">P11o</a>.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P11">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P11</span></summary>
+        <button class="select" aria-label="Select text for P11">Select text</button>
+        <pre tabindex="0" aria-label="P11 prompt">Use my study book item below. For an official exam, stop and direct me to P11o. If the key seems wrong or ambiguous, flag it and stop. Explain my mistake in two English sentences. Write one new Korean question of the same type and level with four choices. Wait for my answer before giving the key.
+[Question, choices and script or passage] [Book key] [My answer]</pre></details></article><article id="p11o" tabindex="-1" aria-labelledby="h-p11o">
+        <h3 id="h-p11o"><a href="#p11o">P11o</a>Official paper · 3 fresh questions</h3><p>Give only your own summary of the question type and your mistake. Do not paste an official question, script, passage or image. Answer all three new questions before checking.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P11o">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P11o</span></summary>
+        <button class="select" aria-label="Select text for P11o">Select text</button>
+        <pre tabindex="0" aria-label="P11o prompt">Use only my own summary of an official exam mistake. Never request or reproduce the original item. Type [e.g. Reading 46–48]. My mistake [e.g. I chose a detail]. Write three new Korean questions of this type with four choices each. Wait for all three answers before giving the key and explaining in English.</pre></details></article><article id="p12" tabindex="-1" aria-labelledby="h-p12">
+        <h3 id="h-p12"><a href="#p12">P12</a>Check a disputed question</h3><p>Use a second AI to check a study item. Include all four options and the evidence. Leave ambiguous items unscored.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P12">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P12</span></summary>
+        <button class="select" aria-label="Select text for P12">Select text</button>
+        <pre tabindex="0" aria-label="P12 prompt">Check my own or my study book's TOPIK I item. Assess each choice in English and quote the evidence. Flag unnatural Korean. If any choice or necessary evidence is missing, or no single answer is defensible, mark "review" without guessing. Never ask for official exam text.
+[Question, all four choices and passage or script. For pictures, describe all four scenes.]</pre></details></article><article id="p13" tabindex="-1" aria-labelledby="h-p13">
+        <h3 id="h-p13"><a href="#p13">P13</a>Check vocabulary and grammar</h3><p>Paste actual word rows from Chapter 3 and grammar rows from Chapter 4. Appendix C is an index. A missing entry has no confirmed level.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P13">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P13</span></summary>
+        <button class="select" aria-label="Select text for P13">Select text</button>
+        <pre tabindex="0" aria-label="P13 prompt">Compare my text with the actual rows below. Mark words and grammar outside my lists "level unverified", never automatically above Level 2. If the rows are missing, ask for them and wait. Suggest simpler Level 1–2 alternatives only when sure they preserve meaning, politeness and the correct answer.
+[Text] [Chapter 3 word rows] [Chapter 4 grammar rows]</pre></details></article><article id="p14" tabindex="-1" aria-labelledby="h-p14">
+        <h3 id="h-p14"><a href="#p14">P14</a>Daily mini set</h3><p>Days 1–7 use listening 1–4 or 11–14 and reading 31–33 or 34–39. Days 8–14 use listening 7–10 or 17–21 and reading 34–39 or 40–42. Set the counts for your plan. When you hear 읽기, switch to text and type <strong lang="ko">읽기</strong>.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt P14">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for P14</span></summary>
+        <button class="select" aria-label="Select text for P14">Select text</button>
+        <pre tabindex="0" aria-label="P14 prompt">Give me a TOPIK I mini set using only Level 1–2 words: [2] listening items of type [1–4 / 7–10 / 11–14 / 17–21] and [2] reading items of type [31–33 / 34–39 / 40–42].
+Number all items consecutively from 1, listening first. Use my words or grammar [paste list]. Give each item four options with one correct answer. On paste, reply only "준비됐습니다" and wait for "시작". Speak Korean. Say each number and read the listening text twice with about 3 seconds of silence between readings. For 1–4 use one speaker without a label. In dialogues say "남자" or "여자" at the first turn and each speaker change on both readings, pausing briefly. Read the options once without added labels. Hide the text. Wait for my answer to each item. Give no hints or feedback.
+After my last listening answer, say only "읽기" and stop. Wait until I TYPE "읽기". Then show the reading items and options in Korean as text. For 40–42 ask which statement is NOT true. Accept numbered answers and request only missing ones. After all answers are in, mark the set and explain errors in English.</pre></details></article><article id="b" tabindex="-1" aria-labelledby="h-b">
+        <h3 id="h-b"><a href="#b">B</a>Extend a word list</h3><p>Ask only for the words still needed. If your goal is five and you have three, replace 10 with 2.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt B">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for B</span></summary>
+        <button class="select" aria-label="Select text for B">Select text</button>
+        <pre tabindex="0" aria-label="B prompt">Here is my TOPIK I word list on [topic]: [paste list]. Add [10] more words on the same topic for Level 1–2 learners. Use a table with each word, its English meaning and one short example sentence. Exclude repeats, conjugated forms and near-synonyms. Mark uncertain levels with (?).</pre></details></article><a class="up" href="#menu">Back to menu ↑</a></section><section id="listen" class="group"><span id="listening"></span><h2><span>02</span>Listening practice</h2><p>Paste as text. Wait for <strong lang="ko">준비됐습니다</strong>, switch the same chat to voice and say <strong lang="ko">시작</strong> (start). In a dialogue, listen for 남자 or 여자 on both readings, even with one voice. There are no speaker labels for solo items. Say <strong lang="ko">다음</strong> for the next item after answering. For L01–L09, ask for <span lang="ko">채점</span> to check your answers or <span lang="ko">스크립트</span> for the script.</p><p class="note">This page contains no audio. Voice apps can show transcripts, use one voice or vary the pause. If the app skips lines or cannot wait, use Appendix D with a helper. Use official audio to check the pace.</p><span id="start"></span><article id="vc" tabindex="-1" aria-labelledby="h-vc">
+        <h3 id="h-vc"><a href="#vc">VC</a>Check voice mode</h3><p>Try this before Day 0. Listen for 남자 and 여자 both times, then four options once. Your app should wait for your answer.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt VC">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for VC</span></summary>
+        <button class="select" aria-label="Select text for VC">Select text</button>
+        <pre tabindex="0" aria-label="VC prompt">On paste, reply only "준비됐습니다" and wait for "시작". Speak Korean. Read the dialogue twice with about 3 seconds of silence between readings. Both times say "남자" and pause briefly before his line, then say "여자" and pause briefly before hers. Do not display the script. Read the four options once without extra labels. Wait for my choice of destination. Only then say "맞습니다" or "틀렸습니다".
 남자: 어디에 가요?
-여자: 우체국에 가요. 편지를 보내요. Options: ① 은행 ② 우체국 ③ 식당 ④ 학교</pre><button type="button" class="copy">Copy prompt</button></section><h3 id="tests">Test prompts: Day 0, Day 14 and the Day 28 mock test</h3><p class="note">These prompts contain the listening scripts. <strong>Do not open them.</strong> Tap Copy prompt and paste it into your AI app as a typed message. When the AI answers “준비됐습니다”, switch <strong>the same chat</strong> to voice mode (in Gemini, tap Live; in ChatGPT and Claude, tap the voice button) and say “시작”. Mark your answers from the options printed in the book and say “다음” for the next item.</p><section class="card" id="d01"><h2><span class="code">D01</span> Day 0 diagnostic</h2><p class="focus">Voice mode. Options are in your book. Copy without opening.</p><details><summary>Show the prompt (contains the listening scripts)</summary><pre class="prompt">You are the voice of a TOPIK I listening test recording. Speak only Korean. The questions and options for every item are printed in my book, so never read, invent or show options, answers or scripts. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. When I say "시작", begin with the first item listed below, which may not be item 1. Use only the scripts below and stop after the last one; if I then say "다음", say only "이 세션이 끝났습니다." A script headed with two numbers (for example 25–26) is one recording: play it as one unit and wait for both answers.
-For every item or recording below:
-1. Say the item number in Korean (for example "일 번"). For a recording with two questions, say both numbers ("이십오 번과 이십육 번").
-2. Read the script exactly as written, twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)". Do not say the labels 남자 and 여자 aloud; show who is speaking with two clearly different voices. Use standard Seoul pronunciation.
-3. Say "답을 고르십시오." and stop. Wait silently until I say "다음".
-Do not comment on my answers. If I say "Start from item [number]", begin with the whole recording that contains that item, and keep the answers I have already given.
+여자: 우체국에 가요. 편지를 보내요.
+Options: ① 은행 ② 우체국 ③ 식당 ④ 학교</pre></details></article><article id="l01" tabindex="-1" aria-labelledby="h-l01">
+        <h3 id="h-l01"><a href="#l01">L01</a>1–4 · Answer a question</h3><p>Day 22 · 10 new questions, one at a time. The range 1–4 is the test type. The examples in the book will not play. One speaker asks a question twice. First two are yes/no, next two ask for a detail. Hear four replies once.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p><p>After answering, say 스크립트 for the script, 채점 to check or 다음 to continue.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt L01">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for L01</span></summary>
+        <button class="select" aria-label="Select text for L01">Select text</button>
+        <pre tabindex="0" aria-label="L01 prompt">Make new TOPIK I practice items, not copies of book examples. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin at 1. Use Level 1–2 Korean, standard Seoul pronunciation and natural pacing. Use polite -아요/어요 in conversation and formal -ㅂ니다/습니다 for announcements. Say numbers, times and prices naturally in Korean. Follow the specific task below. Check there is just one natural answer among four choices for each question.
+Give one item at a time. Say its number. Read the listening text exactly twice, with about 3 seconds of silence between readings. Never say stage directions. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and at every speaker change. Pause briefly after the label. Do not label a solo speaker, announcement, number or choice. Read the four choices once after the second reading, except for the caption task. Stop and wait for my answer.
+For a pair, use two consecutive numbers. Say both numbered questions first. Read the shared text twice, then each numbered set of four choices once. Wait for both answers. If I give just one, ask only for the missing number. Do not grade a partial pair.
+Do not display the listening text or give hints. After I answer, "스크립트" shows the script without the key. Only "채점" releases the key for completed items and explains them briefly in English. Continue only on "다음" after my answer or both answers. Keep numbering in sequence.
 
-Items 1–5 (start at 1, stop after 5):
+One speaker asks one short question. Give four possible replies. Items 1–2 are yes/no, including a negative question. For 3–4 use 언제, 어디, 누구, 뭐 or 몇. Then mix both types.</pre></details><p class="keyline"><a href="#listen">Voice guide</a> · <a href="#menu">All cards</a></p></article><article id="l02" tabindex="-1" aria-labelledby="h-l02">
+        <h3 id="h-l02"><a href="#l02">L02</a>5–6 · Choose a natural reply</h3><p>Day 22 · 10 items. Hear a single expression twice without a speaker label. Choose the one natural next line.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p><p>After answering, say 스크립트 for the script, 채점 to check or 다음 to continue.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt L02">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for L02</span></summary>
+        <button class="select" aria-label="Select text for L02">Select text</button>
+        <pre tabindex="0" aria-label="L02 prompt">Make new TOPIK I practice items, not copies of book examples. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin at 1. Use Level 1–2 Korean, standard Seoul pronunciation and natural pacing. Use polite -아요/어요 in conversation and formal -ㅂ니다/습니다 for announcements. Say numbers, times and prices naturally in Korean. Follow the specific task below. Check there is just one natural answer among four choices for each question.
+Give one item at a time. Say its number. Read the listening text exactly twice, with about 3 seconds of silence between readings. Never say stage directions. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and at every speaker change. Pause briefly after the label. Do not label a solo speaker, announcement, number or choice. Read the four choices once after the second reading, except for the caption task. Stop and wait for my answer.
+For a pair, use two consecutive numbers. Say both numbered questions first. Read the shared text twice, then each numbered set of four choices once. Wait for both answers. If I give just one, ask only for the missing number. Do not grade a partial pair.
+Do not display the listening text or give hints. After I answer, "스크립트" shows the script without the key. Only "채점" releases the key for completed items and explains them briefly in English. Continue only on "다음" after my answer or both answers. Keep numbering in sequence.
 
+One speaker says a greeting, thanks, apology or other set phrase. Make the situation clear. Of four next lines only one may fit. Avoid equivalent replies.</pre></details><p class="keyline"><a href="#listen">Voice guide</a> · <a href="#menu">All cards</a></p></article><article id="l03" tabindex="-1" aria-labelledby="h-l03">
+        <h3 id="h-l03"><a href="#l03">L03</a>7–10 · Identify the place</h3><p>Day 23 · 10 items. Listen for two clues that point to the same place.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p><p>After answering, say 스크립트 for the script, 채점 to check or 다음 to continue.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt L03">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for L03</span></summary>
+        <button class="select" aria-label="Select text for L03">Select text</button>
+        <pre tabindex="0" aria-label="L03 prompt">Make new TOPIK I practice items, not copies of book examples. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin at 1. Use Level 1–2 Korean, standard Seoul pronunciation and natural pacing. Use polite -아요/어요 in conversation and formal -ㅂ니다/습니다 for announcements. Say numbers, times and prices naturally in Korean. Follow the specific task below. Check there is just one natural answer among four choices for each question.
+Give one item at a time. Say its number. Read the listening text exactly twice, with about 3 seconds of silence between readings. Never say stage directions. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and at every speaker change. Pause briefly after the label. Do not label a solo speaker, announcement, number or choice. Read the four choices once after the second reading, except for the caption task. Stop and wait for my answer.
+For a pair, use two consecutive numbers. Say both numbered questions first. Read the shared text twice, then each numbered set of four choices once. Wait for both answers. If I give just one, ask only for the missing number. Do not grade a partial pair.
+Do not display the listening text or give hints. After I answer, "스크립트" shows the script without the key. Only "채점" releases the key for completed items and explains them briefly in English. Continue only on "다음" after my answer or both answers. Keep numbering in sequence.
+
+Make a two-line dialogue with two complementary clues to one place. Never name it. Give four distinct places. Only one fits both clues.</pre></details><p class="keyline"><a href="#listen">Voice guide</a> · <a href="#menu">All cards</a></p></article><article id="l04" tabindex="-1" aria-labelledby="h-l04">
+        <h3 id="h-l04"><a href="#l04">L04</a>11–14 · Find the topic</h3><p>Day 23 · 10 items. Listen for the main topic, then choose one noun.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p><p>After answering, say 스크립트 for the script, 채점 to check or 다음 to continue.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt L04">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for L04</span></summary>
+        <button class="select" aria-label="Select text for L04">Select text</button>
+        <pre tabindex="0" aria-label="L04 prompt">Make new TOPIK I practice items, not copies of book examples. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin at 1. Use Level 1–2 Korean, standard Seoul pronunciation and natural pacing. Use polite -아요/어요 in conversation and formal -ㅂ니다/습니다 for announcements. Say numbers, times and prices naturally in Korean. Follow the specific task below. Check there is just one natural answer among four choices for each question.
+Give one item at a time. Say its number. Read the listening text exactly twice, with about 3 seconds of silence between readings. Never say stage directions. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and at every speaker change. Pause briefly after the label. Do not label a solo speaker, announcement, number or choice. Read the four choices once after the second reading, except for the caption task. Stop and wait for my answer.
+For a pair, use two consecutive numbers. Say both numbered questions first. Read the shared text twice, then each numbered set of four choices once. Wait for both answers. If I give just one, ask only for the missing number. Do not grade a partial pair.
+Do not display the listening text or give hints. After I answer, "스크립트" shows the script without the key. Only "채점" releases the key for completed items and explains them briefly in English. Continue only on "다음" after my answer or both answers. Keep numbering in sequence.
+
+Make a two-line dialogue about one everyday topic. Do not say the answer word. Offer four distinct single nouns. Only one names the main topic.</pre></details><p class="keyline"><a href="#listen">Voice guide</a> · <a href="#menu">All cards</a></p></article><article id="l05" tabindex="-1" aria-labelledby="h-l05">
+        <h3 id="h-l05"><a href="#l05">L05</a>15–16 · Picture captions</h3><p>Day 23 · 6 items. After 시작, read all four captions on screen. Say <strong lang="ko">준비</strong> when ready. Hear the dialogue twice, then choose a caption. The captions are silent.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p><p>After answering, say 스크립트 for the script, 채점 to check or 다음 to continue.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt L05">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for L05</span></summary>
+        <button class="select" aria-label="Select text for L05">Select text</button>
+        <pre tabindex="0" aria-label="L05 prompt">Make new TOPIK I practice items, not copies of book examples. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin at 1. Use Level 1–2 Korean, standard Seoul pronunciation and natural pacing. Use polite -아요/어요 in conversation and formal -ㅂ니다/습니다 for announcements. Say numbers, times and prices naturally in Korean. Follow the specific task below. Check there is just one natural answer among four choices for each question.
+Give one item at a time. Say its number. Read the listening text exactly twice, with about 3 seconds of silence between readings. Never say stage directions. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and at every speaker change. Pause briefly after the label. Do not label a solo speaker, announcement, number or choice. Read the four choices once after the second reading, except for the caption task. Stop and wait for my answer.
+For a pair, use two consecutive numbers. Say both numbered questions first. Read the shared text twice, then each numbered set of four choices once. Wait for both answers. If I give just one, ask only for the missing number. Do not grade a partial pair.
+Do not display the listening text or give hints. After I answer, "스크립트" shows the script without the key. Only "채점" releases the key for completed items and explains them briefly in English. Continue only on "다음" after my answer or both answers. Keep numbering in sequence.
+
+Instead of spoken choices, first show four numbered English captions of at most 8 words each. Vary who, where or what. Never read them aloud. Wait for "준비" each time. Only then read a two-line dialogue twice. Just one caption fits. Say "답을 고르십시오" and wait.</pre></details><p class="keyline"><a href="#listen">Voice guide</a> · <a href="#menu">All cards</a></p></article><article id="l06" tabindex="-1" aria-labelledby="h-l06">
+        <h3 id="h-l06"><a href="#l06">L06</a>17–21 · Match the facts</h3><p>Day 24 · 10 items. Track who did what and when. Then do one fresh item on each of L01–L06.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p><p>After answering, say 스크립트 for the script, 채점 to check or 다음 to continue.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt L06">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for L06</span></summary>
+        <button class="select" aria-label="Select text for L06">Select text</button>
+        <pre tabindex="0" aria-label="L06 prompt">Make new TOPIK I practice items, not copies of book examples. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin at 1. Use Level 1–2 Korean, standard Seoul pronunciation and natural pacing. Use polite -아요/어요 in conversation and formal -ㅂ니다/습니다 for announcements. Say numbers, times and prices naturally in Korean. Follow the specific task below. Check there is just one natural answer among four choices for each question.
+Give one item at a time. Say its number. Read the listening text exactly twice, with about 3 seconds of silence between readings. Never say stage directions. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and at every speaker change. Pause briefly after the label. Do not label a solo speaker, announcement, number or choice. Read the four choices once after the second reading, except for the caption task. Stop and wait for my answer.
+For a pair, use two consecutive numbers. Say both numbered questions first. Read the shared text twice, then each numbered set of four choices once. Wait for both answers. If I give just one, ask only for the missing number. Do not grade a partial pair.
+Do not display the listening text or give hints. After I answer, "스크립트" shows the script without the key. Only "채점" releases the key for completed items and explains them briefly in English. Continue only on "다음" after my answer or both answers. Keep numbering in sequence.
+
+Use a 4–6 turn dialogue about a past event and a plan. Give four statements. Each wrong one changes the person, time or action.</pre></details><p class="keyline"><a href="#listen">Voice guide</a> · <a href="#menu">All cards</a></p></article><article id="l07" tabindex="-1" aria-labelledby="h-l07">
+        <h3 id="h-l07"><a href="#l07">L07</a>22–24 · Identify an opinion</h3><p>Day 25 · 15 items. Note the woman’s main idea silently or on paper. Say only the answer number.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p><p>After answering, say 스크립트 for the script, 채점 to check or 다음 to continue.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt L07">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for L07</span></summary>
+        <button class="select" aria-label="Select text for L07">Select text</button>
+        <pre tabindex="0" aria-label="L07 prompt">Make new TOPIK I practice items, not copies of book examples. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin at 1. Use Level 1–2 Korean, standard Seoul pronunciation and natural pacing. Use polite -아요/어요 in conversation and formal -ㅂ니다/습니다 for announcements. Say numbers, times and prices naturally in Korean. Follow the specific task below. Check there is just one natural answer among four choices for each question.
+Give one item at a time. Say its number. Read the listening text exactly twice, with about 3 seconds of silence between readings. Never say stage directions. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and at every speaker change. Pause briefly after the label. Do not label a solo speaker, announcement, number or choice. Read the four choices once after the second reading, except for the caption task. Stop and wait for my answer.
+For a pair, use two consecutive numbers. Say both numbered questions first. Read the shared text twice, then each numbered set of four choices once. Wait for both answers. If I give just one, ask only for the missing number. Do not grade a partial pair.
+Do not display the listening text or give hints. After I answer, "스크립트" shows the script without the key. Only "채점" releases the key for completed items and explains them briefly in English. Continue only on "다음" after my answer or both answers. Keep numbering in sequence.
+
+Use four turns ending with the woman's view. Give four statements. Only one expresses her main point. Keep the man's concern distinct. Take only my choice number.</pre></details><p class="keyline"><a href="#listen">Voice guide</a> · <a href="#menu">All cards</a></p></article><article id="l08" tabindex="-1" aria-labelledby="h-l08">
+        <h3 id="h-l08"><a href="#l08">L08</a>25–26 · An announcement</h3><p>Day 26 · 4 pairs (8 questions). Hear both questions, then one announcement twice without speaker labels, then two sets of choices once each. Give both answers.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p><p>After answering, say 스크립트 for the script, 채점 to check or 다음 to continue.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt L08">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for L08</span></summary>
+        <button class="select" aria-label="Select text for L08">Select text</button>
+        <pre tabindex="0" aria-label="L08 prompt">Make new TOPIK I practice items, not copies of book examples. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin at 1. Use Level 1–2 Korean, standard Seoul pronunciation and natural pacing. Use polite -아요/어요 in conversation and formal -ㅂ니다/습니다 for announcements. Say numbers, times and prices naturally in Korean. Follow the specific task below. Check there is just one natural answer among four choices for each question.
+Give one item at a time. Say its number. Read the listening text exactly twice, with about 3 seconds of silence between readings. Never say stage directions. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and at every speaker change. Pause briefly after the label. Do not label a solo speaker, announcement, number or choice. Read the four choices once after the second reading, except for the caption task. Stop and wait for my answer.
+For a pair, use two consecutive numbers. Say both numbered questions first. Read the shared text twice, then each numbered set of four choices once. Wait for both answers. If I give just one, ask only for the missing number. Do not grade a partial pair.
+Do not display the listening text or give hints. After I answer, "스크립트" shows the script without the key. Only "채점" releases the key for completed items and explains them briefly in English. Continue only on "다음" after my answer or both answers. Keep numbering in sequence.
+
+Make a pair about a solo public announcement of 4–5 sentences. Ask its purpose and which statement matches. Use different clues for each answer.</pre></details><p class="keyline"><a href="#listen">Voice guide</a> · <a href="#menu">All cards</a></p></article><article id="l09" tabindex="-1" aria-labelledby="h-l09">
+        <h3 id="h-l09"><a href="#l09">L09</a>27–30 · A longer conversation</h3><p>Day 26 · 4 pairs (8 questions). Hear both questions, a dialogue twice with speaker labels and both sets of choices once. Give both answers.</p><p class="how">Paste as text → wait for 준비됐습니다 → switch to voice → say 시작.</p><p>After answering, say 스크립트 for the script, 채점 to check or 다음 to continue.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt L09">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>View prompt<span class="sr"> for L09</span></summary>
+        <button class="select" aria-label="Select text for L09">Select text</button>
+        <pre tabindex="0" aria-label="L09 prompt">Make new TOPIK I practice items, not copies of book examples. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin at 1. Use Level 1–2 Korean, standard Seoul pronunciation and natural pacing. Use polite -아요/어요 in conversation and formal -ㅂ니다/습니다 for announcements. Say numbers, times and prices naturally in Korean. Follow the specific task below. Check there is just one natural answer among four choices for each question.
+Give one item at a time. Say its number. Read the listening text exactly twice, with about 3 seconds of silence between readings. Never say stage directions. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and at every speaker change. Pause briefly after the label. Do not label a solo speaker, announcement, number or choice. Read the four choices once after the second reading, except for the caption task. Stop and wait for my answer.
+For a pair, use two consecutive numbers. Say both numbered questions first. Read the shared text twice, then each numbered set of four choices once. Wait for both answers. If I give just one, ask only for the missing number. Do not grade a partial pair.
+Do not display the listening text or give hints. After I answer, "스크립트" shows the script without the key. Only "채점" releases the key for completed items and explains them briefly in English. Continue only on "다음" after my answer or both answers. Keep numbering in sequence.
+
+Make a pair about a 6–8 turn dialogue or interview. Ask the topic or motive, then which statement matches. Use different clues for each answer.</pre></details><p class="keyline"><a href="#listen">Voice guide</a> · <a href="#menu">All cards</a></p></article><a class="up" href="#menu">Back to menu ↑</a></section><section id="tests" class="group"><h2><span>03</span>Book tests</h2><p>Copy without opening the script. Follow the <a href="#listen">voice steps</a>. Keep the chat screen out of sight. Use the questions and choices in your book. Mark answers on paper, then say <span lang="ko">다음</span>. If interrupted, copy the same card and add <strong>Start from item 10.</strong> Replace 10 with your next number. For a pair, replay the entire recording and keep your first answer to any item already attempted. Check with Appendix D when the test is over.</p><article id="d01" tabindex="-1" aria-labelledby="h-d01">
+        <h3 id="h-d01"><a href="#d01">D01</a>Day 0 · Diagnostic</h3><p>Listening 1–5 · Mark answers in your book. Say 다음 to move on.</p><p class="how">Keep the script closed. Copy and paste as text. Wait for 준비됐습니다, switch to voice and say 시작.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt D01">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>Reveal test script<span class="sr"> for D01</span></summary>
+        <button class="select" aria-label="Select text for D01">Select text</button>
+        <pre tabindex="0" aria-label="D01 prompt">Read only the supplied test scripts aloud in Korean. Never display the scripts. The questions and options are in my book. Never invent or read out choices, hints or answers. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin with the first recording unless I added "Start from item [number]". That instruction takes priority. Resume with the whole recording containing that number, even for its second question.
+Say the item number in Korean. For a pair say both numbers and play one shared recording. Read the script verbatim twice with about 3 seconds of silence between readings. Use standard Seoul pronunciation. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and each speaker change, with a brief pause after the label. Omit labels for solo speech and announcements. Never speak stage directions.
+Say "답을 고르십시오." and stop. I mark one answer or both privately. Never ask me to say them or comment on them. Wait for "다음" once per recording. After the final recording, stop. If I say "다음" again, say only "이 세션이 끝났습니다."
+
+Items 1–5. Stop after 5.
 1.
 남자: 가방이 있어요?
-
 2.
 여자: 이 돈을 달러로 바꾸고 싶어요.
 남자: 네, 여권 좀 보여 주세요.
-
 3.
 여자: 저녁에 뭐 먹을까요?
 남자: 저는 불고기가 먹고 싶어요.
-
 4.
 여자: 내일 같이 영화 볼까요?
 남자: 미안해요. 내일은 회사에 가야 해요. 토요일은 어때요?
 여자: 좋아요. 토요일에 봐요.
-
 5.
 남자: 요즘 아침을 안 먹고 회사에 가요. 시간이 없어요.
-여자: 아침을 먹어야 일을 잘할 수 있어요. 우유라도 마시고 가세요.</pre></details><button type="button" class="copy">Copy prompt</button></section><section class="card" id="c01"><h2><span class="code">C01</span> Day 14 mini check</h2><p class="focus">Voice mode. Options are in your book. Copy without opening.</p><details><summary>Show the prompt (contains the listening scripts)</summary><pre class="prompt">You are the voice of a TOPIK I listening test recording. Speak only Korean. The questions and options for every item are printed in my book, so never read, invent or show options, answers or scripts. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. When I say "시작", begin with the first item listed below, which may not be item 1. Use only the scripts below and stop after the last one; if I then say "다음", say only "이 세션이 끝났습니다." A script headed with two numbers (for example 25–26) is one recording: play it as one unit and wait for both answers.
-For every item or recording below:
-1. Say the item number in Korean (for example "일 번"). For a recording with two questions, say both numbers ("이십오 번과 이십육 번").
-2. Read the script exactly as written, twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)". Do not say the labels 남자 and 여자 aloud; show who is speaking with two clearly different voices. Use standard Seoul pronunciation.
-3. Say "답을 고르십시오." and stop. Wait silently until I say "다음".
-Do not comment on my answers. If I say "Start from item [number]", begin with the whole recording that contains that item, and keep the answers I have already given.
+여자: 아침을 먹어야 일을 잘할 수 있어요. 우유라도 마시고 가세요.</pre></details><p class="keyline"><strong>Next step</strong> · After 5, turn off voice mode. Read 6–10 on your own for 8 minutes. No more QR codes.</p></article><article id="c01" tabindex="-1" aria-labelledby="h-c01">
+        <h3 id="h-c01"><a href="#c01">C01</a>Day 14 · Mini check</h3><p>Listening 1–5 · Mark answers in your book. In dialogues, listen for 남자 and 여자 on both readings. Say 다음 to move on.</p><p class="how">Keep the script closed. Copy and paste as text. Wait for 준비됐습니다, switch to voice and say 시작.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt C01">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>Reveal test script<span class="sr"> for C01</span></summary>
+        <button class="select" aria-label="Select text for C01">Select text</button>
+        <pre tabindex="0" aria-label="C01 prompt">Read only the supplied test scripts aloud in Korean. Never display the scripts. The questions and options are in my book. Never invent or read out choices, hints or answers. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin with the first recording unless I added "Start from item [number]". That instruction takes priority. Resume with the whole recording containing that number, even for its second question.
+Say the item number in Korean. For a pair say both numbers and play one shared recording. Read the script verbatim twice with about 3 seconds of silence between readings. Use standard Seoul pronunciation. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and each speaker change, with a brief pause after the label. Omit labels for solo speech and announcements. Never speak stage directions.
+Say "답을 고르십시오." and stop. I mark one answer or both privately. Never ask me to say them or comment on them. Wait for "다음" once per recording. After the final recording, stop. If I say "다음" again, say only "이 세션이 끝났습니다."
 
-Items 1–5 (start at 1, stop after 5):
-
+Items 1–5. Stop after 5.
 1.
 남자: 처음 뵙겠습니다. 김민수입니다.
-
 2.
 남자: 이 옷 좀 세탁해 주세요. 언제 찾을 수 있어요?
 여자: 모레 오후에 오세요.
-
 3.
 여자: 이번 방학에 뭐 할 거예요?
 남자: 제주도에 가서 바다를 볼 거예요.
-
 4.
 남자: 수미 씨, 그 책 다 읽었어요?
 여자: 아니요, 반만 읽었어요. 다음 주에 돌려줘도 돼요?
 남자: 네, 천천히 읽으세요.
-
 5.
 남자: 주말에는 집에서 쉬고 싶어요. 너무 피곤해요.
-여자: 집에만 있으면 더 피곤해요. 밖에 나가서 조금 걸으면 기분이 좋아질 거예요.</pre></details><button type="button" class="copy">Copy prompt</button></section><section class="card" id="m01a"><h2><span class="code">M01-A</span> Mock test 1–14</h2><p class="focus">Voice mode. Options are in your book. Copy without opening.</p><details><summary>Show the prompt (contains the listening scripts)</summary><pre class="prompt">You are the voice of a TOPIK I listening test recording. Speak only Korean. The questions and options for every item are printed in my book, so never read, invent or show options, answers or scripts. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. When I say "시작", begin with the first item listed below, which may not be item 1. Use only the scripts below and stop after the last one; if I then say "다음", say only "이 세션이 끝났습니다." A script headed with two numbers (for example 25–26) is one recording: play it as one unit and wait for both answers.
-For every item or recording below:
-1. Say the item number in Korean (for example "일 번"). For a recording with two questions, say both numbers ("이십오 번과 이십육 번").
-2. Read the script exactly as written, twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)". Do not say the labels 남자 and 여자 aloud; show who is speaking with two clearly different voices. Use standard Seoul pronunciation.
-3. Say "답을 고르십시오." and stop. Wait silently until I say "다음".
-Do not comment on my answers. If I say "Start from item [number]", begin with the whole recording that contains that item, and keep the answers I have already given.
+여자: 집에만 있으면 더 피곤해요. 밖에 나가서 조금 걸으면 기분이 좋아질 거예요.</pre></details><p class="keyline"><strong>Next step</strong> · After 5, turn off voice mode. Read 6–10 on your own for 8 minutes. No more QR codes.</p></article><article id="m01a" tabindex="-1" aria-labelledby="h-m01a">
+        <h3 id="h-m01a"><a href="#m01a">M01-A</a>Mock test · 1–14</h3><p>Start your 40-minute timer for all three parts. Mark each answer in your book. Say 다음 to move on.</p><p class="how">Keep the script closed. Copy and paste as text. Wait for 준비됐습니다, switch to voice and say 시작.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt M01-A">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>Reveal test script<span class="sr"> for M01-A</span></summary>
+        <button class="select" aria-label="Select text for M01-A">Select text</button>
+        <pre tabindex="0" aria-label="M01-A prompt">Read only the supplied test scripts aloud in Korean. Never display the scripts. The questions and options are in my book. Never invent or read out choices, hints or answers. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin with the first recording unless I added "Start from item [number]". That instruction takes priority. Resume with the whole recording containing that number, even for its second question.
+Say the item number in Korean. For a pair say both numbers and play one shared recording. Read the script verbatim twice with about 3 seconds of silence between readings. Use standard Seoul pronunciation. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and each speaker change, with a brief pause after the label. Omit labels for solo speech and announcements. Never speak stage directions.
+Say "답을 고르십시오." and stop. I mark one answer or both privately. Never ask me to say them or comment on them. Wait for "다음" once per recording. After the final recording, stop. If I say "다음" again, say only "이 세션이 끝났습니다."
 
-Items 1–14 (start at 1, stop after 14):
-
+Items 1–14. Stop after 14.
 1.
 남자: 커피를 좋아해요?
-
 2.
 여자: 동생이 있어요?
-
 3.
 남자: 어디에서 점심을 먹어요?
-
 4.
 여자: 이 가방 얼마예요?
-
 5.
 남자: 늦어서 죄송합니다.
-
 6.
 여자: 그럼 안녕히 계세요.
-
 7.
-남자: 어디까지 가세요?
-여자: 서울역 앞에서 내려 주세요.
-
+남자: 손님, 여기에서 세워 드릴까요?
+여자: 네. 요금은 카드로 낼게요.
 8.
-여자: 이 책 빌릴 수 있어요?
-남자: 네, 학생증을 보여 주세요.
-
+여자: 빌린 책을 오늘 꼭 돌려줘야 해요?
+남자: 아니요, 일주일 더 보셔도 돼요.
 9.
 남자: 머리를 어떻게 해 드릴까요?
 여자: 짧게 잘라 주세요.
-
 10.
 여자: 감기약 있어요?
 남자: 네, 하루에 세 번 드세요.
-
 11.
 남자: 몇 시에 만날까요?
 여자: 일곱 시 어때요?
-
 12.
 여자: 어디에서 왔어요?
 남자: 부산에서 왔어요. 부산에서 태어났어요.
-
 13.
 남자: 오늘 정말 덥네요.
 여자: 네, 내일은 비가 올 거예요.
-
 14.
 여자: 무슨 일을 하세요?
-남자: 병원에서 일해요. 간호사예요.</pre></details><button type="button" class="copy">Copy prompt</button></section><section class="card" id="m01b"><h2><span class="code">M01-B</span> Mock test 15–24</h2><p class="focus">Voice mode. Options are in your book. Copy without opening.</p><details><summary>Show the prompt (contains the listening scripts)</summary><pre class="prompt">You are the voice of a TOPIK I listening test recording. Speak only Korean. The questions and options for every item are printed in my book, so never read, invent or show options, answers or scripts. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. When I say "시작", begin with the first item listed below, which may not be item 1. Use only the scripts below and stop after the last one; if I then say "다음", say only "이 세션이 끝났습니다." A script headed with two numbers (for example 25–26) is one recording: play it as one unit and wait for both answers.
-For every item or recording below:
-1. Say the item number in Korean (for example "일 번"). For a recording with two questions, say both numbers ("이십오 번과 이십육 번").
-2. Read the script exactly as written, twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)". Do not say the labels 남자 and 여자 aloud; show who is speaking with two clearly different voices. Use standard Seoul pronunciation.
-3. Say "답을 고르십시오." and stop. Wait silently until I say "다음".
-Do not comment on my answers. If I say "Start from item [number]", begin with the whole recording that contains that item, and keep the answers I have already given.
+남자: 병원에서 일해요. 간호사예요.</pre></details><p class="keyline"><strong>Next step</strong> · After 14, open <a href="#m01b">M01-B · 15–24</a>. Copy it into a new chat.</p></article><article id="m01b" tabindex="-1" aria-labelledby="h-m01b">
+        <h3 id="h-m01b"><a href="#m01b">M01-B</a>Mock test · 15–24</h3><p>Look at the printed pictures for 15 and 16. Listen to the dialogue. The AI will not describe the pictures. Mark each answer and say 다음.</p><p class="how">Keep the script closed. Copy and paste as text. Wait for 준비됐습니다, switch to voice and say 시작.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt M01-B">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>Reveal test script<span class="sr"> for M01-B</span></summary>
+        <button class="select" aria-label="Select text for M01-B">Select text</button>
+        <pre tabindex="0" aria-label="M01-B prompt">Read only the supplied test scripts aloud in Korean. Never display the scripts. The questions and options are in my book. Never invent or read out choices, hints or answers. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin with the first recording unless I added "Start from item [number]". That instruction takes priority. Resume with the whole recording containing that number, even for its second question.
+Say the item number in Korean. For a pair say both numbers and play one shared recording. Read the script verbatim twice with about 3 seconds of silence between readings. Use standard Seoul pronunciation. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and each speaker change, with a brief pause after the label. Omit labels for solo speech and announcements. Never speak stage directions.
+Say "답을 고르십시오." and stop. I mark one answer or both privately. Never ask me to say them or comment on them. Wait for "다음" once per recording. After the final recording, stop. If I say "다음" again, say only "이 세션이 끝났습니다."
 
-Items 15–24 (start at 15, stop after 24). For 15 and 16, say '그림을 보십시오' before the script and never describe the pictures:
-
+Items 15–24. Before each of 15 and 16 say "그림을 보십시오" once. Never describe the pictures. Stop after 24.
 15.
 여자: 이 책 어디에 놓을까요?
 남자: 책상 위에 놓아 주세요.
-
 16.
 남자: 표 두 장 주세요.
 여자: 몇 시 영화요?
-
 17.
 여자: 주말에 뭐 했어요?
 남자: 친구하고 등산을 했어요.
 여자: 저도 다음 주에 등산하고 싶어요.
 남자: 그럼 같이 가요.
-
 18.
 남자: 이 바지가 좀 작은데 바꿀 수 있어요?
 여자: 네, 영수증 있으세요?
 남자: 네, 여기 있어요.
 여자: 더 큰 사이즈로 갖다 드릴게요.
-
 19.
 여자: 민호 씨, 내일 회의가 몇 시예요?
 남자: 두 시였는데 세 시로 바뀌었어요.
 여자: 그래요? 그럼 점심을 먹고 자료를 준비할게요.
-
 20.
 남자: 한국어 수업은 어때요?
 여자: 재미있어요. 그런데 숙제가 많아요.
 남자: 저도 작년에 그 수업을 들었어요. 숙제는 매일 조금씩 하면 괜찮아요.
-
 21.
 여자: 이번 주 금요일에 이사해요.
 남자: 도와줄까요?
 여자: 고마워요. 그런데 이삿짐센터를 불렀어요. 저녁에 집에 와서 같이 밥 먹어요.
 남자: 좋아요. 제가 과일을 사 갈게요.
-
 22.
 남자: 요즘 잠을 잘 못 자요. 밤에 휴대폰을 오래 봐요.
 여자: 자기 전에는 휴대폰을 안 보는 게 좋아요. 책을 읽어 보세요.
-
 23.
 남자: 이 식당은 항상 사람이 많네요. 다른 데로 갈까요?
 여자: 조금 기다려도 여기서 먹고 싶어요. 여기 음식이 정말 맛있어요.
-
 24.
 남자: 한국어를 빨리 잘하고 싶어요. 학원에 다닐까요?
-여자: 학원도 좋지만 한국 친구를 사귀면 좋겠어요. 매일 이야기하면 말하기가 늘어요.</pre></details><button type="button" class="copy">Copy prompt</button></section><section class="card" id="m01c"><h2><span class="code">M01-C</span> Mock test 25–30</h2><p class="focus">Voice mode. Options are in your book. Copy without opening.</p><details><summary>Show the prompt (contains the listening scripts)</summary><pre class="prompt">You are the voice of a TOPIK I listening test recording. Speak only Korean. The questions and options for every item are printed in my book, so never read, invent or show options, answers or scripts. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. When I say "시작", begin with the first item listed below, which may not be item 1. Use only the scripts below and stop after the last one; if I then say "다음", say only "이 세션이 끝났습니다." A script headed with two numbers (for example 25–26) is one recording: play it as one unit and wait for both answers.
-For every item or recording below:
-1. Say the item number in Korean (for example "일 번"). For a recording with two questions, say both numbers ("이십오 번과 이십육 번").
-2. Read the script exactly as written, twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)". Do not say the labels 남자 and 여자 aloud; show who is speaking with two clearly different voices. Use standard Seoul pronunciation.
-3. Say "답을 고르십시오." and stop. Wait silently until I say "다음".
-Do not comment on my answers. If I say "Start from item [number]", begin with the whole recording that contains that item, and keep the answers I have already given.
+여자: 학원도 좋지만 한국 친구를 사귀면 좋겠어요. 매일 이야기하면 말하기가 늘어요.</pre></details><p class="keyline"><strong>Next step</strong> · After 24, open <a href="#m01c">M01-C · 25–30</a>. Copy it into a new chat.</p></article><article id="m01c" tabindex="-1" aria-labelledby="h-m01c">
+        <h3 id="h-m01c"><a href="#m01c">M01-C</a>Mock test · 25–30</h3><p>Listen to three recordings. Mark both answers for each one before saying 다음 once. If you resume at 26, replay 25–26 and keep your original answer to 25.</p><p class="how">Keep the script closed. Copy and paste as text. Wait for 준비됐습니다, switch to voice and say 시작.</p>
+        <div class="actions"><button class="copy" aria-label="Copy prompt M01-C">Copy prompt</button>
+        <span role="status"></span></div>
+        <details><summary>Reveal test script<span class="sr"> for M01-C</span></summary>
+        <button class="select" aria-label="Select text for M01-C">Select text</button>
+        <pre tabindex="0" aria-label="M01-C prompt">Read only the supplied test scripts aloud in Korean. Never display the scripts. The questions and options are in my book. Never invent or read out choices, hints or answers. On paste reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." Wait for "시작". Begin with the first recording unless I added "Start from item [number]". That instruction takes priority. Resume with the whole recording containing that number, even for its second question.
+Say the item number in Korean. For a pair say both numbers and play one shared recording. Read the script verbatim twice with about 3 seconds of silence between readings. Use standard Seoul pronunciation. In dialogues, on BOTH readings say "남자" or "여자" before the first turn and each speaker change, with a brief pause after the label. Omit labels for solo speech and announcements. Never speak stage directions.
+Say "답을 고르십시오." and stop. I mark one answer or both privately. Never ask me to say them or comment on them. Wait for "다음" once per recording. After the final recording, stop. If I say "다음" again, say only "이 세션이 끝났습니다."
 
-Items 25–30 (start at 25–26, stop after 29–30), three recordings with two questions each:
-
+Items 25–30. Three pairs. 25–26 is a solo announcement. Stop after 29–30.
 25–26.
 여자: 학생 여러분, 다음 주 수요일에 학교 운동장에서 운동회가 있습니다. 오전 열 시에 시작하고 점심은 학교에서 줍니다. 운동하기 편한 옷과 신발을 준비하세요. 비가 오면 운동회는 다음 날로 바뀝니다.
-
 27–28.
 남자: 수진 씨, 요즘 아침마다 자전거를 타요?
 여자: 네, 지난달부터 회사까지 자전거로 다녀요.
@@ -219,119 +466,58 @@ Items 25–30 (start at 25–26, stop after 29–30), three recordings with two 
 여자: 처음에는 힘들었는데 지금은 괜찮아요. 버스보다 빠르고 운동도 돼요.
 남자: 저도 해 보고 싶어요. 자전거는 어디에서 샀어요?
 여자: 회사 근처 가게에서 샀어요. 이번 주말에 같이 가 볼래요?
-
 29–30.
 남자: 사장님, 이 빵집은 언제 문을 열었어요?
 여자: 십 년 전에 열었어요. 처음에는 손님이 별로 없었어요.
 남자: 그런데 지금은 어떻게 이렇게 손님이 많아요?
-여자: 매일 아침 여섯 시에 빵을 직접 만들어요. 그리고 그날 만든 빵은 그날만 팔아요. 남은 빵은 이웃들에게 나눠 줘요.</pre></details><button type="button" class="copy">Copy prompt</button></section><h3 id="listening">Listening practice prompts (Chapters 7–8)</h3><p class="note">Paste as a typed message, then switch the same chat to voice mode and say “시작”. The AI writes new items each time.</p><section class="card" id="l01"><h2><span class="code">L01</span> Questions 1–4 · Choose the right answer</h2><p class="focus">Voice mode.</p><pre class="prompt">Speak only Korean unless I ask in English. You are the voice of a TOPIK I listening test. Use polite -아요/어요 speech in dialogues and formal -ㅂ니다/습니다 in announcements. Use only TOPIK Level 1–2 words. Two speakers: 남자 and 여자, with clearly different voices. Use standard Seoul pronunciation and natural intonation. Say all numbers, prices and times in Korean words, as a test recording would. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. Begin item 1 only when I say "시작". The type-specific part below takes priority over these rules wherever they differ.
-Rules for every item:
-1. Say the item number.
-2. Read the item exactly twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)", and do not say the labels 남자 and 여자 aloud; use two different voices instead.
-3. Read the four options (①–④) once.
-4. Stop and wait for my answer. Do not repeat, hint or explain. When a recording has two questions, wait for both answers; if I give only one, ask for the other.
-5. Never show the script or the answer on screen, and never say which option is correct, until I say "스크립트" (show the script) or "채점" (mark it). After my answer, go to the next item only when I say "다음".
-If I say "Start from item [number]", continue from that item.
-
-Make a one-line question from one speaker. Options are four possible replies. Mix yes/no questions and questions with 언제, 어디, 누구, 뭐, 몇.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="l02"><h2><span class="code">L02</span> Questions 5–6 · Choose the next line</h2><p class="focus">Voice mode.</p><pre class="prompt">Speak only Korean unless I ask in English. You are the voice of a TOPIK I listening test. Use polite -아요/어요 speech in dialogues and formal -ㅂ니다/습니다 in announcements. Use only TOPIK Level 1–2 words. Two speakers: 남자 and 여자, with clearly different voices. Use standard Seoul pronunciation and natural intonation. Say all numbers, prices and times in Korean words, as a test recording would. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. Begin item 1 only when I say "시작". The type-specific part below takes priority over these rules wherever they differ.
-Rules for every item:
-1. Say the item number.
-2. Read the item exactly twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)", and do not say the labels 남자 and 여자 aloud; use two different voices instead.
-3. Read the four options (①–④) once.
-4. Stop and wait for my answer. Do not repeat, hint or explain. When a recording has two questions, wait for both answers; if I give only one, ask for the other.
-5. Never show the script or the answer on screen, and never say which option is correct, until I say "스크립트" (show the script) or "채점" (mark it). After my answer, go to the next item only when I say "다음".
-If I say "Start from item [number]", continue from that item.
-
-Make one set phrase (greeting, thanks, apology, goodbye, phone, eating). Options are four possible next lines; only one is natural.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="l03"><h2><span class="code">L03</span> Questions 7–10 · Where is this?</h2><p class="focus">Voice mode.</p><pre class="prompt">Speak only Korean unless I ask in English. You are the voice of a TOPIK I listening test. Use polite -아요/어요 speech in dialogues and formal -ㅂ니다/습니다 in announcements. Use only TOPIK Level 1–2 words. Two speakers: 남자 and 여자, with clearly different voices. Use standard Seoul pronunciation and natural intonation. Say all numbers, prices and times in Korean words, as a test recording would. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. Begin item 1 only when I say "시작". The type-specific part below takes priority over these rules wherever they differ.
-Rules for every item:
-1. Say the item number.
-2. Read the item exactly twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)", and do not say the labels 남자 and 여자 aloud; use two different voices instead.
-3. Read the four options (①–④) once.
-4. Stop and wait for my answer. Do not repeat, hint or explain. When a recording has two questions, wait for both answers; if I give only one, ask for the other.
-5. Never show the script or the answer on screen, and never say which option is correct, until I say "스크립트" (show the script) or "채점" (mark it). After my answer, go to the next item only when I say "다음".
-If I say "Start from item [number]", continue from that item.
-
-Make a two-line dialogue that happens in one place. Do not say the place name. Options are four places.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="l04"><h2><span class="code">L04</span> Questions 11–14 · What are they talking about?</h2><p class="focus">Voice mode.</p><pre class="prompt">Speak only Korean unless I ask in English. You are the voice of a TOPIK I listening test. Use polite -아요/어요 speech in dialogues and formal -ㅂ니다/습니다 in announcements. Use only TOPIK Level 1–2 words. Two speakers: 남자 and 여자, with clearly different voices. Use standard Seoul pronunciation and natural intonation. Say all numbers, prices and times in Korean words, as a test recording would. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. Begin item 1 only when I say "시작". The type-specific part below takes priority over these rules wherever they differ.
-Rules for every item:
-1. Say the item number.
-2. Read the item exactly twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)", and do not say the labels 남자 and 여자 aloud; use two different voices instead.
-3. Read the four options (①–④) once.
-4. Stop and wait for my answer. Do not repeat, hint or explain. When a recording has two questions, wait for both answers; if I give only one, ask for the other.
-5. Never show the script or the answer on screen, and never say which option is correct, until I say "스크립트" (show the script) or "채점" (mark it). After my answer, go to the next item only when I say "다음".
-If I say "Start from item [number]", continue from that item.
-
-Make a two-line dialogue about one everyday topic without saying the topic word. Options are four one-word topics.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="l05"><h2><span class="code">L05</span> Questions 15–16 · Choose the picture</h2><p class="focus">Voice mode.</p><pre class="prompt">Speak only Korean unless I ask in English. You are the voice of a TOPIK I listening test. Use polite -아요/어요 speech in dialogues and formal -ㅂ니다/습니다 in announcements. Use only TOPIK Level 1–2 words. Two speakers: 남자 and 여자, with clearly different voices. Use standard Seoul pronunciation and natural intonation. Say all numbers, prices and times in Korean words, as a test recording would. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. Begin item 1 only when I say "시작". The type-specific part below takes priority over these rules wherever they differ.
-Rules for every item:
-1. Say the item number.
-2. Read the item exactly twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)", and do not say the labels 남자 and 여자 aloud; use two different voices instead.
-3. Read the four options (①–④) once.
-4. Stop and wait for my answer. Do not repeat, hint or explain. When a recording has two questions, wait for both answers; if I give only one, ask for the other.
-5. Never show the script or the answer on screen, and never say which option is correct, until I say "스크립트" (show the script) or "채점" (mark it). After my answer, go to the next item only when I say "다음".
-If I say "Start from item [number]", continue from that item.
-
-This type replaces rules 3 and 5 of the frame for the pictures: before the dialogue, show four numbered picture captions on screen as text, no more than 8 simple English words each, differing in who, where or what, and never read them aloud. Then read a two-line dialogue; only one caption must match what can be heard. Do not show the dialogue. After the second reading, say '답을 고르십시오' and wait.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="l06"><h2><span class="code">L06</span> Questions 17–21 · Same content</h2><p class="focus">Voice mode.</p><pre class="prompt">Speak only Korean unless I ask in English. You are the voice of a TOPIK I listening test. Use polite -아요/어요 speech in dialogues and formal -ㅂ니다/습니다 in announcements. Use only TOPIK Level 1–2 words. Two speakers: 남자 and 여자, with clearly different voices. Use standard Seoul pronunciation and natural intonation. Say all numbers, prices and times in Korean words, as a test recording would. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. Begin item 1 only when I say "시작". The type-specific part below takes priority over these rules wherever they differ.
-Rules for every item:
-1. Say the item number.
-2. Read the item exactly twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)", and do not say the labels 남자 and 여자 aloud; use two different voices instead.
-3. Read the four options (①–④) once.
-4. Stop and wait for my answer. Do not repeat, hint or explain. When a recording has two questions, wait for both answers; if I give only one, ask for the other.
-5. Never show the script or the answer on screen, and never say which option is correct, until I say "스크립트" (show the script) or "채점" (mark it). After my answer, go to the next item only when I say "다음".
-If I say "Start from item [number]", continue from that item.
-
-Make a 4–6 line dialogue about a past event and a plan. Options are four Korean statements; wrong ones swap the person, the time or the action.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="l07"><h2><span class="code">L07</span> Questions 22–24 · The woman's main idea</h2><p class="focus">Voice mode.</p><pre class="prompt">Speak only Korean unless I ask in English. You are the voice of a TOPIK I listening test. Use polite -아요/어요 speech in dialogues and formal -ㅂ니다/습니다 in announcements. Use only TOPIK Level 1–2 words. Two speakers: 남자 and 여자, with clearly different voices. Use standard Seoul pronunciation and natural intonation. Say all numbers, prices and times in Korean words, as a test recording would. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. Begin item 1 only when I say "시작". The type-specific part below takes priority over these rules wherever they differ.
-Rules for every item:
-1. Say the item number.
-2. Read the item exactly twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)", and do not say the labels 남자 and 여자 aloud; use two different voices instead.
-3. Read the four options (①–④) once.
-4. Stop and wait for my answer. Do not repeat, hint or explain. When a recording has two questions, wait for both answers; if I give only one, ask for the other.
-5. Never show the script or the answer on screen, and never say which option is correct, until I say "스크립트" (show the script) or "채점" (mark it). After my answer, go to the next item only when I say "다음".
-If I say "Start from item [number]", continue from that item.
-
-Make a 4-line dialogue in which the woman gives her opinion in her last line. Options are four statements; only one is her opinion.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="l08"><h2><span class="code">L08</span> Questions 25–26 · Announcements</h2><p class="focus">Voice mode.</p><pre class="prompt">Speak only Korean unless I ask in English. You are the voice of a TOPIK I listening test. Use polite -아요/어요 speech in dialogues and formal -ㅂ니다/습니다 in announcements. Use only TOPIK Level 1–2 words. Two speakers: 남자 and 여자, with clearly different voices. Use standard Seoul pronunciation and natural intonation. Say all numbers, prices and times in Korean words, as a test recording would. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. Begin item 1 only when I say "시작". The type-specific part below takes priority over these rules wherever they differ.
-Rules for every item:
-1. Say the item number.
-2. Read the item exactly twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)", and do not say the labels 남자 and 여자 aloud; use two different voices instead.
-3. Read the four options (①–④) once.
-4. Stop and wait for my answer. Do not repeat, hint or explain. When a recording has two questions, wait for both answers; if I give only one, ask for the other.
-5. Never show the script or the answer on screen, and never say which option is correct, until I say "스크립트" (show the script) or "채점" (mark it). After my answer, go to the next item only when I say "다음".
-If I say "Start from item [number]", continue from that item.
-
-Make a 4–5 sentence public announcement by a woman (shop, school, station, building). Before reading, say both questions: (1) why she is speaking and (2) which statement matches. Read it twice, then read both sets of options, and wait for both answers.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="l09"><h2><span class="code">L09</span> Questions 27–30 · Interviews and longer dialogues</h2><p class="focus">Voice mode.</p><pre class="prompt">Speak only Korean unless I ask in English. You are the voice of a TOPIK I listening test. Use polite -아요/어요 speech in dialogues and formal -ㅂ니다/습니다 in announcements. Use only TOPIK Level 1–2 words. Two speakers: 남자 and 여자, with clearly different voices. Use standard Seoul pronunciation and natural intonation. Say all numbers, prices and times in Korean words, as a test recording would. Start: when I paste this as a typed message, reply only "준비됐습니다. 음성 모드에서 '시작'이라고 말하세요." and wait. Begin item 1 only when I say "시작". The type-specific part below takes priority over these rules wherever they differ.
-Rules for every item:
-1. Say the item number.
-2. Read the item exactly twice. Between the two readings, stay silent for about 3 seconds. Never say or write stage directions such as "3초" or "(pause)", and do not say the labels 남자 and 여자 aloud; use two different voices instead.
-3. Read the four options (①–④) once.
-4. Stop and wait for my answer. Do not repeat, hint or explain. When a recording has two questions, wait for both answers; if I give only one, ask for the other.
-5. Never show the script or the answer on screen, and never say which option is correct, until I say "스크립트" (show the script) or "채점" (mark it). After my answer, go to the next item only when I say "다음".
-If I say "Start from item [number]", continue from that item.
-
-Make a 6–8 line dialogue or interview. Before reading, say both questions: (1) what they are talking about or why someone did something and (2) which statement matches. Read it twice, then read both sets of options, and wait for both answers.</pre><button type="button" class="copy">Copy prompt</button></section><h3 id="text">Text prompts</h3><section class="card" id="p01"><h2><span class="code">P01</span> Question writer</h2><p class="focus">Fill in the parts in [square brackets] first.</p><pre class="prompt">You are a TOPIK I item writer. Write 5 new multiple-choice questions of this type: [paste the question type from the book, e.g. "Reading 34–39: choose the word that fits the blank"].
-Rules:
-- Use only beginner (TOPIK Level 1–2) vocabulary and grammar.
-- Four options, exactly one correct.
-- Write in Korean only. Do not show the answers yet.
-- Number the questions 1–5. When I send my answers, mark them and explain each one in English.
-If I answer only some questions, ask for the missing ones and do not reveal any answer until all five are in.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p02"><h2><span class="code">P02</span> Speaker (voice mode)</h2><pre class="prompt">When I paste this as a typed message, reply only "준비됐습니다" and wait until I say "시작". Then, speaking only Korean, read the dialogue below exactly twice at a natural but slightly slow speed, as two different people (a man and a woman). Stay silent for about 3 seconds between the two readings, and never say the pause or the labels 남자 and 여자 aloud. Do not translate and do not show the text on screen. After the second reading, read the four options I gave once, then stop and wait for my answer. If I gave no options, say only "답을 말해 보세요" and wait; never invent options.
-[Paste a dialogue, with or without four options, or write: "Create a new dialogue and four options of type: ..."]</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p03"><h2><span class="code">P03</span> Grader</h2><pre class="prompt">Here are the questions, the answer key and my answers. Mark each one against the key. If there is no key, or an item seems to have no correct answer or more than one, say so and do not mark that item.
-For every wrong answer, explain in English in two sentences:
-(1) why the correct option is correct, quoting the words that prove it, (2) what may have misled me (a likely cause, not a certainty). Then list the Korean words or grammar I should review.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p04h"><h2><span class="code">P04-H</span> Hangul reading practice</h2><pre class="prompt">Give me 20 two-syllable Korean words that a TOPIK I learner should know, including at least 5 that show one of the sound changes in this chapter (linking, 합니다-type ㄴ/ㅁ, tense sounds, silent ㅎ, aspiration). Show only the Hangul. After I type my romanised reading of each, correct me and show the standard pronunciation in [brackets] where it differs from the spelling. Treat my romanisation as a rough guide only; accept any spelling that shows the right sounds.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p04"><h2><span class="code">P04</span> Round 1: meaning</h2><p class="focus">Fill in the parts in [square brackets] first.</p><pre class="prompt">Here is my word list for today: [paste the words you chose today, e.g. 30 core words, or your 10 new words from Day 8]. Quiz me one word at a time in Korean only. I answer with the English meaning; accept close synonyms. If I am wrong, show the right meaning. Repeat every word I miss at the end. Give my first-try score and my score after the repeats separately.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p05"><h2><span class="code">P05</span> Round 2: from English</h2><p class="focus">Fill in the parts in [square brackets] first.</p><pre class="prompt">Use the same word list: [paste it again, or write "the list above" if you are in the same chat as Round 1]. Now give me the English meaning, one at a time, and I type the Korean. Mark meaning and spelling separately: a word that sounds right but is spelled wrong
-(for example 낮 typed as 낫) is a spelling mistake, not a correct answer. Show the correct spelling and give both scores at the end.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p06"><h2><span class="code">P06</span> Round 3: in context (TOPIK style)</h2><pre class="prompt">Using words from my list wherever you can (for the place questions you may add basic place words), write 8 TOPIK I-style questions:
-4 of the type "What are they talking about?" (two-line dialogue, four one-word options such as 가족, 날짜, 장소, 음식) and 4 of the type "Where is this?" (two-line dialogue, four places). Show them as text (this is reading practice). Never say the answer word in the dialogue, and make sure each wrong option is ruled out by something in the dialogue. Korean only. Wait for my answers, then mark them.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p07"><h2><span class="code">P07</span> Blank question writer</h2><p class="focus">Fill in the parts in [square brackets] first.</p><pre class="prompt">Write 5 TOPIK I reading questions (type 34–39) that test this grammar point: [paste one row from the book, e.g. "-아/어서 | because"]. If the point has more than one use, test only this use: [e.g. reason, not sequence]. Each question: one or two short sentences with ( ) and four options. Exactly one option must be grammatical and natural in that sentence's meaning; check the other three before you show the question. Korean only. Do not show answers until I reply.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p08"><h2><span class="code">P08</span> Mixed review</h2><p class="focus">Fill in the parts in [square brackets] first.</p><pre class="prompt">Here are the grammar points I studied this week, each with its form, meaning and example: [paste the rows from the book]. Write 10 TOPIK I-style blank questions mixing them at random, testing every point at least once: one or two short sentences with ( ) and four options, exactly one correct. Korean only, no English hints, no answers until I reply. Then mark my answers and, for each mistake, give me one more question on the same point.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p09"><h2><span class="code">P09</span> Short-text set</h2><pre class="prompt">Write a TOPIK I reading set: 3 questions of type 31–33, 3 of 34–39, 3 of 40–42 (practical texts such as notices or messages), 3 of 43–45 and 3 of 46–48. Number them 1–15 in that order. Every question has four options and exactly one correct answer; 40–42 ask which option is NOT true, and every number, time and price in their options must be checked against the text. Use Level 1–2 language and formal written endings. Korean only. No answers until I reply.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p10"><h2><span class="code">P10</span> Long-text set</h2><pre class="prompt">Write 3 TOPIK I reading passages of 5–7 sentences each, every passage with two questions: (1) a connector or word for blank ㉠, (2) "choose the statement that matches the passage". Then write 2 ordering questions (four sentences 가–라, four options, each option starting with one of two possible first sentences). Then write 1 passage with four marked places ㉠–㉣ and a boxed sentence to place, and 1 short notice or email with the question "why did the writer write this?"
-(options ending in -(으)려고). Number all 10 questions 1–10; every question has four options and exactly one correct answer. If a passage has both a placement question and a "matches the passage" question, the second must not depend on the answer to the first. Level 1–2, formal written endings, Korean only. No answers until I reply.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p11"><h2><span class="code">P11</span> One new item per mistake</h2><pre class="prompt">Here is a TOPIK I-style question from my study book that I got wrong, with the script or passage, the correct answer and my answer. Explain my mistake in two English sentences, then write one new question of exactly the same type and level. Do not show its answer; wait for mine. If the original answer key looks wrong, say so and stop before writing a new question.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p11o"><h2><span class="code">P11</span> One new item per mistake (official papers)</h2><p class="focus">Use this for official past papers. Never paste the official question.</p><pre class="prompt">I made this mistake on a TOPIK I question of type [e.g. Reading 46–48, main idea]. My reason: [e.g. I chose a fact, not the writer's plan]. Write 3 new questions of this type that train exactly this point. Korean only. Wait for my answers, then explain in English.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p12"><h2><span class="code">P12</span> Second-AI check</h2><p class="focus">Fill in the parts in [square brackets] first.</p><pre class="prompt">Check this TOPIK I-style question. For each option, say whether the text supports it and quote the words that do or do not. Is there exactly one correct answer? If two options are defensible, or the evidence is missing, mark the item "review" instead of choosing. Is any Korean unnatural? Answer in English.
-[For listening, paste the script. For a picture item, describe the four pictures.]</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p13"><h2><span class="code">P13</span> Level check</h2><p class="focus">Fill in the parts in [square brackets] first.</p><pre class="prompt">Compare this Korean text with the words and grammar from my book that I paste below. List every word or grammar form that is not on my list, marked "not on my list, level unverified"; do not call it above Level 2 just because it is missing. Suggest a Level 1–2 replacement only where you are sure, and check that the meaning, the politeness level and the correct answer stay the same.
-[Text] [My list: the day's word list from Chapter 3 and Appendix C]
-(After this, look up the flagged words in krdict.korean.go.kr: ★★★ means beginner level.)</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="p14"><h2><span class="code">P14</span> Daily mini set (voice mode)</h2><p class="focus">Fill in the parts in [square brackets] first.</p><pre class="prompt">Give me a TOPIK I mini set using only Level 1–2 words: [2] listening items of type [1–4 / 7–10 / 11–14] and [2] reading items of type
-[31–33 / 34–39]. Number them in one sequence, listening first. When I paste this as a typed message, reply only "준비됐습니다" and wait until I say "시작". Listening, in Korean only: read each item twice with about 3 seconds of silence between (never say "3초" aloud), then the four options once, and wait for my answer. Do not show any listening text. Then show the reading items as text, each with four options. Accept answers by item number. If any answer is missing, ask only for the missing ones. Mark them only after all requested answers are in, then explain mistakes in English. Use today's words: [paste today's word list or grammar points].</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="b"><h2><span class="code">B</span> Extend a word list (Appendix B)</h2><p class="focus">Check the result with P13.</p><pre class="prompt">Here is my TOPIK I word list on [topic]: [paste]. Add [10] more words on the same topic that TOPIK Level 1–2 learners need, in a table with the word, its English meaning and one short example sentence. Do not repeat my words, their conjugated forms or near-synonyms. Mark with
-(?) any word you are not sure is Level 1–2.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="log"><h2><span class="code">LOG</span> Mistake log (Appendix F)</h2><p class="focus">Print this page section, or copy the table into your notes app. Codes: W word · G grammar · N number · P person · R reversed · M main idea · H hearing · T time.</p><table class="log"><thead><tr><th>Date</th><th>Type</th><th>Mine → right</th><th>Code</th><th>P11 done</th><th>+1 / +3 / +7</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table><button type="button" id="printlog">Print the log</button></section>
-<p class="note">Kwangwoo Song · Miseon Park · Woosun Planning</p>
-</main>
+여자: 매일 아침 여섯 시에 빵을 직접 만들어요. 그리고 그날 만든 빵은 그날만 팔아요. 남은 빵은 이웃들에게 나눠 줘요.</pre></details><p class="keyline"><strong>Next step</strong> · After 30, turn off voice mode. Read 31–70 on your own for 60 minutes. No more QR codes.</p></article><a class="up" href="#menu">Back to menu ↑</a></section>
+<section id="log"><h2><span>04</span>Mistake log</h2>
+<p>Appendix F · Write one mistake per line. Write “Book L17–21” or “Official R34–39”. Count new items completed out of 1 for P11 or 3 for P11o. Tick each review after one, three and seven days.</p>
+<button id="printlog">Print blank log</button>
+<div class="scroll" tabindex="0" role="region" aria-label="Blank mistake log. Scroll across for all columns.">
+<table aria-label="Mistake log"><thead><tr><th scope="col">Date</th><th scope="col">Source / type</th><th scope="col">Mine → right</th><th scope="col">Code</th><th scope="col">New items</th><th scope="col">+1 / +3 / +7</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>Reason codes</h3><ul class="codes">
+<li><b>W</b>Unknown word</li><li><b>G</b>Grammar or particle</li>
+<li><b>N</b>Number, time or day</li><li><b>P</b>Wrong person</li>
+<li><b>R</b>Reversed meaning</li><li><b>M</b>Missed the main idea</li>
+<li><b>H</b>Missed a sound or word</li><li><b>T</b>Ran out of time</li></ul>
+<p>Count your codes on Sunday. Practise the most frequent one next week.</p>
+<a class="up" href="#menu">Back to menu ↑</a></section></main>
+<footer>This page has no audio player. Your AI app handles any text you paste. Check doubtful answers with <a href="#p12">P12</a>. This independent study aid is not affiliated with NIIED or the TOPIK test.<br>© 2027 Kwangwoo Song and Miseon Park · Woosun Planning</footer>
 <script>
-document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){var p=b.parentElement.querySelector('pre.prompt');var t=p.textContent;
-function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},1500)}
-var ok=false;function fb(){if(ok)return;ok=true;fallback(t);done()}if(navigator.clipboard){var tm=setTimeout(fb,1000);navigator.clipboard.writeText(t).then(function(){if(ok)return;ok=true;clearTimeout(tm);done()},function(){clearTimeout(tm);fb()})}else{fb()}})});
-function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
-document.getElementById('printlog').addEventListener('click',function(){document.body.classList.add('printlog');window.print();setTimeout(function(){document.body.classList.remove('printlog')},500)});
-</script>
-<script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
+function fallback(text){
+ const field=document.createElement('textarea'), prev=document.activeElement;
+ field.value=text; field.readOnly=true;
+ field.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px';
+ document.body.append(field);
+ try{field.focus({preventScroll:true});field.select();field.setSelectionRange(0,text.length);return document.execCommand('copy')}
+ catch(e){return false}
+ finally{field.remove();prev.focus({preventScroll:true})}
+}
+for(const card of document.querySelectorAll('article')){
+ const text=card.querySelector('pre').textContent,details=card.querySelector('details'),pre=card.querySelector('pre'),msg=card.querySelector('[role=status]');
+ const test=card.closest('#tests');
+ 
+ card.querySelector('.copy').onclick=async()=>{
+    msg.textContent='';
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){ok=fallback(text)}
+    msg.textContent=ok?'Copied.':test?'Copy blocked. Ask a helper to reveal and select the script.':'Open the prompt, then choose Select text.';
+ };
+ details.ontoggle=()=>{if(!details.open && msg.textContent.startsWith('Use Copy'))msg.textContent=''};
+ card.querySelector('.select').onclick=()=>{
+    pre.textContent=text;pre.focus({preventScroll:true});
+    const s=window.getSelection(),r=document.createRange();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);
+    msg.textContent='Use Copy or press Ctrl/Cmd+C.';
+ };
+}
+document.querySelector('#jump').onchange=function(){
+ const target=document.getElementById(this.value);
+ this.selectedIndex=0;
+ if(!target)return;
+ location.hash=target.id;target.scrollIntoView();target.focus({preventScroll:true});
+};
+document.querySelector('#printlog').onclick=()=>window.print();
+</script><script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "86f1c8a3428a40";if(window.wcs) {wcs_do();}</script>
 </body></html>
