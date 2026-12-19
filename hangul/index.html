@@ -11,112 +11,625 @@
 <meta property="og:site_name" content="Woosun Planning">
 <meta name="description" content="Copy-ready AI reading prompts for the workbook Write Hangul in 14 Days: hear every Korean letter and word read aloud by an AI voice, as often as you like.">
 <style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5f5d57;--card:#fff;--line:#dcd8cf;--acc:#2f5d8a}
-@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--muted:#a8a59c;--card:#1f1f1d;--line:#34332f;--acc:#8db4dc}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:0 0 4px}.lead{color:var(--muted);margin:0 0 16px}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px}nav a{min-width:52px;text-align:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;color:var(--acc);text-decoration:none;font-size:.9rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px;scroll-margin-top:12px}
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d242c;--muted:#495764;--card:#fff;--line:#dadbd8;--acc:#234f7d;--light:#ecf3fa;--inv:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--muted:#c1c5c9;--card:#1f1f1d;--line:#444945;--acc:#9cc8f0;--light:#293744;--inv:#122435}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.52 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 42vh}
+h1{font-size:clamp(1.42rem,4.5vw,2.05rem);line-height:1.2;margin:0 0 6px;letter-spacing:-.035em}
+h2{font-size:1.26rem;line-height:1.25;margin:.45rem 0 .4rem}
+p{margin:.5rem 0}.lead,.note,.focus{color:var(--muted)}.note{font-size:.92rem}
+a{color:var(--acc);text-underline-offset:.19em}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+nav a{min-width:47px;min-height:44px;text-align:center;padding:9px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:.95rem;font-weight:600;background:var(--card)}
+nav a:hover,nav a[aria-current]{background:var(--light);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:clamp(15px,3.8vw,24px);margin:0 0 18px;scroll-margin-top:12px}
 .card:target{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-h2{font-size:1.1rem;margin:0 0 4px}.code{color:var(--acc)}.focus{color:var(--muted);margin:0 0 8px;font-size:.95rem}
-.prompt{white-space:pre-wrap;word-break:break-word;font:inherit;background:transparent;margin:0 0 12px}
-details{margin:0 0 12px}summary{cursor:pointer;color:var(--muted)}
-button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
-h3{font-size:1rem;margin:28px 0 8px}.note{color:var(--muted);font-size:.9rem}
-table.log{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:.85rem}table.log th,table.log td{border:1px solid var(--line);padding:6px;height:30px}
-@media print{body.printlog main>*:not(#log){display:none}body.printlog #log button,body.printlog #log .focus{display:none}body.printlog #log{border:0}}
+small{font-size:.84rem;color:var(--muted);font-weight:500}
+.bar{display:flex;align-items:center;gap:.8em;flex-wrap:wrap}
+.bar a{margin-left:auto;font-size:.9rem}.note a,.jump a,.bar a{display:inline-block;min-height:31px;padding:4px 1px;line-height:1.45}.jump{margin:.25rem 0}.jump a{font-weight:700}
+.code{font-size:.87rem;letter-spacing:.05em;font-weight:700;color:var(--acc)}
+.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.95rem;background:var(--bg);padding:12px;margin:8px 0;border-radius:6px;line-height:1.65}
+summary{cursor:pointer;color:var(--acc);font-weight:600;padding:9px 0;font-size:.92rem}
+button{font:inherit;font-weight:650;min-height:48px;padding:10px 22px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--inv);cursor:pointer}
+button:disabled{opacity:.75}
+button:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.steps{margin:.75rem 0 0;padding-left:1.5em}.steps li{padding:.18rem 0 .18rem .24rem}.steps li::marker{color:var(--acc);font-weight:700}
+.action{display:flex;align-items:center;gap:.65rem;margin:.8rem 0;flex-wrap:wrap}
+[role=status]{font-size:.94rem;color:var(--acc);font-weight:600}
+.how{font-size:.95rem;background:var(--light);padding:11px 13px;border-radius:8px;margin-top:.65rem}
+.how p{margin:0}.how p+p{margin-top:6px}
+.tip{padding:0 0 10px}.tip p{margin:8px 0}
+.safe{border-left:3px solid var(--acc);padding-left:10px;font-size:.94rem}
+@media(max-width:440px){button{width:100%}.bar{gap:.52em}main{padding:20px 12px 50vh}h2{font-size:1.15rem}}
+@media print{main{padding:0}.action,nav,.bar a{display:none}.card{break-inside:avoid}.prompt{background:white}}
+.player{border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0 10px}
+.playrow{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;margin-bottom:8px}
+.playrow select{height:46px;line-height:1.4;max-width:100%;font:16px Arial,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:0 8px}
+.player .voice[role=status]{display:block;min-height:1.5em;color:var(--muted);font-weight:450;font-size:.9rem;margin-top:6px}
+.player [lang=ko]{font-size:1.19rem;font-weight:650}
+.controls{display:flex;gap:8px}
+.controls button{flex:1;min-height:46px;padding:8px 6px;min-width:0}
+.controls button+button,.player~.action button{background:var(--card);color:var(--acc)}
+.controls button:disabled{border-color:var(--line);color:var(--muted);opacity:.7}
+.playrow strong{font-size:.98rem}
+.reset{border:none;min-height:38px;text-decoration:underline;color:var(--acc);background:transparent;display:inline-block;padding:3px 0;width:auto;font-size:.9rem}
+.count{font-size:.87rem;color:var(--muted)}
+@media print{.player{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://woosunai.com/hangul/#webpage","url":"https://woosunai.com/hangul/","name":"Write Hangul in 14 Days — AI Reading Prompts","inLanguage":"en","about":{"@id":"https://woosunai.com/hangul/#book"},"publisher":{"@id":"https://woosunai.com/#org"}},{"@type":"Book","@id":"https://woosunai.com/hangul/#book","name":"Write Hangul in 14 Days","inLanguage":"en","author":[{"@id":"https://woosunai.com/about/#person"},{"@type":"Person","name":"Miseon Park","alternateName":"박미선"}],"publisher":{"@id":"https://woosunai.com/#org"},"about":"Korean language"},{"@type":"Person","@id":"https://woosunai.com/about/#person","name":"Kwangwoo Song","alternateName":["송광우","Andy Song"],"url":"https://woosunai.com/about/"},{"@type":"Organization","@id":"https://woosunai.com/#org","name":"Woosun Planning","alternateName":"우선기획","url":"https://woosunai.com/"}]}</script>
-</head><body><main>
+</head>
+<body><main>
+<header id="guide">
 <h1>Write Hangul in 14 Days</h1>
-<p class="lead">AI reading prompts for the workbook by Kwangwoo Song and Miseon Park. Tap a code, then <strong>Copy prompt</strong> and paste it into any AI chat app that understands Korean (ChatGPT, Claude or Gemini). For reading practice, paste first, then switch the same chat to voice mode: typed chat does not speak. No voice mode? Type the prompt and use your app&#39;s read-aloud button. No internet? Every page of the book still works on its own.</p>
-<p class="note">Do not share personal details in the chat. AI voices can make mistakes; the sound notes in the book were written and checked by native Korean speakers. Prompts marked “contains the answers” are folded: copy them without opening.</p>
-<nav aria-label="Prompts"><a href="#setup">SET</a><a href="#unit2">U2</a><a href="#unit3">U3</a><a href="#unit4">U4</a><a href="#unit5">U5</a><a href="#unit6">U6</a><a href="#dict6">D6</a><a href="#unit7">U7</a><a href="#unit8">U8</a><a href="#unit9">U9</a><a href="#unit10">U10</a><a href="#unit11">U11</a><a href="#test">T</a><a href="#errata">ERR</a></nav>
-<section class="card" id="setup"><h2><span class="code">SET</span> Set-up: your reading coach</h2><p class="focus">Paste once, then switch the same chat to voice mode.</p><pre class="prompt">You are my Korean reading coach for the workbook "Write Hangul in 14 Days".
-Speak standard Seoul Korean at a slow, clear pace. I am a beginner.
-Rules:
-1. When I name a letter or a unit (for example "Unit 2, ㅏ"), read that letter's sound, then each example word in my book, twice each, with a 2-second pause after each.
-2. After reading, wait for me to repeat. Then say only "좋아요" or "One more time" and read it again once. Do not grade my pronunciation in detail; you cannot hear it reliably.
-3. Do not show romanization or English unless I ask "spell it" or "meaning".
-4. If I say "slower", read at half speed. If I say "random", read the items in a new order and let me guess.
-5. Do not add new words that are not in my book.
-6. If I type Korean that I wrote, check only the spelling and spacing. Show the corrected version and explain each change in one short English line.
-Reply "준비됐어요" when you are ready.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="unit2"><h2><span class="code">U2</span> Unit 2: ten basic vowels</h2><p class="focus">Voice mode. Paste, switch to voice, then say the letter or theme.</p><pre class="prompt">Unit 2: ten basic vowels. Read each item below twice, slowly, in standard Seoul Korean, with a 2-second pause. Wait for me to repeat before the next item. Do not show romanization or English unless I ask. Use only these items.
-ㅏ: 아 — 아이, 아빠
-ㅑ: 야 — 야구, 야채
-ㅓ: 어 — 어머니, 어디
-ㅕ: 여 — 여우, 여기
-ㅗ: 오 — 오이, 오리
-ㅛ: 요 — 요리, 요가
-ㅜ: 우 — 우유, 구두
-ㅠ: 유 — 유리, 휴지
-ㅡ: 으 — 쓰다, 그
-ㅣ: 이 — 이, 이마</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="unit3"><h2><span class="code">U3</span> Unit 3: fourteen basic consonants</h2><p class="focus">Voice mode. Paste, switch to voice, then say the letter or theme.</p><pre class="prompt">Unit 3: fourteen basic consonants. Read each item below twice, slowly, in standard Seoul Korean, with a 2-second pause. Wait for me to repeat before the next item. Do not show romanization or English unless I ask. Use only these items. For each consonant, first say its name, then the six syllables, then the words.
-ㄱ (기역): 가 거 고 구 그 기 — 가구, 고기
-ㄴ (니은): 나 너 노 누 느 니 — 나무, 누나
-ㄷ (디귿): 다 더 도 두 드 디 — 다리, 두부
-ㅋ (키읔): 카 커 코 쿠 크 키 — 코, 키
-ㅌ (티읕): 타 터 토 투 트 티 — 토마토, 기타
-ㄹ (리을): 라 러 로 루 르 리 — 라디오, 우리
-ㅁ (미음): 마 머 모 무 므 미 — 머리, 모자
-ㅂ (비읍): 바 버 보 부 브 비 — 바다, 비
-ㅍ (피읖): 파 퍼 포 푸 프 피 — 포도, 피아노
-ㅇ (이응): 아 어 오 우 으 이 — 아기, 이유
-ㅎ (히읗): 하 허 호 후 흐 히 — 하나, 허리
-ㅅ (시옷): 사 서 소 수 스 시 — 소, 사자
-ㅈ (지읒): 자 저 조 주 즈 지 — 지도, 자두
-ㅊ (치읓): 차 처 초 추 츠 치 — 차, 치마</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="unit4"><h2><span class="code">U4</span> Unit 4: double consonants</h2><p class="focus">Voice mode. Paste, switch to voice, then say the letter or theme.</p><pre class="prompt">Unit 4: double consonants. Read each item below twice, slowly, in standard Seoul Korean, with a 2-second pause. Wait for me to repeat before the next item. Do not show romanization or English unless I ask. Use only these items. When I say 'hear the difference', read ONE syllable from a group at random; I will say which one I heard, and you tell me if I was right.
-ㄲ (쌍기역): 가 / 카 / 까 — 까치, 토끼
-ㄸ (쌍디귿): 다 / 타 / 따 — 머리띠, 또
-ㅃ (쌍비읍): 바 / 파 / 빠 — 오빠, 뽀뽀
-ㅆ (쌍시옷): 사 / 싸 — 아저씨, 쓰다
-ㅉ (쌍지읒): 자 / 차 / 짜 — 짜다, 가짜</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="unit5"><h2><span class="code">U5</span> Unit 5: compound vowels</h2><p class="focus">Voice mode. Paste, switch to voice, then say the letter or theme.</p><pre class="prompt">Unit 5: compound vowels. Read each item below twice, slowly, in standard Seoul Korean, with a 2-second pause. Wait for me to repeat before the next item. Do not show romanization or English unless I ask. Use only these items. If I ask, explain in one line that in modern Seoul speech ㅐ/ㅔ and ㅙ/ㅚ/ㅞ sound the same.
-ㅐ: 개, 노래
-ㅒ: 얘기, 얘기해요
-ㅔ: 게, 세수
-ㅖ: 예, 시계
-ㅘ: 사과, 과자
-ㅙ: 돼지, 왜
-ㅚ: 회사, 외투
-ㅝ: 뭐, 샤워
-ㅞ: 웨이터, 스웨터
-ㅟ: 귀, 쉬다
-ㅢ: 의사, 의자</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="unit6"><h2><span class="code">U6</span> Unit 6: final consonants (batchim)</h2><p class="focus">Voice mode. Paste, switch to voice, then say the letter or theme.</p><pre class="prompt">Unit 6: final consonants (batchim). Read each item below twice, slowly, in standard Seoul Korean, with a 2-second pause. Wait for me to repeat before the next item. Do not show romanization or English unless I ask. Use only these items. For 'Unit 6 sound game', read ONE word from each group at random and wait for me to say which one I heard.
-[k]: 책, 부엌, 밖
-[n]: 산, 눈, 돈
-[t]: 옷, 꽃, 밭
-[l]: 물, 달, 발
-[m]: 밤, 김치, 봄
-[p]: 밥, 앞, 집
-[ng]: 방, 강, 가방
-Sound game groups: 밤 밥 방 / 간 갈 감 / 산 상 삼 / 곧 곡 공 / 문 물 묵 / 집 짐 진</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="dict6"><h2><span class="code">D6</span> Unit 6 dictation (page 71)</h2><p class="focus">Copy without opening: it contains the answers.</p><details><summary>Show the prompt (contains the answers)</summary><pre class="prompt">This is a dictation. Speak only Korean except for the item numbers. Read the ten words below in order. For each: say the number in English ('Number one'), read the word twice with a 3-second pause, then wait until I say 'next'. NEVER show the words, romanization or answers in text, even if I ask, until I say 'Show answers'.
-밥, 산, 꽃, 물, 김치, 가방, 책, 집, 옷, 강</pre></details><button type="button" class="copy">Copy prompt</button></section><section class="card" id="unit7"><h2><span class="code">U7</span> Unit 7: blocks and real-size writing</h2><p class="focus">Voice mode. Paste, switch to voice, then say the letter or theme.</p><pre class="prompt">Unit 7: blocks and real-size writing. Read each item below twice, slowly, in standard Seoul Korean, with a 2-second pause. Wait for me to repeat before the next item. Do not show romanization or English unless I ask. Use only these items.
-한국어, 사랑해요, 감사합니다
-저는 학생이에요. / 한국어를 공부해요. / 감사합니다.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="unit8"><h2><span class="code">U8</span> Unit 8: your name in Hangul</h2><p class="focus">Text chat. Fill in the parts in [square brackets] first.</p><pre class="prompt">My name is [YOUR NAME] and I am from [COUNTRY]. Tell me how my name is usually written in Hangul following the National Institute of Korean Language's rules for foreign words, and one common alternative if there is one. Then read it aloud slowly, syllable by syllable, three times. Show the Hangul only; no romanization.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="unit9"><h2><span class="code">U9</span> Unit 9: theme words</h2><p class="focus">Voice mode. Paste, switch to voice, then say the letter or theme.</p><pre class="prompt">Unit 9: theme words. Read each item below twice, slowly, in standard Seoul Korean, with a 2-second pause. Wait for me to repeat before the next item. Do not show romanization or English unless I ask. Use only these items. When I say a theme name, read only that theme's words. When I say 'quiz', read one word at random and I will tell you its meaning.
-Greetings and basics: 안녕하세요, 감사합니다, 고맙습니다, 죄송합니다, 미안해요, 네, 아니요, 안녕히 가세요, 안녕히 계세요, 괜찮아요, 잠깐만요, 실례합니다, 주세요, 얼마예요?, 이거, 저거, 여기
-Food: 밥, 김치, 라면, 비빔밥, 불고기, 떡볶이, 김밥, 만두, 치킨, 국, 물, 맥주, 사과, 딸기, 맛있어요, 매워요, 배고파요
-At the café: 커피, 아메리카노, 녹차, 우유, 케이크, 빵, 얼음, 뜨거운, 차가운, 아이스, 컵, 빨대, 메뉴, 영수증, 포장, 카드, 계산
-Travel and places: 공항, 호텔, 지하철, 버스, 택시, 역, 화장실, 편의점, 시장, 병원, 약국, 은행, 표, 지도, 출구, 입구, 서울
-Family and people: 가족, 엄마, 아빠, 할머니, 할아버지, 형, 오빠, 누나, 언니, 동생, 친구, 선생님, 남자, 여자, 아기, 사람, 이름
-Feelings and describing: 좋아요, 싫어요, 행복해요, 슬퍼요, 피곤해요, 재미있어요, 예뻐요, 멋있어요, 커요, 작아요, 많아요, 비싸요, 싸요, 더워요, 추워요, 사랑해요, 보고 싶어요
-School and work: 학교, 학생, 회사, 일, 책, 공책, 연필, 볼펜, 한국어, 숙제, 시험, 수업, 전화, 이메일, 회의, 시간, 내일</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="unit10"><h2><span class="code">U10</span> Unit 10: short sentences</h2><p class="focus">Voice mode. Paste, switch to voice, then say the letter or theme.</p><pre class="prompt">Unit 10: short sentences. Read each item below twice, slowly, in standard Seoul Korean, with a 2-second pause. Wait for me to repeat before the next item. Do not show romanization or English unless I ask. Use only these items. If I type my own sentences, check spelling and spacing only, show the corrected sentence, and keep each explanation to one line.
-Spacing: the basics: 저는 학생이에요. / 물 주세요. / 내일 만나요.
-Introduce yourself: 안녕하세요. / 저는 미국 사람이에요. / 만나서 반가워요. / 저는 한국어를 공부해요. / 잘 부탁드립니다.
-Order at a café: 아메리카노 한 잔 주세요. / 아이스로 주세요. / 여기서 먹을 거예요. / 포장해 주세요. / 카드로 계산할게요. / 영수증 주세요.
-Ask the way: 화장실이 어디예요? / 지하철역이 어디예요? / 여기에서 멀어요? / 오른쪽으로 가세요. / 왼쪽으로 가세요. / 쭉 가세요.
-Notes and messages: 내일 만나요. / 전화 주세요. / 오늘 늦어요. / 냉장고에 김밥 있어요. / 고마워요!
-A birthday card: 생일 축하해요! / 행복한 하루 보내세요. / 항상 고마워요. / 사랑해요.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="unit11"><h2><span class="code">U11</span> Unit 11: reading real handwriting</h2><p class="focus">Text chat with a photo.</p><pre class="prompt">I am practicing reading Korean handwriting. I will upload a photo of handwritten Korean. Read the words aloud slowly, then show them in printed Hangul. If a letter is unclear, tell me which two letters it could be. Do not guess at personal information in the photo.</pre><button type="button" class="copy">Copy prompt</button></section><section class="card" id="test"><h2><span class="code">T</span> Unit 12: final test (Parts 1–3)</h2><p class="focus">Copy without opening: it contains the answers.</p><details><summary>Show the prompt (contains the answers)</summary><pre class="prompt">This is a test. Speak only Korean except for the item numbers. When I say 'Test Part 1', 'Test Part 2' or 'Test Part 3', read that part's items in order: say the number in English first ('Number one'), read the item twice with a 3-second pause, then wait until I say 'next'. NEVER show the items, romanization or answers in text, even if I ask, until I say 'Show answers'.
-Part 1 (syllables): 거, 고, 수, 미, 하, 쭈, 파, 개, 뭐, 의
-Part 2 (words): 우유, 바다, 사과, 토끼, 학교, 김치, 지하철, 선생님, 괜찮아요, 맛있어요
-Part 3 (sentences): 물 주세요. / 화장실이 어디예요? / 저는 학생이에요. / 내일 만나요. / 생일 축하해요!</pre></details><button type="button" class="copy">Copy prompt</button></section><section class="card" id="errata"><h2><span class="code">ERR</span> Corrections</h2><p class="focus">No corrections yet. Found a mistake? Tell us through woosunai.com.</p></section>
-<p class="note">Kwangwoo Song · Miseon Park · Woosun Planning</p>
+<p class="lead">AI reading practice by Kwangwoo Song and Miseon Park</p>
+<p><b>Listen here.</b> On a reading card, tap <b>Listen</b> to hear one item twice. Tap <b>Next</b> when you are ready. This uses a Korean voice if your device has one.</p>
+<details class="tip"><summary>Prefer an AI chat? Start here</summary>
+<ol class="steps">
+<li>Choose your unit below. <b>SET</b> is an optional warm-up.</li>
+<li>Tap <b>Copy prompt</b>. Open a new chat in an AI app that supports Korean. Paste the prompt and send it once.</li>
+<li>Listen in voice mode or use read-aloud. Repeat what you hear, then say or type <b>Next</b>.</li>
+</ol></details>
+<p class="note">After a QR scan, your phone may ask to open this page. Check that the address is <b>woosunai.com/hangul</b>. If the chat asks to reopen it during practice, tap <b>Cancel</b>. Say <b>Start</b> to resume.</p>
+</header>
+<nav aria-label="Prompts"><a href="#setup" aria-label="SET · Try a short lesson">SET</a><a href="#unit2" aria-label="U2 · Ten basic vowels">U2</a><a href="#unit3" aria-label="U3 · Fourteen basic consonants">U3</a><a href="#unit4" aria-label="U4 · Five double consonants">U4</a><a href="#unit5" aria-label="U5 · Eleven compound vowels">U5</a><a href="#unit6" aria-label="U6 · Final consonants">U6</a><a href="#dict6" aria-label="D6 · Listen and write">D6</a><a href="#unit7" aria-label="U7 · Blocks and notebook writing">U7</a><a href="#unit8" aria-label="U8 · Your name in Hangul">U8</a><a href="#unit9" aria-label="U9 · Everyday words and phrases">U9</a><a href="#unit10" aria-label="U10 · Short sentences">U10</a><a href="#unit11" aria-label="U11 · Read real handwriting">U11</a><a href="#test" aria-label="T · Final test · Parts 1–3">T</a><a href="#errata" aria-label="ERR · Corrections">ERR</a></nav>
+<details class="tip" id="help">
+<summary>Voice controls and troubleshooting</summary>
+<p><b>Listen</b> uses your browser’s speech service. On this site, some voices need a connection. If no Korean voice is available, try installing one on your device or use <b>Copy prompt</b>. Some voices may misread single syllables.</p>
+<p>In your AI chat, <b>Start</b> (<span lang="ko">시작</span>) plays the current item. <b>Next</b> (<span lang="ko">다음</span>) moves ahead by one. <b>Again</b> (<span lang="ko">다시</span>) repeats it. <b>Restart</b> (<span lang="ko">처음부터 시작</span>) begins again.</p>
+<p><b>Only text?</b> If your app supports voice in this chat, switch it on and say “Start”. Otherwise use read-aloud on the reply. When you practice without audio, mark the attempt as recall.</p>
+<p><b>Too many items?</b> Stop playback. Say “One item per turn. Wait for Next.” Then say “Restart”. If the app still asks to open a site, cancel and paste only the copied prompt into a new chat.</p>
+<p><b>Copy blocked?</b> View the prompt and select its text manually. For a test, ask a partner to copy it so you do not see the answers.</p>
+<p>Use a nickname. Keep personal details and identifiable photos out of chats. Voices may misread a word. Check the printed notes or ask a Korean speaker. You can complete the workbook on paper without a voice app.</p>
+</details>
+<noscript><p>Copy the text inside each prompt manually. For dictation or a test, ask a partner to copy it.</p></noscript>
+<section class="card" id="setup" aria-labelledby="setup-title">
+<div class="bar"><span class="code">SET</span><small>p. 5</small><a href="#guide">All units</a></div>
+<h2 id="setup-title">Try a short lesson</h2>
+<p class="jump">Following page 5? <a href="#unit3">Open U3 for <span lang="ko">기역</span>.</a></p>
+<div class="player" hidden>
+<div class="playrow"><strong>Listen here</strong><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · This warm-up is optional. For a full lesson, go straight to your unit.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · SET" aria-describedby="setup-status">Copy prompt</button><span id="setup-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now. Your entire first reply must be exactly “아. 아.” No greeting, setup, explanation or follow-up question.
+Read one item twice in slow, clear standard Seoul Korean. Then end your reply and wait. Never print or say timing cues, headings, labels or stage directions. Never run through a whole row. Only advance on “Next” or “다음”, unless I specifically choose a new page or group. My imitation is not a request to advance. Do not grade my pronunciation.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+For “slower”, repeat the current item more slowly. Give a short English meaning or a romanization only if I ask. If I choose a page or group, start at its first item. At the end, reply “Done” to a further “Next”.
+For “Unit 2, ㅏ”, go back to the first item. For “random”, pick one item and wait. If I explicitly ask for a spelling check, check only my typed Korean and its spacing. Explain any change in one short line.
+Each row starts with a silent label. Each item between vertical bars is one turn. Read the items from left to right, then continue on the next row.
+13 · ㅏ / 아 | 아이 | 아빠
+Start now with only “아. 아.”</pre></details>
+</section>
+<section class="card" id="unit2" aria-labelledby="unit2-title">
+<div class="bar"><span class="code">U2</span><small>pp. 13–22</small><a href="#guide">All units</a></div>
+<h2 id="unit2-title">Ten basic vowels</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Practice section · U2"><option value="0">Page 13 · ㅏ</option><option value="1">Page 14 · ㅑ</option><option value="2">Page 15 · ㅓ</option><option value="3">Page 16 · ㅕ</option><option value="4">Page 17 · ㅗ</option><option value="5">Page 18 · ㅛ</option><option value="6">Page 19 · ㅜ</option><option value="7">Page 20 · ㅠ</option><option value="8">Page 21 · ㅡ</option><option value="9">Page 22 · ㅣ</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · First listen for 아. Say “Page 19” to jump to ㅜ.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · U2" aria-describedby="unit2-status">Copy prompt</button><span id="unit2-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now. Your entire first reply must be exactly “아. 아.” No greeting, setup, explanation or follow-up question.
+Read one item twice in slow, clear standard Seoul Korean. Then end your reply and wait. Never print or say timing cues, headings, labels or stage directions. Never run through a whole row. Only advance on “Next” or “다음”, unless I specifically choose a new page or group. My imitation is not a request to advance. Do not grade my pronunciation.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+For “slower”, repeat the current item more slowly. Give a short English meaning or a romanization only if I ask. If I choose a page or group, start at its first item. At the end, reply “Done” to a further “Next”.
+You can also use a letter as a jump command, for example “Unit 2, ㅏ”.
+Each row starts with a silent label. Each item between vertical bars is one turn. Read the items from left to right, then continue on the next row.
+13 · ㅏ / 아 | 아이 | 아빠
+14 · ㅑ / 야 | 야구 | 야채
+15 · ㅓ / 어 | 어머니 | 어디
+16 · ㅕ / 여 | 여우 | 여기
+17 · ㅗ / 오 | 오이 | 오리
+18 · ㅛ / 요 | 요리 | 요가
+19 · ㅜ / 우 | 우유 | 구두
+20 · ㅠ / 유 | 유리 | 휴지
+21 · ㅡ / 으 | 쓰다 | 그
+22 · ㅣ / 이 | 이 | 이마
+Start now with only “아. 아.”</pre></details>
+</section>
+<section class="card" id="unit3" aria-labelledby="unit3-title">
+<div class="bar"><span class="code">U3</span><small>pp. 24–30, 32–38</small><a href="#guide">All units</a></div>
+<h2 id="unit3-title">Fourteen basic consonants</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Practice section · U3"><option value="0">Page 24 · ㄱ</option><option value="1">Page 25 · ㄴ</option><option value="2">Page 26 · ㄷ</option><option value="3">Page 27 · ㅋ</option><option value="4">Page 28 · ㅌ</option><option value="5">Page 29 · ㄹ</option><option value="6">Page 30 · ㅁ</option><option value="7">Page 32 · ㅂ</option><option value="8">Page 33 · ㅍ</option><option value="9">Page 34 · ㅇ</option><option value="10">Page 35 · ㅎ</option><option value="11">Page 36 · ㅅ</option><option value="12">Page 37 · ㅈ</option><option value="13">Page 38 · ㅊ</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · First hear 기역 twice. Say “Next” for 가, then “Next” for 거. For Day 4, say “Page 32”.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · U3" aria-describedby="unit3-status">Copy prompt</button><span id="unit3-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now. Your entire first reply must be exactly “기역. 기역.” No greeting, setup, explanation or follow-up question.
+Read one item twice in slow, clear standard Seoul Korean. Then end your reply and wait. Never print or say timing cues, headings, labels or stage directions. Never run through a whole row. Only advance on “Next” or “다음”, unless I specifically choose a new page or group. My imitation is not a request to advance. Do not grade my pronunciation.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+For “slower”, repeat the current item more slowly. Give a short English meaning or a romanization only if I ask. If I choose a page or group, start at its first item. At the end, reply “Done” to a further “Next”.
+The first item in each row is the consonant name. The six syllables and two words that follow are eight separate turns. “Day 4” starts on page 32.
+Each row starts with a silent label. Each item between vertical bars is one turn. Read the items from left to right, then continue on the next row.
+24 · ㄱ / 기역 | 가 | 거 | 고 | 구 | 그 | 기 | 가구 | 고기
+25 · ㄴ / 니은 | 나 | 너 | 노 | 누 | 느 | 니 | 나무 | 누나
+26 · ㄷ / 디귿 | 다 | 더 | 도 | 두 | 드 | 디 | 다리 | 두부
+27 · ㅋ / 키읔 | 카 | 커 | 코 | 쿠 | 크 | 키 | 코 | 키
+28 · ㅌ / 티읕 | 타 | 터 | 토 | 투 | 트 | 티 | 토마토 | 기타
+29 · ㄹ / 리을 | 라 | 러 | 로 | 루 | 르 | 리 | 라디오 | 우리
+30 · ㅁ / 미음 | 마 | 머 | 모 | 무 | 므 | 미 | 머리 | 모자
+32 · ㅂ / 비읍 | 바 | 버 | 보 | 부 | 브 | 비 | 바다 | 비
+33 · ㅍ / 피읖 | 파 | 퍼 | 포 | 푸 | 프 | 피 | 포도 | 피아노
+34 · ㅇ / 이응 | 아 | 어 | 오 | 우 | 으 | 이 | 아기 | 이유
+35 · ㅎ / 히읗 | 하 | 허 | 호 | 후 | 흐 | 히 | 하나 | 허리
+36 · ㅅ / 시옷 | 사 | 서 | 소 | 수 | 스 | 시 | 소 | 사자
+37 · ㅈ / 지읒 | 자 | 저 | 조 | 주 | 즈 | 지 | 지도 | 자두
+38 · ㅊ / 치읓 | 차 | 처 | 초 | 추 | 츠 | 치 | 차 | 치마
+Start now with only “기역. 기역.”</pre></details>
+</section>
+<section class="card" id="unit4" aria-labelledby="unit4-title">
+<div class="bar"><span class="code">U4</span><small>pp. 40–44</small><a href="#guide">All units</a></div>
+<h2 id="unit4-title">Five double consonants</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Practice section · U4"><option value="0">Page 40 · ㄲ</option><option value="1">Page 41 · ㄸ</option><option value="2">Page 42 · ㅃ</option><option value="3">Page 43 · ㅆ</option><option value="4">Page 44 · ㅉ</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · Try “Hear the difference” to hear just one sound from a group. Guess it, then say “Next”.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · U4" aria-describedby="unit4-status">Copy prompt</button><span id="unit4-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now. Your entire first reply must be exactly “쌍기역. 쌍기역.” No greeting, setup, explanation or follow-up question.
+Read one item twice in slow, clear standard Seoul Korean. Then end your reply and wait. Never print or say timing cues, headings, labels or stage directions. Never run through a whole row. Only advance on “Next” or “다음”, unless I specifically choose a new page or group. My imitation is not a request to advance. Do not grade my pronunciation.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+For “slower”, repeat the current item more slowly. Give a short English meaning or a romanization only if I ask. If I choose a page or group, start at its first item. At the end, reply “Done” to a further “Next”.
+For “Hear the difference”, select just one of the contrasting syllables from the current row, excluding its name and last two words. Say it twice and wait. After a typed guess, briefly confirm the target. “Next” in this game moves to the next row. “Restart” returns to regular reading.
+Each row starts with a silent label. Each item between vertical bars is one turn. Read the items from left to right, then continue on the next row.
+40 · ㄲ / 쌍기역 | 가 | 카 | 까 | 까치 | 토끼
+41 · ㄸ / 쌍디귿 | 다 | 타 | 따 | 머리띠 | 또
+42 · ㅃ / 쌍비읍 | 바 | 파 | 빠 | 오빠 | 뽀뽀
+43 · ㅆ / 쌍시옷 | 사 | 싸 | 아저씨 | 쓰다
+44 · ㅉ / 쌍지읒 | 자 | 차 | 짜 | 짜다 | 가짜
+Start now with only “쌍기역. 쌍기역.”</pre></details>
+</section>
+<section class="card" id="unit5" aria-labelledby="unit5-title">
+<div class="bar"><span class="code">U5</span><small>pp. 46–56</small><a href="#guide">All units</a></div>
+<h2 id="unit5-title">Eleven compound vowels</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Practice section · U5"><option value="0">Page 46 · ㅐ</option><option value="1">Page 47 · ㅒ</option><option value="2">Page 48 · ㅔ</option><option value="3">Page 49 · ㅖ</option><option value="4">Page 50 · ㅘ</option><option value="5">Page 51 · ㅙ</option><option value="6">Page 52 · ㅚ</option><option value="7">Page 53 · ㅝ</option><option value="8">Page 54 · ㅞ</option><option value="9">Page 55 · ㅟ</option><option value="10">Page 56 · ㅢ</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · Hear the vowel in its own block before the two words. Say “Page 50” to jump to ㅘ.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · U5" aria-describedby="unit5-status">Copy prompt</button><span id="unit5-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now. Your entire first reply must be exactly “애. 애.” No greeting, setup, explanation or follow-up question.
+Read one item twice in slow, clear standard Seoul Korean. Then end your reply and wait. Never print or say timing cues, headings, labels or stage directions. Never run through a whole row. Only advance on “Next” or “다음”, unless I specifically choose a new page or group. My imitation is not a request to advance. Do not grade my pronunciation.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+For “slower”, repeat the current item more slowly. Give a short English meaning or a romanization only if I ask. If I choose a page or group, start at its first item. At the end, reply “Done” to a further “Next”.
+If asked about similar sounds, explain briefly that many speakers in Seoul pronounce ㅐ and ㅔ alike, and ㅙ, ㅚ and ㅞ alike. A repeated block can be both a sound model and a word.
+Each row starts with a silent label. Each item between vertical bars is one turn. Read the items from left to right, then continue on the next row.
+46 · ㅐ / 애 | 개 | 노래
+47 · ㅒ / 얘 | 얘기 | 얘기해요
+48 · ㅔ / 에 | 게 | 세수
+49 · ㅖ / 예 | 예 | 시계
+50 · ㅘ / 와 | 사과 | 과자
+51 · ㅙ / 왜 | 돼지 | 왜
+52 · ㅚ / 외 | 회사 | 외투
+53 · ㅝ / 워 | 뭐 | 샤워
+54 · ㅞ / 웨 | 웨이터 | 스웨터
+55 · ㅟ / 위 | 귀 | 쉬다
+56 · ㅢ / 의 | 의사 | 의자
+Start now with only “애. 애.”</pre></details>
+</section>
+<section class="card" id="unit6" aria-labelledby="unit6-title">
+<div class="bar"><span class="code">U6</span><small>pp. 58–70</small><a href="#guide">All units</a></div>
+<h2 id="unit6-title">Final consonants</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Practice section · U6"><option value="0">Page 59</option><option value="1">Page 60</option><option value="2">Page 61</option><option value="3">Page 62</option><option value="4">Page 63</option><option value="5">Page 64</option><option value="6">Page 66</option><option value="7">Page 67</option><option value="8">Page 68</option><option value="9">Page 69</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · Say “Page 67” for the eight practice words or “Unit 6 sound game” for page 70. Use D6 for dictation.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · U6" aria-describedby="unit6-status">Copy prompt</button><span id="unit6-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now. Your entire first reply must be exactly “책. 책.” No greeting, setup, explanation or follow-up question.
+Read one item twice in slow, clear standard Seoul Korean. Then end your reply and wait. Never print or say timing cues, headings, labels or stage directions. Never run through a whole row. Only advance on “Next” or “다음”, unless I specifically choose a new page or group. My imitation is not a request to advance. Do not grade my pronunciation.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+For “slower”, repeat the current item more slowly. Give a short English meaning or a romanization only if I ask. If I choose a page or group, start at its first item. At the end, reply “Done” to a further “Next”.
+For “Unit 6 sound game” or “Page 70”, pick just one word from group 1 and say it twice. Wait while I circle it. “Again” repeats the same choice. “Next” picks one from the next group. For “Review group” and a number, read that group one word per turn. “Restart” returns to regular reading.
+Game groups only, in order, with a slash between groups.
+밤 밥 방 / 간 갈 감 / 산 상 삼 / 곧 곡 공 / 문 물 묵 / 집 짐 진
+Each row starts with a silent label. Each item between vertical bars is one turn. Read the items from left to right, then continue on the next row.
+59 / 책 | 부엌 | 밖
+60 / 산 | 눈 | 돈
+61 / 옷 | 꽃 | 밭
+62 / 물 | 달 | 발
+63 / 밤 | 김치 | 봄
+64 / 밥 | 앞 | 집
+66 / 방 | 강 | 가방
+67 / 한국 | 사람 | 친구 | 선생님 | 공부 | 시장 | 음식 | 냉면
+68 / 음악 | 한국어 | 맛있어요 | 좋아요 | 많이 | 합니다 | 감사합니다
+69 / 닭 | 앉다 | 읽다 | 없다 | 많다
+Start now with only “책. 책.”</pre></details>
+</section>
+<section class="card" id="dict6" aria-labelledby="dict6-title">
+<div class="bar"><span class="code">D6</span><small>p. 71</small><a href="#guide">All units</a></div>
+<h2 id="dict6-title">Listen and write</h2>
+
+<div class="player" hidden>
+<div class="playrow"><strong>Listen here</strong><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · Ten words. Write one, then say “Next”. After all ten words, turn page 71 upside down to check.</p>
+<p class="safe"><b>Keep the list closed.</b> The pasted text and chat transcript may show answers. Look away as you paste and listen, or ask a partner to help.</p>
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · D6" aria-describedby="dict6-status">Copy prompt</button><span id="dict6-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt and answers</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Give me dictation. Begin now with only “Number one. 밥. 밥.” No greeting or instructions.
+One item per reply. Say its number once in English, then the Korean item twice, slowly and naturally. Stop completely. Never read the label, any other item, timing cues, stage directions or punctuation names. Do not add clues, romanization, translations or an answer key. When voice is available, speak directly. Never claim you can hide a transcript.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+Only move on after my explicit command. Do not score my pronunciation. For “slower”, repeat just this item more slowly.
+Use the ten items in order. After the last one, respond to “Next” with “Done”.
+Each vertical bar separates items.
+Dictation / 밥 | 산 | 꽃 | 물 | 김치 | 가방 | 책 | 집 | 옷 | 강
+Begin now with only “Number one. 밥. 밥.”</pre></details>
+</section>
+<section class="card" id="unit7" aria-labelledby="unit7-title">
+<div class="bar"><span class="code">U7</span><small>pp. 79–81</small><a href="#guide">All units</a></div>
+<h2 id="unit7-title">Blocks and notebook writing</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Practice section · U7"><option value="0">Page 79</option><option value="1">Page 80</option><option value="2">Page 81</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · Listen to a whole word or sentence. Try “Page 81” for writing on lines.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · U7" aria-describedby="unit7-status">Copy prompt</button><span id="unit7-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now. Your entire first reply must be exactly “한국어. 한국어.” No greeting, setup, explanation or follow-up question.
+Read one item twice in slow, clear standard Seoul Korean. Then end your reply and wait. Never print or say timing cues, headings, labels or stage directions. Never run through a whole row. Only advance on “Next” or “다음”, unless I specifically choose a new page or group. My imitation is not a request to advance. Do not grade my pronunciation.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+For “slower”, repeat the current item more slowly. Give a short English meaning or a romanization only if I ask. If I choose a page or group, start at its first item. At the end, reply “Done” to a further “Next”.
+A sentence is a single item. Read it twice with its original punctuation.
+Each row starts with a silent label. Each item between vertical bars is one turn. Read the items from left to right, then continue on the next row.
+79 / 한국어 | 사랑해요 | 감사합니다
+80 / 학교 | 친구 | 사랑 | 한국어 | 감사합니다 | 안녕하세요
+81 / 저는 학생이에요. | 한국어를 공부해요. | 감사합니다.
+Start now with only “한국어. 한국어.”</pre></details>
+</section>
+<section class="card" id="unit8" aria-labelledby="unit8-title">
+<div class="bar"><span class="code">U8</span><small>pp. 83–84</small><a href="#guide">All units</a></div>
+<h2 id="unit8-title">Your name in Hangul</h2>
+
+
+<p class="focus"><b>AI chat</b> · Use a sample name from page 83 or a nickname. The chat asks how you say it.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · U8" aria-describedby="unit8-status">Copy prompt</button><span id="unit8-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Answer the first question. Say <b>Start</b> to hear the question again.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now by asking only “Which nickname would you like to try, and how do you say it?” Do not ask for my legal name, country or other personal details.
+Once I give a sample name or nickname, suggest a common Hangul spelling based on the pronunciation. If the sound is unclear, ask one short question. Do not claim there is only one official form. Read the suggested form slowly, syllable by syllable, three times, with no spoken timing cues. Then stop.
+“Start” or “시작” and “Again” or “다시” repeat the current step. “Next” or “다음” gives one example with 제 이름은 followed by that name and 이에요 after a final consonant or 예요 after a vowel. “Restart” or “처음부터 시작” asks for a new nickname.</pre></details>
+</section>
+<section class="card" id="unit9" aria-labelledby="unit9-title">
+<div class="bar"><span class="code">U9</span><small>pp. 86–99</small><a href="#guide">All units</a></div>
+<h2 id="unit9-title">Everyday words and phrases</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Practice section · U9"><option value="0">Page 86 · Greetings and basics</option><option value="1">Page 87 · Greetings and basics</option><option value="2">Page 88 · Food</option><option value="3">Page 89 · Food</option><option value="4">Page 90 · At the café</option><option value="5">Page 91 · At the café</option><option value="6">Page 92 · Travel and places</option><option value="7">Page 93 · Travel and places</option><option value="8">Page 94 · Family and people</option><option value="9">Page 95 · Family and people</option><option value="10">Page 96 · Feelings and describing</option><option value="11">Page 97 · Feelings and describing</option><option value="12">Page 98 · School and work</option><option value="13">Page 99 · School and work</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · Seven themes, 17 items each. Say a theme such as “At the café” or a page number. Try “Quiz” for a word to translate.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · U9" aria-describedby="unit9-status">Copy prompt</button><span id="unit9-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now. Your entire first reply must be exactly “안녕하세요. 안녕하세요.” No greeting, setup, explanation or follow-up question.
+Read one item twice in slow, clear standard Seoul Korean. Then end your reply and wait. Never print or say timing cues, headings, labels or stage directions. Never run through a whole row. Only advance on “Next” or “다음”, unless I specifically choose a new page or group. My imitation is not a request to advance. Do not grade my pronunciation.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+For “slower”, repeat the current item more slowly. Give a short English meaning or a romanization only if I ask. If I choose a page or group, start at its first item. At the end, reply “Done” to a further “Next”.
+Each theme has two rows. If I name a theme, start at the first row of that theme and stop after its second row. For “Quiz”, read one random item twice from the selected theme. Wait for my English meaning before giving brief feedback. In quiz mode “Next” gives another item and “Restart” returns to regular reading.
+Each row starts with a silent label. Each item between vertical bars is one turn. Read the items from left to right, then continue on the next row.
+86 · Greetings and basics / 안녕하세요 | 감사합니다 | 고맙습니다 | 죄송합니다 | 미안해요 | 네 | 아니요 | 안녕히 가세요 | 안녕히 계세요
+87 · Greetings and basics / 괜찮아요 | 잠깐만요 | 실례합니다 | 주세요 | 얼마예요? | 이거 | 저거 | 여기
+88 · Food / 밥 | 김치 | 라면 | 비빔밥 | 불고기 | 떡볶이 | 김밥 | 만두 | 치킨
+89 · Food / 국 | 물 | 맥주 | 사과 | 딸기 | 맛있어요 | 매워요 | 배고파요
+90 · At the café / 커피 | 아메리카노 | 녹차 | 우유 | 케이크 | 빵 | 얼음 | 뜨거운 | 차가운
+91 · At the café / 아이스 | 컵 | 빨대 | 메뉴 | 영수증 | 포장 | 카드 | 계산
+92 · Travel and places / 공항 | 호텔 | 지하철 | 버스 | 택시 | 역 | 화장실 | 편의점 | 시장
+93 · Travel and places / 병원 | 약국 | 은행 | 표 | 지도 | 출구 | 입구 | 서울
+94 · Family and people / 가족 | 엄마 | 아빠 | 할머니 | 할아버지 | 형 | 오빠 | 누나 | 언니
+95 · Family and people / 동생 | 친구 | 선생님 | 남자 | 여자 | 아기 | 사람 | 이름
+96 · Feelings and describing / 좋아요 | 싫어요 | 행복해요 | 슬퍼요 | 피곤해요 | 재미있어요 | 예뻐요 | 멋있어요 | 커요
+97 · Feelings and describing / 작아요 | 많아요 | 비싸요 | 싸요 | 더워요 | 추워요 | 사랑해요 | 보고 싶어요
+98 · School and work / 학교 | 학생 | 회사 | 일 | 책 | 공책 | 연필 | 볼펜 | 한국어
+99 · School and work / 숙제 | 시험 | 수업 | 전화 | 이메일 | 회의 | 시간 | 내일
+Start now with only “안녕하세요. 안녕하세요.”</pre></details>
+</section>
+<section class="card" id="unit10" aria-labelledby="unit10-title">
+<div class="bar"><span class="code">U10</span><small>pp. 101–108</small><a href="#guide">All units</a></div>
+<h2 id="unit10-title">Short sentences</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Practice section · U10"><option value="0">Page 101 · Spacing</option><option value="1">Page 102 · Introduce yourself</option><option value="2">Page 103 · Order at a café</option><option value="3">Page 104 · Ask the way</option><option value="4">Page 105 · Notes and messages</option><option value="5">Page 106 · A birthday card</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · Say “Page 103” for ordering at a café. Type “Check” with a practice sentence to review spelling and spacing.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · U10" aria-describedby="unit10-status">Copy prompt</button><span id="unit10-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now. Your entire first reply must be exactly “저는 학생이에요. 저는 학생이에요.” No greeting, setup, explanation or follow-up question.
+Read one item twice in slow, clear standard Seoul Korean. Then end your reply and wait. Never print or say timing cues, headings, labels or stage directions. Never run through a whole row. Only advance on “Next” or “다음”, unless I specifically choose a new page or group. My imitation is not a request to advance. Do not grade my pronunciation.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+For “slower”, repeat the current item more slowly. Give a short English meaning or a romanization only if I ask. If I choose a page or group, start at its first item. At the end, reply “Done” to a further “Next”.
+A whole sentence is one item. Keep its original punctuation. If I send “Check” followed by a Korean sentence, show its corrected spelling and spacing only. Explain each change in one short line. Then wait.
+Each row starts with a silent label. Each item between vertical bars is one turn. Read the items from left to right, then continue on the next row.
+101 · Spacing / 저는 학생이에요. | 물 주세요. | 내일 만나요.
+102 · Introduce yourself / 안녕하세요. | 저는 에마예요. | 저는 미국 사람이에요. | 만나서 반가워요. | 저는 한국어를 공부해요. | 잘 부탁드립니다.
+103 · Order at a café / 아메리카노 한 잔 주세요. | 아이스로 주세요. | 여기서 먹을 거예요. | 포장해 주세요. | 카드로 계산할게요. | 영수증 주세요.
+104 · Ask the way / 화장실이 어디예요? | 지하철역이 어디예요? | 여기에서 멀어요? | 오른쪽으로 가세요. | 왼쪽으로 가세요. | 쭉 가세요.
+105 · Notes and messages / 내일 만나요. | 전화 주세요. | 오늘 늦어요. | 냉장고에 김밥 있어요. | 고마워요!
+106 · A birthday card / 생일 축하해요! | 행복한 하루 보내세요. | 항상 고마워요. | 사랑해요.
+Start now with only “저는 학생이에요. 저는 학생이에요.”</pre></details>
+</section>
+<section class="card" id="unit11" aria-labelledby="unit11-title">
+<div class="bar"><span class="code">U11</span><small>pp. 110–115</small><a href="#guide">All units</a></div>
+<h2 id="unit11-title">Read real handwriting</h2>
+
+<div class="player" hidden>
+<div class="playrow"><strong>Café board · p. 112</strong><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · Say “Page 112” for the café board. Or send a short word you wrote. A cropped photo of your own writing is optional.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · U11" aria-describedby="unit11-status">Copy prompt</button><span id="unit11-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Answer the first question. Say <b>Start</b> to hear the question again.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Begin now by asking only “Would you like page 112 or a sample of your own writing?” No other introduction.
+If I say “Page 112”, “Menu” or “112”, read only the first menu item with its price twice, then stop. Each bar separates menu items. Use spoken Korean prices in won. Preserve the spellings on the board when writing.
+아메리카노 4,500원 | 카페라떼 5,000원 | 녹차 4,800원 | 유자차 4,000원
+For my own sample, use a typed word or a cropped photo of my own writing with no identifying details. Read just the first word twice in Korean and show it in printed Hangul. If unclear, ask me to type it. Never infer personal details.
+For both activities, give only one item per reply. Never say or print timing cues. “Start” or “시작” and “Again” or “다시” repeat the current step. “Next” or “다음” gives just the next item. At the end, say “Done”. “Restart” or “처음부터 시작” returns to the first item of the chosen activity. If I have not chosen yet, repeat your opening question.</pre></details>
+</section>
+<section class="card" id="test" aria-labelledby="test-title">
+<div class="bar"><span class="code">T</span><small>pp. 117–120</small><a href="#guide">All units</a></div>
+<h2 id="test-title">Final test · Parts 1–3</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Practice section · T"><option value="0">Part 1 · p. 118</option><option value="1">Part 2 · p. 119</option><option value="2">Part 3 · p. 120</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Listen</button><button type="button" class="again" disabled>Again</button><button type="button" class="next" disabled>Next</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>AI chat</b> · Start with Part 1. Say “Test Part 2” or “Test Part 3” to change parts. Finish all five parts before checking page 123.</p>
+<p class="safe"><b>Keep the list closed.</b> The pasted text and chat transcript may show answers. Look away as you paste and listen, or ask a partner to help.</p>
+<div class="action"><button type="button" class="copy" aria-label="Copy prompt · T" aria-describedby="test-status">Copy prompt</button><span id="test-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>Paste and send in a new chat. Listen for the first item twice. If silent, switch to voice and say <b>Start</b>.</p><p><b>Next</b> to continue · <b>Again</b> to repeat · <b>Restart</b> to start over</p></div>
+<p class="note">Asked to reopen the site? Tap <b>Cancel</b> and say <b>Start</b>. <a href="#help">Help</a></p>
+<details><summary>View prompt and answers</summary><pre class="prompt">This lesson takes place entirely in this chat. Use only the material supplied here. Do not use tools, search, open pages or other apps, or ask to open anything.
+Give me dictation. Begin now with only “Number one. 거. 거.” No greeting or instructions.
+One item per reply. Say its number once in English, then the Korean item twice, slowly and naturally. Stop completely. Never read the label, any other item, timing cues, stage directions or punctuation names. Do not add clues, romanization, translations or an answer key. When voice is available, speak directly. Never claim you can hide a transcript.
+“Start” or “시작” plays the current item from its beginning, or the first item if none has played. “Again” or “다시” repeats it. “Next” or “다음” advances by exactly one item. “Restart” or “처음부터 시작” goes back to the first item.
+Only move on after my explicit command. Do not score my pronunciation. For “slower”, repeat just this item more slowly.
+Start with Part 1. “Test Part 1”, “Test Part 2” or “Test Part 3” jumps to the first item of that part. Stop at the end of each part and wait for me to choose the next part. Each part starts at number one. “Restart” resets the current part.
+Each vertical bar separates items.
+Part 1 / 거 | 고 | 수 | 미 | 하 | 쭈 | 파 | 개 | 뭐 | 의
+Part 2 / 우유 | 바다 | 사과 | 토끼 | 학교 | 김치 | 지하철 | 선생님 | 괜찮아요 | 맛있어요
+Part 3 / 물 주세요. | 화장실이 어디예요? | 저는 학생이에요. | 내일 만나요. | 생일 축하해요!
+Begin now with only “Number one. 거. 거.”</pre></details>
+</section>
+<section class="card" id="errata"><div class="bar"><span class="code">ERR</span><a href="#guide">All units</a></div><h2>Corrections</h2><p class="focus">No corrections yet. Found a mistake? Tell us through woosunai.com.</p></section>
+<footer class="note">Kwangwoo Song · Miseon Park · Woosun Planning</footer>
 </main>
 <script>
-document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){var p=b.parentElement.querySelector('pre.prompt');var t=p.textContent;
-function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},1500)}
-var ok=false;function fb(){if(ok)return;ok=true;fallback(t);done()}if(navigator.clipboard){var tm=setTimeout(fb,1000);navigator.clipboard.writeText(t).then(function(){if(ok)return;ok=true;clearTimeout(tm);done()},function(){clearTimeout(tm);fb()})}else{fb()}})});
-function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
-
+'use strict';
+function selectCopy(text){
+  const prior=document.activeElement;
+  const box=document.createElement('textarea');
+  box.value=text;
+  box.setAttribute('readonly','');
+  box.setAttribute('aria-label','Prompt to copy');
+  box.style.cssText='position:fixed;top:0;left:0;width:2px;height:2px;opacity:0;font-size:16px';
+  document.body.appendChild(box);
+  try{
+    box.focus({preventScroll:true});
+    box.select();
+    box.setSelectionRange(0,box.value.length);
+    return document.execCommand('copy')===true;
+  }catch(_){return false}
+  finally{
+    box.remove();
+    if(prior)prior.focus({preventScroll:true});
+  }
+}
+document.querySelectorAll('button.copy').forEach(button=>{
+  button.addEventListener('click',async()=>{
+    const card=button.closest('.card');
+    const text=card.querySelector('.prompt').textContent.trim();
+    const state=card.querySelector('.action [role=status]');
+    document.querySelectorAll('.action [role=status]').forEach(s=>s.textContent='');
+    const sensitive=card.id==='dict6'||card.id==='test';
+    if(sensitive)card.querySelector('details').open=false;
+    button.disabled=true;
+    state.textContent='Copying…';
+    let ok=false;
+    try{
+      if(navigator.clipboard?.writeText){
+        await navigator.clipboard.writeText(text);
+        ok=true;
+      }else ok=selectCopy(text);
+    }catch(_){ok=selectCopy(text)}
+    finally{
+      button.disabled=false;
+      if(ok)state.textContent='Copied. Paste and send in a new chat.';
+      else state.textContent=sensitive?'Copy failed. Ask a partner to copy the hidden prompt.':'Copy failed. Open “View prompt” and copy the text manually.';
+    }
+  });
+});
+function markCurrent(){
+  if(location.hash==='#help')document.getElementById('help').open=true;
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.hash===location.hash)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+document.querySelectorAll('a[href="#help"]').forEach(a=>a.addEventListener('click',()=>document.getElementById('help').open=true));
+window.addEventListener('hashchange',markCurrent);
+markCurrent();
+const lessons={"setup": [["아", "아이", "아빠"]], "unit2": [["아", "아이", "아빠"], ["야", "야구", "야채"], ["어", "어머니", "어디"], ["여", "여우", "여기"], ["오", "오이", "오리"], ["요", "요리", "요가"], ["우", "우유", "구두"], ["유", "유리", "휴지"], ["으", "쓰다", "그"], ["이", "이", "이마"]], "unit3": [["기역", "가", "거", "고", "구", "그", "기", "가구", "고기"], ["니은", "나", "너", "노", "누", "느", "니", "나무", "누나"], ["디귿", "다", "더", "도", "두", "드", "디", "다리", "두부"], ["키읔", "카", "커", "코", "쿠", "크", "키", "코", "키"], ["티읕", "타", "터", "토", "투", "트", "티", "토마토", "기타"], ["리을", "라", "러", "로", "루", "르", "리", "라디오", "우리"], ["미음", "마", "머", "모", "무", "므", "미", "머리", "모자"], ["비읍", "바", "버", "보", "부", "브", "비", "바다", "비"], ["피읖", "파", "퍼", "포", "푸", "프", "피", "포도", "피아노"], ["이응", "아", "어", "오", "우", "으", "이", "아기", "이유"], ["히읗", "하", "허", "호", "후", "흐", "히", "하나", "허리"], ["시옷", "사", "서", "소", "수", "스", "시", "소", "사자"], ["지읒", "자", "저", "조", "주", "즈", "지", "지도", "자두"], ["치읓", "차", "처", "초", "추", "츠", "치", "차", "치마"]], "unit4": [["쌍기역", "가", "카", "까", "까치", "토끼"], ["쌍디귿", "다", "타", "따", "머리띠", "또"], ["쌍비읍", "바", "파", "빠", "오빠", "뽀뽀"], ["쌍시옷", "사", "싸", "아저씨", "쓰다"], ["쌍지읒", "자", "차", "짜", "짜다", "가짜"]], "unit5": [["애", "개", "노래"], ["얘", "얘기", "얘기해요"], ["에", "게", "세수"], ["예", "예", "시계"], ["와", "사과", "과자"], ["왜", "돼지", "왜"], ["외", "회사", "외투"], ["워", "뭐", "샤워"], ["웨", "웨이터", "스웨터"], ["위", "귀", "쉬다"], ["의", "의사", "의자"]], "unit6": [["책", "부엌", "밖"], ["산", "눈", "돈"], ["옷", "꽃", "밭"], ["물", "달", "발"], ["밤", "김치", "봄"], ["밥", "앞", "집"], ["방", "강", "가방"], ["한국", "사람", "친구", "선생님", "공부", "시장", "음식", "냉면"], ["음악", "한국어", "맛있어요", "좋아요", "많이", "합니다", "감사합니다"], ["닭", "앉다", "읽다", "없다", "많다"]], "dict6": [["밥", "산", "꽃", "물", "김치", "가방", "책", "집", "옷", "강"]], "unit7": [["한국어", "사랑해요", "감사합니다"], ["학교", "친구", "사랑", "한국어", "감사합니다", "안녕하세요"], ["저는 학생이에요.", "한국어를 공부해요.", "감사합니다."]], "unit9": [["안녕하세요", "감사합니다", "고맙습니다", "죄송합니다", "미안해요", "네", "아니요", "안녕히 가세요", "안녕히 계세요"], ["괜찮아요", "잠깐만요", "실례합니다", "주세요", "얼마예요?", "이거", "저거", "여기"], ["밥", "김치", "라면", "비빔밥", "불고기", "떡볶이", "김밥", "만두", "치킨"], ["국", "물", "맥주", "사과", "딸기", "맛있어요", "매워요", "배고파요"], ["커피", "아메리카노", "녹차", "우유", "케이크", "빵", "얼음", "뜨거운", "차가운"], ["아이스", "컵", "빨대", "메뉴", "영수증", "포장", "카드", "계산"], ["공항", "호텔", "지하철", "버스", "택시", "역", "화장실", "편의점", "시장"], ["병원", "약국", "은행", "표", "지도", "출구", "입구", "서울"], ["가족", "엄마", "아빠", "할머니", "할아버지", "형", "오빠", "누나", "언니"], ["동생", "친구", "선생님", "남자", "여자", "아기", "사람", "이름"], ["좋아요", "싫어요", "행복해요", "슬퍼요", "피곤해요", "재미있어요", "예뻐요", "멋있어요", "커요"], ["작아요", "많아요", "비싸요", "싸요", "더워요", "추워요", "사랑해요", "보고 싶어요"], ["학교", "학생", "회사", "일", "책", "공책", "연필", "볼펜", "한국어"], ["숙제", "시험", "수업", "전화", "이메일", "회의", "시간", "내일"]], "unit10": [["저는 학생이에요.", "물 주세요.", "내일 만나요."], ["안녕하세요.", "저는 에마예요.", "저는 미국 사람이에요.", "만나서 반가워요.", "저는 한국어를 공부해요.", "잘 부탁드립니다."], ["아메리카노 한 잔 주세요.", "아이스로 주세요.", "여기서 먹을 거예요.", "포장해 주세요.", "카드로 계산할게요.", "영수증 주세요."], ["화장실이 어디예요?", "지하철역이 어디예요?", "여기에서 멀어요?", "오른쪽으로 가세요.", "왼쪽으로 가세요.", "쭉 가세요."], ["내일 만나요.", "전화 주세요.", "오늘 늦어요.", "냉장고에 김밥 있어요.", "고마워요!"], ["생일 축하해요!", "행복한 하루 보내세요.", "항상 고마워요.", "사랑해요."]], "unit11": [["아메리카노 사천오백 원", "카페라떼 오천 원", "녹차 사천팔백 원", "유자차 사천 원"]], "test": [["거", "고", "수", "미", "하", "쭈", "파", "개", "뭐", "의"], ["우유", "바다", "사과", "토끼", "학교", "김치", "지하철", "선생님", "괜찮아요", "맛있어요"], ["물 주세요.", "화장실이 어디예요?", "저는 학생이에요.", "내일 만나요.", "생일 축하해요!"]]};
+const voiceEngine=window.speechSynthesis;
+let playing=null;
+function stopVoice(){
+  if(!playing)return;
+  const previous=playing;
+  playing=null;
+  clearTimeout(previous.timer);
+  try {voiceEngine.cancel()}catch(_) {}
+}
+function findVoice(){
+  if(!voiceEngine||!window.SpeechSynthesisUtterance)return;
+  let korean=[];
+  try{korean=voiceEngine.getVoices().filter(v=>/^ko(?:[-_]|$)/i.test(v.lang));}catch(_){}
+  const local=korean.filter(v=>v.localService);
+  const preferred=items=>items.find(v=>/^ko[-_]KR$/i.test(v.lang))||items[0];
+  return preferred(local)||(location.protocol==='https:'?preferred(korean):undefined);
+}
+findVoice();
+Object.entries(lessons).forEach(([id,groups])=>{
+  const card=document.getElementById(id);
+  const player=card.querySelector('.player');
+  const section=player.querySelector('select');
+  const hiddenTest=['dict6','test'].includes(id);
+  const listen=player.querySelector('.listen');
+  const again=player.querySelector('.again');
+  const next=player.querySelector('.next');
+  const status=player.querySelector('.voice');
+  const count=player.querySelector('.count');
+  let row=0,item=0,started=false;
+  function update(){
+    count.textContent='Item '+(item+1)+' of '+groups[row].length;
+    again.disabled=!started;
+    next.disabled=!started || (item===groups[row].length-1&&(hiddenTest||row===groups.length-1));
+    listen.textContent=started?'Restart':'Listen';
+    if(section)section.value=String(row);
+  }
+  function resetRow(){
+    stopVoice();
+    item=0;
+    row=section?Number(section.value):0;
+    started=false;
+    status.textContent='Tap Listen to hear one item twice.';
+    if(hiddenTest)card.querySelector('details').open=false;
+    update();
+  }
+  function play(advance){
+    stopVoice();
+    if(hiddenTest)card.querySelector('details').open=false;
+    const voice=findVoice();
+    if(!voice){
+      status.textContent='No Korean voice found. Try Listen again, install a Korean voice, or use Copy prompt.';
+      return;
+    }
+    if(advance){
+      if(item+1<groups[row].length)item++;
+      else if(!hiddenTest&&row+1<groups.length){row++; item=0}
+      else return;
+    }
+    const word=groups[row][item];
+    const phrase=/[.?!]$/.test(word)?word:word+'.';
+    const current={};
+    playing=current;
+    function failed(){
+      if(playing!==current)return;
+      stopVoice();
+      status.textContent='Audio unavailable. Check your volume and Korean voice, then try Again or use Copy prompt.';
+    }
+    try{
+      const sound=new SpeechSynthesisUtterance(phrase+' '+phrase);
+      current.sound=sound;
+      sound.lang=voice.lang;
+      sound.voice=voice;
+      sound.rate=0.8;
+      sound.onerror=failed;
+      sound.onend=()=>{
+        if(playing!==current)return;
+        clearTimeout(current.timer);
+        playing=null;
+      };
+      current.timer=setTimeout(failed,30000);
+      started=true;
+      update();
+      if(hiddenTest){
+        if(!next.disabled)status.textContent='Write what you hear. Tap Next when ready.';
+        else if(id==='dict6')status.textContent='Last item. Finish writing before checking the key.';
+        else if(row<groups.length-1)status.textContent='Last item. Select the next part when ready.';
+        else status.textContent='Now do Parts 4 and 5 on pages 121–122. Then check pages 123–124.';
+      }else{
+        const line=document.createElement('span');
+        line.lang='ko';
+        line.textContent=word;
+        status.replaceChildren(line);
+      }
+      if(voiceEngine.paused)voiceEngine.resume();
+      voiceEngine.speak(sound);
+    }catch(_){failed()}
+  }
+  if(section)section.addEventListener('change',resetRow);
+  listen.addEventListener('click',()=>{ if(started){if(section&&id!=='test')section.value='0';resetRow()} play(false) });
+  again.addEventListener('click',()=>play(false));
+  next.addEventListener('click',()=>play(true));
+  resetRow();
+  player.hidden=false;
+});
+window.addEventListener('pagehide',stopVoice);
+window.addEventListener('hashchange',stopVoice);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
 </script>
 <script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "86f1c8a3428a40";if(window.wcs) {wcs_do();}</script>
