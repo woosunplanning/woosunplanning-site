@@ -46,6 +46,8 @@ button:hover{filter:brightness(1.12)}
 @media(max-width:440px){button{width:100%}.bar{gap:.52em}main{padding:20px 12px 50vh}h2{font-size:1.15rem}}
 @media print{main{padding:0}.action,nav,.bar a{display:none}.card{break-inside:avoid}.prompt{background:white}}
 .player{border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0 10px}
+.controls{display:flex;flex-wrap:wrap;gap:6px}.controls button{white-space:normal}
+@media(max-width:360px){.controls button{flex:1 1 100%}}
 .playrow{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;margin-bottom:8px}
 .playrow select{height:46px;line-height:1.4;max-width:100%;font:16px Arial,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:0 8px}
 .player .voice[role=status]{display:block;min-height:1.5em;color:var(--muted);font-weight:450;font-size:.9rem;margin-top:6px}
@@ -460,7 +462,7 @@ Hazme un dictado. Empieza ya solo con «Número uno. 거. 거.» Sin saludo ni i
 Un elemento por respuesta. Di su número una vez en español y luego el elemento coreano dos veces, despacio y con naturalidad. Para por completo. Nunca leas la etiqueta, otros elementos, indicaciones de tiempo, acotaciones ni nombres de signos. No añadas pistas, romanización, traducciones ni clave de respuestas. Si hay voz, habla directamente. Nunca digas que puedes ocultar la transcripción.
 «Empieza» o «시작» reproduce el elemento actual desde el principio, o el primero si aún no ha sonado ninguno. «Otra vez» o «다시» lo repite. «Siguiente» o «다음» avanza exactamente un elemento. «Desde el principio» o «처음부터 시작» vuelve al primer elemento.
 Avanza solo tras mi orden explícita. No puntúes mi pronunciación. Con «más despacio», repite solo este elemento más lento.
-Empieza por la parte 1. «Examen parte 1», «Examen parte 2» o «Examen parte 3» salta al primer elemento de esa parte. Para al final de cada parte y espera a que elija la siguiente. Cada parte empieza en el número uno. «Desde el principio» reinicia la parte actual.
+Empieza por la parte 1. «Examen parte 1», «Examen parte 2» o «Examen parte 3» salta al primer elemento de esa parte. Para al final de cada parte y espera a que elija la siguiente. Cada parte empieza en el número uno. «Desde el principio» vuelve al primer elemento de la parte actual.
 Cada barra vertical separa elementos.
 Parte 1 / 거 | 고 | 수 | 미 | 하 | 쭈 | 파 | 개 | 뭐 | 의
 Parte 2 / 우유 | 바다 | 사과 | 토끼 | 학교 | 김치 | 지하철 | 선생님 | 괜찮아요 | 맛있어요
@@ -559,7 +561,7 @@ Object.entries(lessons).forEach(([id,groups])=>{
     count.textContent='Elemento '+(item+1)+' de '+groups[row].length;
     again.disabled=!started;
     next.disabled=!started || (item===groups[row].length-1&&(hiddenTest||row===groups.length-1));
-    listen.textContent=started?'Reiniciar':'Escuchar';
+    listen.textContent=started?'Reiniciar unidad':'Escuchar';
     if(section)section.value=String(row);
   }
   function resetRow(){
