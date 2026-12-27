@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5M7QZKSQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<title>Hangul schreiben in 14 Tagen – Prompts zum Lesenüben mit KI</title>
+<link rel="canonical" href="https://woosunai.com/hangul/de/">
+<link rel="alternate" hreflang="en" href="https://woosunai.com/hangul/">
+<link rel="alternate" hreflang="es" href="https://woosunai.com/hangul/es/">
+<link rel="alternate" hreflang="de" href="https://woosunai.com/hangul/de/">
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="Hangul schreiben in 14 Tagen – Prompts zum Lesenüben mit KI">
+<meta property="og:url" content="https://woosunai.com/hangul/de/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Woosun Planning">
+<meta name="description" content="Fertige Prompts zum Übungsbuch Hangul schreiben in 14 Tagen: Höre koreanische Buchstaben und Wörter, sprich sie nach und wiederhole sie, so oft du willst.">
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d242c;--muted:#495764;--card:#fff;--line:#dadbd8;--acc:#234f7d;--light:#ecf3fa;--inv:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--muted:#c1c5c9;--card:#1f1f1d;--line:#444945;--acc:#9cc8f0;--light:#293744;--inv:#122435}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.52 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 42vh}
+h1{font-size:clamp(1.42rem,4.5vw,2.05rem);line-height:1.2;margin:0 0 6px;letter-spacing:-.035em}
+h2{font-size:1.26rem;line-height:1.25;margin:.45rem 0 .4rem}
+p{margin:.5rem 0}.lead,.note,.focus{color:var(--muted)}.note{font-size:.92rem}
+a{color:var(--acc);text-underline-offset:.19em}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+nav a{min-width:47px;min-height:44px;text-align:center;padding:9px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:.95rem;font-weight:600;background:var(--card)}
+nav a:hover,nav a[aria-current]{background:var(--light);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:clamp(15px,3.8vw,24px);margin:0 0 18px;scroll-margin-top:12px}
+.card:target{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+small{font-size:.84rem;color:var(--muted);font-weight:500}
+.bar{display:flex;align-items:center;gap:.8em;flex-wrap:wrap}
+.bar a{margin-left:auto;font-size:.9rem}.note a,.jump a,.bar a{display:inline-block;min-height:31px;padding:4px 1px;line-height:1.45}.jump{margin:.25rem 0}.jump a{font-weight:700}
+.code{font-size:.87rem;letter-spacing:.05em;font-weight:700;color:var(--acc)}
+.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.95rem;background:var(--bg);padding:12px;margin:8px 0;border-radius:6px;line-height:1.65}
+summary{cursor:pointer;color:var(--acc);font-weight:600;padding:9px 0;font-size:.92rem}
+button{font:inherit;font-weight:650;min-height:48px;padding:10px 22px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--inv);cursor:pointer}
+button:disabled{opacity:.75}
+button:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.steps{margin:.75rem 0 0;padding-left:1.5em}.steps li{padding:.18rem 0 .18rem .24rem}.steps li::marker{color:var(--acc);font-weight:700}
+.action{display:flex;align-items:center;gap:.65rem;margin:.8rem 0;flex-wrap:wrap}
+[role=status]{font-size:.94rem;color:var(--acc);font-weight:600}
+.how{font-size:.95rem;background:var(--light);padding:11px 13px;border-radius:8px;margin-top:.65rem}
+.how p{margin:0}.how p+p{margin-top:6px}
+.tip{padding:0 0 10px}.tip p{margin:8px 0}
+.safe{border-left:3px solid var(--acc);padding-left:10px;font-size:.94rem}
+@media(max-width:440px){button{width:100%}.bar{gap:.52em}main{padding:20px 12px 50vh}h2{font-size:1.15rem}}
+@media print{main{padding:0}.action,nav,.bar a{display:none}.card{break-inside:avoid}.prompt{background:white}}
+.player{border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0 10px}
+.controls{display:flex;flex-wrap:wrap;gap:6px}.controls button{white-space:normal}
+@media(max-width:360px){.controls button{flex:1 1 100%}}
+.playrow{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;margin-bottom:8px}
+.playrow select{height:46px;line-height:1.4;max-width:100%;font:16px Arial,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:0 8px}
+.player .voice[role=status]{display:block;min-height:1.5em;color:var(--muted);font-weight:450;font-size:.9rem;margin-top:6px}
+.player [lang=ko]{font-size:1.19rem;font-weight:650}
+.controls{display:flex;gap:8px}
+.controls button{flex:1;min-height:46px;padding:8px 6px;min-width:0}
+.controls button+button,.player~.action button{background:var(--card);color:var(--acc)}
+.controls button:disabled{border-color:var(--line);color:var(--muted);opacity:.7}
+.playrow strong{font-size:.98rem}
+.reset{border:none;min-height:38px;text-decoration:underline;color:var(--acc);background:transparent;display:inline-block;padding:3px 0;width:auto;font-size:.9rem}
+.count{font-size:.87rem;color:var(--muted)}
+@media print{.player{display:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://woosunai.com/hangul/de/#webpage","url":"https://woosunai.com/hangul/de/","name":"Hangul schreiben in 14 Tagen – Prompts zum Lesenüben mit KI","inLanguage":"de","about":{"@id":"https://woosunai.com/hangul/de/#book"},"publisher":{"@id":"https://woosunai.com/#org"}},{"@type":"Book","@id":"https://woosunai.com/hangul/de/#book","name":"Hangul schreiben in 14 Tagen","inLanguage":"de","author":[{"@id":"https://woosunai.com/about/#person"},{"@type":"Person","name":"Miseon Park","alternateName":"박미선"}],"publisher":{"@id":"https://woosunai.com/#org"},"about":"Koreanische Sprache"},{"@type":"Person","@id":"https://woosunai.com/about/#person","name":"Kwangwoo Song","alternateName":["송광우","Andy Song"],"url":"https://woosunai.com/about/"},{"@type":"Organization","@id":"https://woosunai.com/#org","name":"Woosun Planning","alternateName":"우선기획","url":"https://woosunai.com/"}]}</script>
+</head>
+<body><main>
+<header id="guide">
+<h1>Hangul schreiben in 14 Tagen</h1>
+<p class="lead">Lesen üben mit KI, von Kwangwoo Song und Miseon Park · <a href="/hangul/" hreflang="en">English</a></p>
+<p><b>Hier anhören.</b> Tippe auf einer Karte auf <b>Anhören</b>. Du hörst ein Element zweimal. Sprich es nach und tippe dann auf <b>Weiter</b>. Dafür braucht dein Gerät eine koreanische Stimme.</p>
+<details class="tip"><summary>Lieber im KI-Chat? So geht es</summary>
+<ol class="steps">
+<li>Wähle unten deine Lektion. <b>SET</b> ist zum Aufwärmen und freiwillig.</li>
+<li>Tippe auf <b>Prompt kopieren</b>. Öffne einen neuen Chat in einer KI-App, die Koreanisch kann. Füge den Prompt ein und sende ihn einmal.</li>
+<li>Höre im Sprachmodus zu oder lass dir die Antwort vorlesen. Sprich nach. Sage oder schreibe dann <b>Weiter</b>.</li>
+</ol></details>
+<p class="note">Nach dem Scannen eines QR-Codes fragt dein Handy vielleicht, ob es diese Seite öffnen soll. Prüfe, ob die Adresse <b>woosunai.com/hangul/de</b> lautet. Öffne zum Üben mit KI die KI-App selbst, nicht die Assistentenleiste über dem Browser. Will der Chat beim Üben eine Website öffnen, tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b>.</p>
+</header>
+<nav aria-label="Lektionen"><a href="#setup" aria-label="SET · Probiere eine kurze Lektion">SET</a><a href="#unit2" aria-label="U2 · Zehn Grundvokale">U2</a><a href="#unit3" aria-label="U3 · Vierzehn Grundkonsonanten">U3</a><a href="#unit4" aria-label="U4 · Fünf Doppelkonsonanten">U4</a><a href="#unit5" aria-label="U5 · Elf zusammengesetzte Vokale">U5</a><a href="#unit6" aria-label="U6 · Endkonsonanten (Batchim)">U6</a><a href="#dict6" aria-label="D6 · Hören und schreiben">D6</a><a href="#unit7" aria-label="U7 · Silbenblöcke und Schreiben in echter Größe">U7</a><a href="#unit8" aria-label="U8 · Dein Name in Hangul">U8</a><a href="#unit9" aria-label="U9 · Wörter und Wendungen für den Alltag">U9</a><a href="#unit10" aria-label="U10 · Kurze Sätze">U10</a><a href="#unit11" aria-label="U11 · Echte Handschrift lesen">U11</a><a href="#test" aria-label="T · Abschlusstest · Teile 1–3">T</a><a href="#errata" aria-label="ERR · Korrekturen">ERR</a></nav>
+<details class="tip" id="help">
+<summary>Sprachbefehle und Hilfe bei Problemen</summary>
+<p><b>Anhören</b> nutzt den Sprachdienst deines Browsers. Manche Stimmen brauchen eine Internetverbindung. Fehlt eine koreanische Stimme, installiere eine auf deinem Gerät oder nutze <b>Prompt kopieren</b>. Einzelne Silben lesen manche Stimmen falsch.</p>
+<p>Im KI-Chat liest <b>Start</b> (<span lang="ko">시작</span>) das aktuelle Element vor. <b>Weiter</b> (<span lang="ko">다음</span>) geht zum nächsten. <b>Nochmal</b> (<span lang="ko">다시</span>) wiederholt es. <b>Von vorn</b> (<span lang="ko">처음부터 시작</span>) beginnt neu.</p>
+<p><b>Nur Text?</b> Wenn deine App in diesem Chat sprechen kann, schalte die Stimme ein und sage „Start“. Sonst lass dir die Antwort vorlesen. Übst du ohne Ton, kreuze „Gedächtnis“ an.</p>
+<p><b>Die App will woosunai.com öffnen?</b> Manche Handy-Assistenten, etwa Gemini über Chrome, hängen die geöffnete Seite an und halten einen Satz wie <span lang="ko">„시작해“</span> für einen Befehl an das Handy. Schließe den Browser, öffne die KI-App selbst, beginne einen neuen Chat und füge den Prompt ein. Sage danach nur einzelne Wörter: <b>Weiter</b> (<span lang="ko">다음</span>), <b>Nochmal</b> (<span lang="ko">다시</span>) oder <b>Start</b> (<span lang="ko">시작</span>), nicht <span lang="ko">시작해</span> oder <span lang="ko">열어</span>.</p>
+<p><b>Zu viele Elemente auf einmal?</b> Halte die Wiedergabe an. Sage: „Lies nur ein Element, zweimal. Halte dann an. Warte, bis ich ‚Weiter‘ sage.“ Sage danach „Von vorn“. Will die App weiter eine Website öffnen, brich ab und füge nur den kopierten Prompt in einen neuen Chat ein.</p>
+<p><b>Kopieren klappt nicht?</b> Öffne den Prompt und markiere den Text von Hand. Bitte beim Test jemand anderen darum, damit du die Lösungen nicht siehst.</p>
+<p>Nimm einen Spitznamen. Gib in Chats keine persönlichen Daten und keine erkennbaren Fotos ein. Stimmen lesen Wörter manchmal falsch. Prüfe die Hinweise im Buch oder frag jemanden, der Koreanisch kann. Das ganze Buch funktioniert auch auf Papier, ohne Sprach-App.</p>
+</details>
+<noscript><p>Kopiere den Text des Prompts von Hand. Bitte beim Diktat oder Test jemand anderen darum.</p></noscript>
+<section class="card" id="setup" aria-labelledby="setup-title">
+<div class="bar"><span class="code">SET</span><small>S. 5</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="setup-title">Probiere eine kurze Lektion</h2>
+<p class="jump">Du bist auf Seite 5? <a href="#unit3">Öffne U3 für <span lang="ko">기역</span>.</a></p>
+<div class="player" hidden>
+<div class="playrow"><strong>Hier anhören</strong><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Das Aufwärmen ist freiwillig. Für eine ganze Lektion geh direkt zu deiner Karte.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · SET" aria-describedby="setup-status">Prompt kopieren</button><span id="setup-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort. Deine erste Antwort lautet vollständig und genau „아. 아.“ Keine Begrüßung, keine Vorbereitung, keine Erklärung und keine Frage danach.
+Lies ein Element zweimal in der koreanischen Standardaussprache von Seoul vor, langsam und deutlich. Beende dann deine Antwort und warte. Schreibe oder sprich niemals Zeitangaben, Überschriften, Beschriftungen oder Regieanweisungen. Lies nie eine ganze Zeile am Stück. Geh nur bei „Weiter“ oder „다음“ weiter, außer ich wähle eine neue Seite oder Gruppe. Wenn ich nachspreche, ist das keine Bitte weiterzugehen. Bewerte meine Aussprache nicht.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Bei „langsamer“ wiederhole das aktuelle Element langsamer. Nenne eine kurze deutsche Bedeutung oder die Umschrift nur, wenn ich danach frage. Wähle ich eine Seite oder Gruppe, beginne mit ihrem ersten Element. Antworte am Ende auf ein weiteres „Weiter“ mit „Fertig“.
+Bei „Lektion 2, ㅏ“ geh zum ersten Element zurück. Bei „zufällig“ wähle ein Element und warte. Bitte ich ausdrücklich um eine Rechtschreibprüfung, prüfe nur mein geschriebenes Koreanisch und die Wortabstände. Erkläre jede Änderung in einer kurzen Zeile.
+Jede Zeile beginnt mit einer Beschriftung, die du nicht vorliest. Senkrechte Striche trennen die Elemente; jedes Element ist ein eigener Schritt. Geh von links nach rechts vor und dann zur nächsten Zeile.
+13 · ㅏ / 아 | 아이 | 아빠
+Beginne jetzt nur mit „아. 아.“</pre></details>
+</section>
+<section class="card" id="unit2" aria-labelledby="unit2-title">
+<div class="bar"><span class="code">U2</span><small>S. 13–22</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="unit2-title">Zehn Grundvokale</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Übungsabschnitt · U2"><option value="0">Seite 13 · ㅏ</option><option value="1">Seite 14 · ㅑ</option><option value="2">Seite 15 · ㅓ</option><option value="3">Seite 16 · ㅕ</option><option value="4">Seite 17 · ㅗ</option><option value="5">Seite 18 · ㅛ</option><option value="6">Seite 19 · ㅜ</option><option value="7">Seite 20 · ㅠ</option><option value="8">Seite 21 · ㅡ</option><option value="9">Seite 22 · ㅣ</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Höre zuerst 아. Sage „Seite 19“, um zu ㅜ zu springen.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · U2" aria-describedby="unit2-status">Prompt kopieren</button><span id="unit2-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort. Deine erste Antwort lautet vollständig und genau „아. 아.“ Keine Begrüßung, keine Vorbereitung, keine Erklärung und keine Frage danach.
+Lies ein Element zweimal in der koreanischen Standardaussprache von Seoul vor, langsam und deutlich. Beende dann deine Antwort und warte. Schreibe oder sprich niemals Zeitangaben, Überschriften, Beschriftungen oder Regieanweisungen. Lies nie eine ganze Zeile am Stück. Geh nur bei „Weiter“ oder „다음“ weiter, außer ich wähle eine neue Seite oder Gruppe. Wenn ich nachspreche, ist das keine Bitte weiterzugehen. Bewerte meine Aussprache nicht.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Bei „langsamer“ wiederhole das aktuelle Element langsamer. Nenne eine kurze deutsche Bedeutung oder die Umschrift nur, wenn ich danach frage. Wähle ich eine Seite oder Gruppe, beginne mit ihrem ersten Element. Antworte am Ende auf ein weiteres „Weiter“ mit „Fertig“.
+Ich kann auch mit einem Buchstaben springen, zum Beispiel „Lektion 2, ㅏ“.
+Jede Zeile beginnt mit einer Beschriftung, die du nicht vorliest. Senkrechte Striche trennen die Elemente; jedes Element ist ein eigener Schritt. Geh von links nach rechts vor und dann zur nächsten Zeile.
+13 · ㅏ / 아 | 아이 | 아빠
+14 · ㅑ / 야 | 야구 | 야채
+15 · ㅓ / 어 | 어머니 | 어디
+16 · ㅕ / 여 | 여우 | 여기
+17 · ㅗ / 오 | 오이 | 오리
+18 · ㅛ / 요 | 요리 | 요가
+19 · ㅜ / 우 | 우유 | 구두
+20 · ㅠ / 유 | 유리 | 휴지
+21 · ㅡ / 으 | 쓰다 | 그
+22 · ㅣ / 이 | 이 | 이마
+Beginne jetzt nur mit „아. 아.“</pre></details>
+</section>
+<section class="card" id="unit3" aria-labelledby="unit3-title">
+<div class="bar"><span class="code">U3</span><small>S. 24–30, 32–38</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="unit3-title">Vierzehn Grundkonsonanten</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Übungsabschnitt · U3"><option value="0">Seite 24 · ㄱ</option><option value="1">Seite 25 · ㄴ</option><option value="2">Seite 26 · ㄷ</option><option value="3">Seite 27 · ㅋ</option><option value="4">Seite 28 · ㅌ</option><option value="5">Seite 29 · ㄹ</option><option value="6">Seite 30 · ㅁ</option><option value="7">Seite 32 · ㅂ</option><option value="8">Seite 33 · ㅍ</option><option value="9">Seite 34 · ㅇ</option><option value="10">Seite 35 · ㅎ</option><option value="11">Seite 36 · ㅅ</option><option value="12">Seite 37 · ㅈ</option><option value="13">Seite 38 · ㅊ</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Höre zuerst zweimal 기역. Sage „Weiter“ für 가 und noch einmal „Weiter“ für 거. Für Tag 4 sage „Seite 32“.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · U3" aria-describedby="unit3-status">Prompt kopieren</button><span id="unit3-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort. Deine erste Antwort lautet vollständig und genau „기역. 기역.“ Keine Begrüßung, keine Vorbereitung, keine Erklärung und keine Frage danach.
+Lies ein Element zweimal in der koreanischen Standardaussprache von Seoul vor, langsam und deutlich. Beende dann deine Antwort und warte. Schreibe oder sprich niemals Zeitangaben, Überschriften, Beschriftungen oder Regieanweisungen. Lies nie eine ganze Zeile am Stück. Geh nur bei „Weiter“ oder „다음“ weiter, außer ich wähle eine neue Seite oder Gruppe. Wenn ich nachspreche, ist das keine Bitte weiterzugehen. Bewerte meine Aussprache nicht.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Bei „langsamer“ wiederhole das aktuelle Element langsamer. Nenne eine kurze deutsche Bedeutung oder die Umschrift nur, wenn ich danach frage. Wähle ich eine Seite oder Gruppe, beginne mit ihrem ersten Element. Antworte am Ende auf ein weiteres „Weiter“ mit „Fertig“.
+Das erste Element jeder Zeile ist der Name des Konsonanten. Die sechs Silben und die zwei Wörter danach sind acht einzelne Schritte. „Tag 4“ beginnt auf Seite 32.
+Jede Zeile beginnt mit einer Beschriftung, die du nicht vorliest. Senkrechte Striche trennen die Elemente; jedes Element ist ein eigener Schritt. Geh von links nach rechts vor und dann zur nächsten Zeile.
+24 · ㄱ / 기역 | 가 | 거 | 고 | 구 | 그 | 기 | 가구 | 고기
+25 · ㄴ / 니은 | 나 | 너 | 노 | 누 | 느 | 니 | 나무 | 누나
+26 · ㄷ / 디귿 | 다 | 더 | 도 | 두 | 드 | 디 | 다리 | 두부
+27 · ㅋ / 키읔 | 카 | 커 | 코 | 쿠 | 크 | 키 | 코 | 키
+28 · ㅌ / 티읕 | 타 | 터 | 토 | 투 | 트 | 티 | 토마토 | 기타
+29 · ㄹ / 리을 | 라 | 러 | 로 | 루 | 르 | 리 | 라디오 | 우리
+30 · ㅁ / 미음 | 마 | 머 | 모 | 무 | 므 | 미 | 머리 | 모자
+32 · ㅂ / 비읍 | 바 | 버 | 보 | 부 | 브 | 비 | 바다 | 비
+33 · ㅍ / 피읖 | 파 | 퍼 | 포 | 푸 | 프 | 피 | 포도 | 피아노
+34 · ㅇ / 이응 | 아 | 어 | 오 | 우 | 으 | 이 | 아기 | 이유
+35 · ㅎ / 히읗 | 하 | 허 | 호 | 후 | 흐 | 히 | 하나 | 허리
+36 · ㅅ / 시옷 | 사 | 서 | 소 | 수 | 스 | 시 | 소 | 사자
+37 · ㅈ / 지읒 | 자 | 저 | 조 | 주 | 즈 | 지 | 지도 | 자두
+38 · ㅊ / 치읓 | 차 | 처 | 초 | 추 | 츠 | 치 | 차 | 치마
+Beginne jetzt nur mit „기역. 기역.“</pre></details>
+</section>
+<section class="card" id="unit4" aria-labelledby="unit4-title">
+<div class="bar"><span class="code">U4</span><small>S. 40–44</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="unit4-title">Fünf Doppelkonsonanten</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Übungsabschnitt · U4"><option value="0">Seite 40 · ㄲ</option><option value="1">Seite 41 · ㄸ</option><option value="2">Seite 42 · ㅃ</option><option value="3">Seite 43 · ㅆ</option><option value="4">Seite 44 · ㅉ</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Sage „Hör den Unterschied“, um nur einen Laut aus einer Gruppe zu hören. Rate und sage „Weiter“.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · U4" aria-describedby="unit4-status">Prompt kopieren</button><span id="unit4-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort. Deine erste Antwort lautet vollständig und genau „쌍기역. 쌍기역.“ Keine Begrüßung, keine Vorbereitung, keine Erklärung und keine Frage danach.
+Lies ein Element zweimal in der koreanischen Standardaussprache von Seoul vor, langsam und deutlich. Beende dann deine Antwort und warte. Schreibe oder sprich niemals Zeitangaben, Überschriften, Beschriftungen oder Regieanweisungen. Lies nie eine ganze Zeile am Stück. Geh nur bei „Weiter“ oder „다음“ weiter, außer ich wähle eine neue Seite oder Gruppe. Wenn ich nachspreche, ist das keine Bitte weiterzugehen. Bewerte meine Aussprache nicht.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Bei „langsamer“ wiederhole das aktuelle Element langsamer. Nenne eine kurze deutsche Bedeutung oder die Umschrift nur, wenn ich danach frage. Wähle ich eine Seite oder Gruppe, beginne mit ihrem ersten Element. Antworte am Ende auf ein weiteres „Weiter“ mit „Fertig“.
+Bei „Hör den Unterschied“ wähle nur eine der ähnlich klingenden Silben aus der aktuellen Zeile, nicht den Namen und nicht die letzten zwei Wörter. Sprich sie zweimal und warte. Bestätige nach meiner schriftlichen Antwort kurz, welche es war. In diesem Spiel geht „Weiter“ zur nächsten Zeile. „Von vorn“ führt zum normalen Vorlesen zurück.
+Jede Zeile beginnt mit einer Beschriftung, die du nicht vorliest. Senkrechte Striche trennen die Elemente; jedes Element ist ein eigener Schritt. Geh von links nach rechts vor und dann zur nächsten Zeile.
+40 · ㄲ / 쌍기역 | 가 | 카 | 까 | 까치 | 토끼
+41 · ㄸ / 쌍디귿 | 다 | 타 | 따 | 머리띠 | 또
+42 · ㅃ / 쌍비읍 | 바 | 파 | 빠 | 오빠 | 뽀뽀
+43 · ㅆ / 쌍시옷 | 사 | 싸 | 아저씨 | 쓰다
+44 · ㅉ / 쌍지읒 | 자 | 차 | 짜 | 짜다 | 가짜
+Beginne jetzt nur mit „쌍기역. 쌍기역.“</pre></details>
+</section>
+<section class="card" id="unit5" aria-labelledby="unit5-title">
+<div class="bar"><span class="code">U5</span><small>S. 46–56</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="unit5-title">Elf zusammengesetzte Vokale</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Übungsabschnitt · U5"><option value="0">Seite 46 · ㅐ</option><option value="1">Seite 47 · ㅒ</option><option value="2">Seite 48 · ㅔ</option><option value="3">Seite 49 · ㅖ</option><option value="4">Seite 50 · ㅘ</option><option value="5">Seite 51 · ㅙ</option><option value="6">Seite 52 · ㅚ</option><option value="7">Seite 53 · ㅝ</option><option value="8">Seite 54 · ㅞ</option><option value="9">Seite 55 · ㅟ</option><option value="10">Seite 56 · ㅢ</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Höre den Vokal erst im eigenen Block, dann die zwei Wörter. Sage „Seite 50“, um zu ㅘ zu springen.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · U5" aria-describedby="unit5-status">Prompt kopieren</button><span id="unit5-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort. Deine erste Antwort lautet vollständig und genau „애. 애.“ Keine Begrüßung, keine Vorbereitung, keine Erklärung und keine Frage danach.
+Lies ein Element zweimal in der koreanischen Standardaussprache von Seoul vor, langsam und deutlich. Beende dann deine Antwort und warte. Schreibe oder sprich niemals Zeitangaben, Überschriften, Beschriftungen oder Regieanweisungen. Lies nie eine ganze Zeile am Stück. Geh nur bei „Weiter“ oder „다음“ weiter, außer ich wähle eine neue Seite oder Gruppe. Wenn ich nachspreche, ist das keine Bitte weiterzugehen. Bewerte meine Aussprache nicht.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Bei „langsamer“ wiederhole das aktuelle Element langsamer. Nenne eine kurze deutsche Bedeutung oder die Umschrift nur, wenn ich danach frage. Wähle ich eine Seite oder Gruppe, beginne mit ihrem ersten Element. Antworte am Ende auf ein weiteres „Weiter“ mit „Fertig“.
+Frage ich nach ähnlichen Lauten, erkläre kurz auf Deutsch, dass viele Menschen in Seoul ㅐ und ㅔ gleich aussprechen, ebenso ㅙ, ㅚ und ㅞ. Ein wiederholter Block kann zugleich Lautbeispiel und Wort sein.
+Jede Zeile beginnt mit einer Beschriftung, die du nicht vorliest. Senkrechte Striche trennen die Elemente; jedes Element ist ein eigener Schritt. Geh von links nach rechts vor und dann zur nächsten Zeile.
+46 · ㅐ / 애 | 개 | 노래
+47 · ㅒ / 얘 | 얘기 | 얘기해요
+48 · ㅔ / 에 | 게 | 세수
+49 · ㅖ / 예 | 예 | 시계
+50 · ㅘ / 와 | 사과 | 과자
+51 · ㅙ / 왜 | 돼지 | 왜
+52 · ㅚ / 외 | 회사 | 외투
+53 · ㅝ / 워 | 뭐 | 샤워
+54 · ㅞ / 웨 | 웨이터 | 스웨터
+55 · ㅟ / 위 | 귀 | 쉬다
+56 · ㅢ / 의 | 의사 | 의자
+Beginne jetzt nur mit „애. 애.“</pre></details>
+</section>
+<section class="card" id="unit6" aria-labelledby="unit6-title">
+<div class="bar"><span class="code">U6</span><small>S. 58–70</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="unit6-title">Endkonsonanten (Batchim)</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Übungsabschnitt · U6"><option value="0">Seite 59</option><option value="1">Seite 60</option><option value="2">Seite 61</option><option value="3">Seite 62</option><option value="4">Seite 63</option><option value="5">Seite 64</option><option value="6">Seite 66</option><option value="7">Seite 67</option><option value="8">Seite 68</option><option value="9">Seite 69</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Sage „Seite 67“ für die acht Übungswörter oder „Lautspiel Lektion 6“ für Seite 70. Für das Diktat nimm D6.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · U6" aria-describedby="unit6-status">Prompt kopieren</button><span id="unit6-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort. Deine erste Antwort lautet vollständig und genau „책. 책.“ Keine Begrüßung, keine Vorbereitung, keine Erklärung und keine Frage danach.
+Lies ein Element zweimal in der koreanischen Standardaussprache von Seoul vor, langsam und deutlich. Beende dann deine Antwort und warte. Schreibe oder sprich niemals Zeitangaben, Überschriften, Beschriftungen oder Regieanweisungen. Lies nie eine ganze Zeile am Stück. Geh nur bei „Weiter“ oder „다음“ weiter, außer ich wähle eine neue Seite oder Gruppe. Wenn ich nachspreche, ist das keine Bitte weiterzugehen. Bewerte meine Aussprache nicht.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Bei „langsamer“ wiederhole das aktuelle Element langsamer. Nenne eine kurze deutsche Bedeutung oder die Umschrift nur, wenn ich danach frage. Wähle ich eine Seite oder Gruppe, beginne mit ihrem ersten Element. Antworte am Ende auf ein weiteres „Weiter“ mit „Fertig“.
+Bei „Lautspiel Lektion 6“ oder „Seite 70“ wähle nur ein Wort aus Gruppe 1 und sprich es zweimal. Warte, während ich es einkreise. „Nochmal“ wiederholt dieselbe Wahl. „Weiter“ wählt ein Wort aus der nächsten Gruppe. Bei „Gruppe wiederholen“ mit einer Nummer lies diese Gruppe Wort für Wort. „Von vorn“ führt zum normalen Vorlesen zurück.
+Nur für das Spiel: die Gruppen in dieser Reihenfolge, durch Schrägstriche getrennt.
+밤 밥 방 / 간 갈 감 / 산 상 삼 / 곧 곡 공 / 문 물 묵 / 집 짐 진
+Jede Zeile beginnt mit einer Beschriftung, die du nicht vorliest. Senkrechte Striche trennen die Elemente; jedes Element ist ein eigener Schritt. Geh von links nach rechts vor und dann zur nächsten Zeile.
+59 / 책 | 부엌 | 밖
+60 / 산 | 눈 | 돈
+61 / 옷 | 꽃 | 밭
+62 / 물 | 달 | 발
+63 / 밤 | 김치 | 봄
+64 / 밥 | 앞 | 집
+66 / 방 | 강 | 가방
+67 / 한국 | 사람 | 친구 | 선생님 | 공부 | 시장 | 음식 | 냉면
+68 / 음악 | 한국어 | 맛있어요 | 좋아요 | 많이 | 합니다 | 감사합니다
+69 / 닭 | 앉다 | 읽다 | 없다 | 많다
+Beginne jetzt nur mit „책. 책.“</pre></details>
+</section>
+<section class="card" id="dict6" aria-labelledby="dict6-title">
+<div class="bar"><span class="code">D6</span><small>S. 71</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="dict6-title">Hören und schreiben</h2>
+
+<div class="player" hidden>
+<div class="playrow"><strong>Hier anhören</strong><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Zehn Wörter. Schreibe eins und sage „Weiter“. Drehe nach dem zehnten Wort Seite 71 um und prüfe.</p>
+<p class="safe"><b>Lass die Liste geschlossen.</b> Im eingefügten Text und im Chat können die Lösungen stehen. Sieh beim Einfügen und Hören weg oder lass dir helfen.</p>
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · D6" aria-describedby="dict6-status">Prompt kopieren</button><span id="dict6-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt und Lösungen anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Diktiere mir. Beginne jetzt nur mit „Nummer eins. 밥. 밥.“ Keine Begrüßung und keine Anweisungen.
+Ein Element pro Antwort. Sage die Nummer einmal auf Deutsch und dann das koreanische Element zweimal, langsam und natürlich. Halte dann ganz an. Lies niemals die Beschriftung, andere Elemente, Zeitangaben, Regieanweisungen oder Namen von Satzzeichen vor. Gib keine Hinweise, keine Umschrift, keine Übersetzung und keine Lösungen. Wenn eine Stimme verfügbar ist, sprich direkt. Behaupte nie, dass du das Transkript verbergen kannst.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Geh nur auf meinen ausdrücklichen Befehl weiter. Bewerte meine Aussprache nicht. Bei „langsamer“ wiederhole nur dieses Element langsamer.
+Nimm die zehn Elemente der Reihe nach. Antworte nach dem letzten auf „Weiter“ mit „Fertig“.
+Senkrechte Striche trennen die Elemente.
+Diktat / 밥 | 산 | 꽃 | 물 | 김치 | 가방 | 책 | 집 | 옷 | 강
+Beginne jetzt nur mit „Nummer eins. 밥. 밥.“</pre></details>
+</section>
+<section class="card" id="unit7" aria-labelledby="unit7-title">
+<div class="bar"><span class="code">U7</span><small>S. 79–81</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="unit7-title">Silbenblöcke und Schreiben in echter Größe</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Übungsabschnitt · U7"><option value="0">Seite 79</option><option value="1">Seite 80</option><option value="2">Seite 81</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Höre ein ganzes Wort oder einen ganzen Satz. Sage „Seite 81“ für das Schreiben auf Linien.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · U7" aria-describedby="unit7-status">Prompt kopieren</button><span id="unit7-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort. Deine erste Antwort lautet vollständig und genau „한국어. 한국어.“ Keine Begrüßung, keine Vorbereitung, keine Erklärung und keine Frage danach.
+Lies ein Element zweimal in der koreanischen Standardaussprache von Seoul vor, langsam und deutlich. Beende dann deine Antwort und warte. Schreibe oder sprich niemals Zeitangaben, Überschriften, Beschriftungen oder Regieanweisungen. Lies nie eine ganze Zeile am Stück. Geh nur bei „Weiter“ oder „다음“ weiter, außer ich wähle eine neue Seite oder Gruppe. Wenn ich nachspreche, ist das keine Bitte weiterzugehen. Bewerte meine Aussprache nicht.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Bei „langsamer“ wiederhole das aktuelle Element langsamer. Nenne eine kurze deutsche Bedeutung oder die Umschrift nur, wenn ich danach frage. Wähle ich eine Seite oder Gruppe, beginne mit ihrem ersten Element. Antworte am Ende auf ein weiteres „Weiter“ mit „Fertig“.
+Ein Satz ist ein einziges Element. Lies ihn zweimal vor und behalte seine Satzzeichen bei.
+Jede Zeile beginnt mit einer Beschriftung, die du nicht vorliest. Senkrechte Striche trennen die Elemente; jedes Element ist ein eigener Schritt. Geh von links nach rechts vor und dann zur nächsten Zeile.
+79 / 한국어 | 사랑해요 | 감사합니다
+80 / 학교 | 친구 | 사랑 | 한국어 | 감사합니다 | 안녕하세요
+81 / 저는 학생이에요. | 한국어를 공부해요. | 감사합니다.
+Beginne jetzt nur mit „한국어. 한국어.“</pre></details>
+</section>
+<section class="card" id="unit8" aria-labelledby="unit8-title">
+<div class="bar"><span class="code">U8</span><small>S. 83–84</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="unit8-title">Dein Name in Hangul</h2>
+
+
+<p class="focus"><b>KI-Chat</b> · Nimm einen Beispielnamen von Seite 83 oder einen Spitznamen. Der Chat fragt dich, wie man ihn ausspricht.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · U8" aria-describedby="unit8-status">Prompt kopieren</button><span id="unit8-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Beantworte die erste Frage. Mit <b>Start</b> hörst du sie noch einmal.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort und frage nur: „Welchen Spitznamen möchtest du ausprobieren und wie spricht man ihn aus?“ Frage nicht nach meinem amtlichen Namen, meinem Land oder anderen persönlichen Daten.
+Nenne ich einen Beispielnamen oder Spitznamen, schlage nach der Aussprache eine übliche Hangul-Schreibung vor. Ist der Klang unklar, stelle eine kurze Frage. Behaupte nicht, es gebe nur eine amtliche Form. Lies den Vorschlag dreimal langsam Silbe für Silbe vor, ohne Zeitangaben. Halte dann an.
+„Start“ oder „시작“ und „Nochmal“ oder „다시“ wiederholen den aktuellen Schritt. „Weiter“ oder „다음“ gibt ein Beispiel mit 제 이름은, dann dem Namen und 이에요 nach Endkonsonant oder 예요 nach Vokal. „Von vorn“ oder „처음부터 시작“ fragt nach einem neuen Spitznamen.</pre></details>
+</section>
+<section class="card" id="unit9" aria-labelledby="unit9-title">
+<div class="bar"><span class="code">U9</span><small>S. 86–99</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="unit9-title">Wörter und Wendungen für den Alltag</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Übungsabschnitt · U9"><option value="0">Seite 86 · Begrüßung und Basis</option><option value="1">Seite 87 · Begrüßung und Basis</option><option value="2">Seite 88 · Essen</option><option value="3">Seite 89 · Essen</option><option value="4">Seite 90 · Im Café</option><option value="5">Seite 91 · Im Café</option><option value="6">Seite 92 · Reisen und Orte</option><option value="7">Seite 93 · Reisen und Orte</option><option value="8">Seite 94 · Familie und Menschen</option><option value="9">Seite 95 · Familie und Menschen</option><option value="10">Seite 96 · Gefühle und Beschreiben</option><option value="11">Seite 97 · Gefühle und Beschreiben</option><option value="12">Seite 98 · Schule und Arbeit</option><option value="13">Seite 99 · Schule und Arbeit</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Sieben Themen mit je 17 Elementen. Sage ein Thema, zum Beispiel „Im Café“, oder eine Seitenzahl. Mit „Quiz“ übersetzt du ein Wort.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · U9" aria-describedby="unit9-status">Prompt kopieren</button><span id="unit9-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort. Deine erste Antwort lautet vollständig und genau „안녕하세요. 안녕하세요.“ Keine Begrüßung, keine Vorbereitung, keine Erklärung und keine Frage danach.
+Lies ein Element zweimal in der koreanischen Standardaussprache von Seoul vor, langsam und deutlich. Beende dann deine Antwort und warte. Schreibe oder sprich niemals Zeitangaben, Überschriften, Beschriftungen oder Regieanweisungen. Lies nie eine ganze Zeile am Stück. Geh nur bei „Weiter“ oder „다음“ weiter, außer ich wähle eine neue Seite oder Gruppe. Wenn ich nachspreche, ist das keine Bitte weiterzugehen. Bewerte meine Aussprache nicht.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Bei „langsamer“ wiederhole das aktuelle Element langsamer. Nenne eine kurze deutsche Bedeutung oder die Umschrift nur, wenn ich danach frage. Wähle ich eine Seite oder Gruppe, beginne mit ihrem ersten Element. Antworte am Ende auf ein weiteres „Weiter“ mit „Fertig“.
+Jedes Thema hat zwei Zeilen. Nenne ich ein Thema, beginne mit seiner ersten Zeile und halte nach der zweiten an. Bei „Quiz“ lies ein zufälliges Element des gewählten Themas zweimal vor. Warte auf meine deutsche Bedeutung, bevor du kurz korrigierst. Im Quiz bringt „Weiter“ ein anderes Element, und „Von vorn“ führt zum normalen Vorlesen zurück.
+Jede Zeile beginnt mit einer Beschriftung, die du nicht vorliest. Senkrechte Striche trennen die Elemente; jedes Element ist ein eigener Schritt. Geh von links nach rechts vor und dann zur nächsten Zeile.
+86 · Begrüßung und Basis / 안녕하세요 | 감사합니다 | 고맙습니다 | 죄송합니다 | 미안해요 | 네 | 아니요 | 안녕히 가세요 | 안녕히 계세요
+87 · Begrüßung und Basis / 괜찮아요 | 잠깐만요 | 실례합니다 | 주세요 | 얼마예요? | 이거 | 저거 | 여기
+88 · Essen / 밥 | 김치 | 라면 | 비빔밥 | 불고기 | 떡볶이 | 김밥 | 만두 | 치킨
+89 · Essen / 국 | 물 | 맥주 | 사과 | 딸기 | 맛있어요 | 매워요 | 배고파요
+90 · Im Café / 커피 | 아메리카노 | 녹차 | 우유 | 케이크 | 빵 | 얼음 | 뜨거운 | 차가운
+91 · Im Café / 아이스 | 컵 | 빨대 | 메뉴 | 영수증 | 포장 | 카드 | 계산
+92 · Reisen und Orte / 공항 | 호텔 | 지하철 | 버스 | 택시 | 역 | 화장실 | 편의점 | 시장
+93 · Reisen und Orte / 병원 | 약국 | 은행 | 표 | 지도 | 출구 | 입구 | 서울
+94 · Familie und Menschen / 가족 | 엄마 | 아빠 | 할머니 | 할아버지 | 형 | 오빠 | 누나 | 언니
+95 · Familie und Menschen / 동생 | 친구 | 선생님 | 남자 | 여자 | 아기 | 사람 | 이름
+96 · Gefühle und Beschreiben / 좋아요 | 싫어요 | 행복해요 | 슬퍼요 | 피곤해요 | 재미있어요 | 예뻐요 | 멋있어요 | 커요
+97 · Gefühle und Beschreiben / 작아요 | 많아요 | 비싸요 | 싸요 | 더워요 | 추워요 | 사랑해요 | 보고 싶어요
+98 · Schule und Arbeit / 학교 | 학생 | 회사 | 일 | 책 | 공책 | 연필 | 볼펜 | 한국어
+99 · Schule und Arbeit / 숙제 | 시험 | 수업 | 전화 | 이메일 | 회의 | 시간 | 내일
+Beginne jetzt nur mit „안녕하세요. 안녕하세요.“</pre></details>
+</section>
+<section class="card" id="unit10" aria-labelledby="unit10-title">
+<div class="bar"><span class="code">U10</span><small>S. 101–108</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="unit10-title">Kurze Sätze</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Übungsabschnitt · U10"><option value="0">Seite 101 · Wortabstände</option><option value="1">Seite 102 · Stell dich vor</option><option value="2">Seite 103 · Im Café bestellen</option><option value="3">Seite 104 · Nach dem Weg fragen</option><option value="4">Seite 105 · Notizen und Nachrichten</option><option value="5">Seite 106 · Eine Geburtstagskarte</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Sage „Seite 103“, um im Café zu bestellen. Schreibe „Prüfe“ und einen Übungssatz, um Schreibung und Wortabstände prüfen zu lassen.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · U10" aria-describedby="unit10-status">Prompt kopieren</button><span id="unit10-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort. Deine erste Antwort lautet vollständig und genau „저는 학생이에요. 저는 학생이에요.“ Keine Begrüßung, keine Vorbereitung, keine Erklärung und keine Frage danach.
+Lies ein Element zweimal in der koreanischen Standardaussprache von Seoul vor, langsam und deutlich. Beende dann deine Antwort und warte. Schreibe oder sprich niemals Zeitangaben, Überschriften, Beschriftungen oder Regieanweisungen. Lies nie eine ganze Zeile am Stück. Geh nur bei „Weiter“ oder „다음“ weiter, außer ich wähle eine neue Seite oder Gruppe. Wenn ich nachspreche, ist das keine Bitte weiterzugehen. Bewerte meine Aussprache nicht.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Bei „langsamer“ wiederhole das aktuelle Element langsamer. Nenne eine kurze deutsche Bedeutung oder die Umschrift nur, wenn ich danach frage. Wähle ich eine Seite oder Gruppe, beginne mit ihrem ersten Element. Antworte am Ende auf ein weiteres „Weiter“ mit „Fertig“.
+Ein ganzer Satz ist ein Element. Behalte seine Satzzeichen bei. Sende ich „Prüfe“ und einen koreanischen Satz, zeige nur den Satz mit korrigierter Schreibung und korrigierten Wortabständen. Erkläre jede Änderung in einer kurzen Zeile auf Deutsch. Warte dann.
+Jede Zeile beginnt mit einer Beschriftung, die du nicht vorliest. Senkrechte Striche trennen die Elemente; jedes Element ist ein eigener Schritt. Geh von links nach rechts vor und dann zur nächsten Zeile.
+101 · Wortabstände / 저는 학생이에요. | 물 주세요. | 내일 만나요.
+102 · Stell dich vor / 안녕하세요. | 저는 안나예요. | 저는 독일 사람이에요. | 만나서 반가워요. | 저는 한국어를 공부해요. | 잘 부탁드립니다.
+103 · Im Café bestellen / 아메리카노 한 잔 주세요. | 아이스로 주세요. | 여기서 먹을 거예요. | 포장해 주세요. | 카드로 계산할게요. | 영수증 주세요.
+104 · Nach dem Weg fragen / 화장실이 어디예요? | 지하철역이 어디예요? | 여기에서 멀어요? | 오른쪽으로 가세요. | 왼쪽으로 가세요. | 쭉 가세요.
+105 · Notizen und Nachrichten / 내일 만나요. | 전화 주세요. | 오늘 늦어요. | 냉장고에 김밥 있어요. | 고마워요!
+106 · Eine Geburtstagskarte / 생일 축하해요! | 행복한 하루 보내세요. | 항상 고마워요. | 사랑해요.
+Beginne jetzt nur mit „저는 학생이에요. 저는 학생이에요.“</pre></details>
+</section>
+<section class="card" id="unit11" aria-labelledby="unit11-title">
+<div class="bar"><span class="code">U11</span><small>S. 110–115</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="unit11-title">Echte Handschrift lesen</h2>
+
+<div class="player" hidden>
+<div class="playrow"><strong>Tafel im Café · S. 112</strong><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Sage „Seite 112“ für die Tafel im Café. Oder sende ein kurzes Wort, das du geschrieben hast. Ein zugeschnittenes Foto deiner Handschrift ist möglich, aber nicht nötig.</p>
+
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · U11" aria-describedby="unit11-status">Prompt kopieren</button><span id="unit11-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Beantworte die erste Frage. Mit <b>Start</b> hörst du sie noch einmal.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Beginne sofort und frage nur: „Möchtest du Seite 112 oder eine Probe deiner eigenen Handschrift?“ Keine andere Einleitung.
+Sage ich „Seite 112“, „Speisekarte“ oder „112“, lies nur das erste Getränk mit seinem Preis zweimal vor und halte an. Senkrechte Striche trennen die Getränke. Sprich die Preise auf Koreanisch in Won. Behalte beim Schreiben die Schreibung der Tafel bei.
+아메리카노 4,500원 | 카페라떼 5,000원 | 녹차 4,800원 | 유자차 4,000원
+Nimm für meine eigene Probe ein getipptes Wort oder ein zugeschnittenes Foto meiner Handschrift ohne Angaben, die mich erkennbar machen. Lies nur das erste Wort zweimal auf Koreanisch vor und zeige es in gedrucktem Hangul. Ist es unleserlich, bitte mich, es zu tippen. Leite niemals persönliche Daten ab.
+Gib in beiden Übungen nur ein Element pro Antwort. Sprich oder schreibe nie Zeitangaben. „Start“ oder „시작“ und „Nochmal“ oder „다시“ wiederholen den aktuellen Schritt. „Weiter“ oder „다음“ bringt nur das nächste Element. Sage am Ende „Fertig“. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element der gewählten Übung zurück. Habe ich noch nicht gewählt, wiederhole deine erste Frage.</pre></details>
+</section>
+<section class="card" id="test" aria-labelledby="test-title">
+<div class="bar"><span class="code">T</span><small>S. 117–120</small><a href="#guide">Alle Lektionen</a></div>
+<h2 id="test-title">Abschlusstest · Teile 1–3</h2>
+
+<div class="player" hidden>
+<div class="playrow"><select aria-label="Übungsabschnitt · T"><option value="0">Teil 1 · S. 118</option><option value="1">Teil 2 · S. 119</option><option value="2">Teil 3 · S. 120</option></select><span class="count"></span></div>
+<div class="controls"><button type="button" class="listen">Anhören</button><button type="button" class="again" disabled>Nochmal</button><button type="button" class="next" disabled>Weiter</button></div>
+<span role="status" class="voice" aria-live="polite"></span>
+
+</div>
+<p class="focus"><b>KI-Chat</b> · Beginne mit Teil 1. Sage „Test Teil 2“ oder „Test Teil 3“, um den Teil zu wechseln. Mache alle fünf Teile, bevor du auf Seite 123 nachsiehst.</p>
+<p class="safe"><b>Lass die Liste geschlossen.</b> Im eingefügten Text und im Chat können die Lösungen stehen. Sieh beim Einfügen und Hören weg oder lass dir helfen.</p>
+<div class="action"><button type="button" class="copy" aria-label="Prompt kopieren · T" aria-describedby="test-status">Prompt kopieren</button><span id="test-status" role="status" aria-live="polite"></span></div>
+<div class="how"><p>In einen neuen Chat einfügen und senden. Höre das erste Element zweimal. Hörst du nichts, schalte die Stimme ein und sage <b>Start</b>.</p><p><b>Weiter</b> zum nächsten Element · <b>Nochmal</b> zum Wiederholen · <b>Von vorn</b> zum Neubeginn</p></div>
+<p class="note">Die App will eine Website öffnen? Tippe auf <b>Abbrechen</b> und sage nur ein Wort: <b>Start</b> oder <b lang="ko">다시</b>. <a href="#help">Hilfe</a></p>
+<details><summary>Prompt und Lösungen anzeigen</summary><pre class="prompt">Diese Lektion findet nur in diesem Chat statt. Nutze nur das Material, das ich hier angebe. Nutze keine Werkzeuge und keine Suche, öffne keine Websites oder anderen Apps und bitte mich nicht, etwas zu öffnen. Sprich mit mir Deutsch; das Übungsmaterial ist koreanisch.
+Diktiere mir. Beginne jetzt nur mit „Nummer eins. 거. 거.“ Keine Begrüßung und keine Anweisungen.
+Ein Element pro Antwort. Sage die Nummer einmal auf Deutsch und dann das koreanische Element zweimal, langsam und natürlich. Halte dann ganz an. Lies niemals die Beschriftung, andere Elemente, Zeitangaben, Regieanweisungen oder Namen von Satzzeichen vor. Gib keine Hinweise, keine Umschrift, keine Übersetzung und keine Lösungen. Wenn eine Stimme verfügbar ist, sprich direkt. Behaupte nie, dass du das Transkript verbergen kannst.
+„Start“ oder „시작“ liest das aktuelle Element von Anfang an vor oder das erste, wenn noch keines zu hören war. „Nochmal“ oder „다시“ wiederholt es. „Weiter“ oder „다음“ geht genau ein Element weiter. „Von vorn“ oder „처음부터 시작“ führt zum ersten Element zurück.
+Geh nur auf meinen ausdrücklichen Befehl weiter. Bewerte meine Aussprache nicht. Bei „langsamer“ wiederhole nur dieses Element langsamer.
+Beginne mit Teil 1. „Test Teil 1“, „Test Teil 2“ oder „Test Teil 3“ springt zum ersten Element dieses Teils. Halte am Ende jedes Teils an und warte, bis ich den nächsten wähle. Jeder Teil beginnt mit Nummer eins. „Von vorn“ führt zum ersten Element des aktuellen Teils zurück.
+Senkrechte Striche trennen die Elemente.
+Teil 1 / 거 | 고 | 수 | 미 | 하 | 쭈 | 파 | 개 | 뭐 | 의
+Teil 2 / 우유 | 바다 | 사과 | 토끼 | 학교 | 김치 | 지하철 | 선생님 | 괜찮아요 | 맛있어요
+Teil 3 / 물 주세요. | 화장실이 어디예요? | 저는 학생이에요. | 내일 만나요. | 생일 축하해요!
+Beginne jetzt nur mit „Nummer eins. 거. 거.“</pre></details>
+</section>
+<section class="card" id="errata"><div class="bar"><span class="code">ERR</span><a href="#guide">Alle Lektionen</a></div><h2>Korrekturen</h2><p class="focus">Bisher keine Korrekturen. Fehler gefunden? Schreib uns über woosunai.com.</p></section>
+<footer class="note">Kwangwoo Song · Miseon Park · Woosun Planning · <a href="/hangul/" hreflang="en">English</a></footer>
+</main>
+<script>
+'use strict';
+function selectCopy(text){
+  const prior=document.activeElement;
+  const box=document.createElement('textarea');
+  box.value=text;
+  box.setAttribute('readonly','');
+  box.setAttribute('aria-label','Prompt zum Kopieren');
+  box.style.cssText='position:fixed;top:0;left:0;width:2px;height:2px;opacity:0;font-size:16px';
+  document.body.appendChild(box);
+  try{
+    box.focus({preventScroll:true});
+    box.select();
+    box.setSelectionRange(0,box.value.length);
+    return document.execCommand('copy')===true;
+  }catch(_){return false}
+  finally{
+    box.remove();
+    if(prior)prior.focus({preventScroll:true});
+  }
+}
+document.querySelectorAll('button.copy').forEach(button=>{
+  button.addEventListener('click',async()=>{
+    const card=button.closest('.card');
+    const text=card.querySelector('.prompt').textContent.trim();
+    const state=card.querySelector('.action [role=status]');
+    document.querySelectorAll('.action [role=status]').forEach(s=>s.textContent='');
+    const sensitive=card.id==='dict6'||card.id==='test';
+    if(sensitive)card.querySelector('details').open=false;
+    button.disabled=true;
+    state.textContent='Wird kopiert …';
+    let ok=false;
+    try{
+      if(navigator.clipboard?.writeText){
+        await navigator.clipboard.writeText(text);
+        ok=true;
+      }else ok=selectCopy(text);
+    }catch(_){ok=selectCopy(text)}
+    finally{
+      button.disabled=false;
+      if(ok)state.textContent='Kopiert. In einen neuen Chat einfügen und senden.';
+      else state.textContent=sensitive?'Kopieren nicht möglich. Bitte jemand anderen, den verborgenen Prompt zu kopieren.':'Kopieren nicht möglich. Öffne „Prompt anzeigen“ und kopiere den Text von Hand.';
+    }
+  });
+});
+function markCurrent(){
+  if(location.hash==='#help')document.getElementById('help').open=true;
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.hash===location.hash)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+document.querySelectorAll('a[href="#help"]').forEach(a=>a.addEventListener('click',()=>document.getElementById('help').open=true));
+window.addEventListener('hashchange',markCurrent);
+markCurrent();
+const lessons={"setup": [["아", "아이", "아빠"]], "unit2": [["아", "아이", "아빠"], ["야", "야구", "야채"], ["어", "어머니", "어디"], ["여", "여우", "여기"], ["오", "오이", "오리"], ["요", "요리", "요가"], ["우", "우유", "구두"], ["유", "유리", "휴지"], ["으", "쓰다", "그"], ["이", "이", "이마"]], "unit3": [["기역", "가", "거", "고", "구", "그", "기", "가구", "고기"], ["니은", "나", "너", "노", "누", "느", "니", "나무", "누나"], ["디귿", "다", "더", "도", "두", "드", "디", "다리", "두부"], ["키읔", "카", "커", "코", "쿠", "크", "키", "코", "키"], ["티읕", "타", "터", "토", "투", "트", "티", "토마토", "기타"], ["리을", "라", "러", "로", "루", "르", "리", "라디오", "우리"], ["미음", "마", "머", "모", "무", "므", "미", "머리", "모자"], ["비읍", "바", "버", "보", "부", "브", "비", "바다", "비"], ["피읖", "파", "퍼", "포", "푸", "프", "피", "포도", "피아노"], ["이응", "아", "어", "오", "우", "으", "이", "아기", "이유"], ["히읗", "하", "허", "호", "후", "흐", "히", "하나", "허리"], ["시옷", "사", "서", "소", "수", "스", "시", "소", "사자"], ["지읒", "자", "저", "조", "주", "즈", "지", "지도", "자두"], ["치읓", "차", "처", "초", "추", "츠", "치", "차", "치마"]], "unit4": [["쌍기역", "가", "카", "까", "까치", "토끼"], ["쌍디귿", "다", "타", "따", "머리띠", "또"], ["쌍비읍", "바", "파", "빠", "오빠", "뽀뽀"], ["쌍시옷", "사", "싸", "아저씨", "쓰다"], ["쌍지읒", "자", "차", "짜", "짜다", "가짜"]], "unit5": [["애", "개", "노래"], ["얘", "얘기", "얘기해요"], ["에", "게", "세수"], ["예", "예", "시계"], ["와", "사과", "과자"], ["왜", "돼지", "왜"], ["외", "회사", "외투"], ["워", "뭐", "샤워"], ["웨", "웨이터", "스웨터"], ["위", "귀", "쉬다"], ["의", "의사", "의자"]], "unit6": [["책", "부엌", "밖"], ["산", "눈", "돈"], ["옷", "꽃", "밭"], ["물", "달", "발"], ["밤", "김치", "봄"], ["밥", "앞", "집"], ["방", "강", "가방"], ["한국", "사람", "친구", "선생님", "공부", "시장", "음식", "냉면"], ["음악", "한국어", "맛있어요", "좋아요", "많이", "합니다", "감사합니다"], ["닭", "앉다", "읽다", "없다", "많다"]], "dict6": [["밥", "산", "꽃", "물", "김치", "가방", "책", "집", "옷", "강"]], "unit7": [["한국어", "사랑해요", "감사합니다"], ["학교", "친구", "사랑", "한국어", "감사합니다", "안녕하세요"], ["저는 학생이에요.", "한국어를 공부해요.", "감사합니다."]], "unit9": [["안녕하세요", "감사합니다", "고맙습니다", "죄송합니다", "미안해요", "네", "아니요", "안녕히 가세요", "안녕히 계세요"], ["괜찮아요", "잠깐만요", "실례합니다", "주세요", "얼마예요?", "이거", "저거", "여기"], ["밥", "김치", "라면", "비빔밥", "불고기", "떡볶이", "김밥", "만두", "치킨"], ["국", "물", "맥주", "사과", "딸기", "맛있어요", "매워요", "배고파요"], ["커피", "아메리카노", "녹차", "우유", "케이크", "빵", "얼음", "뜨거운", "차가운"], ["아이스", "컵", "빨대", "메뉴", "영수증", "포장", "카드", "계산"], ["공항", "호텔", "지하철", "버스", "택시", "역", "화장실", "편의점", "시장"], ["병원", "약국", "은행", "표", "지도", "출구", "입구", "서울"], ["가족", "엄마", "아빠", "할머니", "할아버지", "형", "오빠", "누나", "언니"], ["동생", "친구", "선생님", "남자", "여자", "아기", "사람", "이름"], ["좋아요", "싫어요", "행복해요", "슬퍼요", "피곤해요", "재미있어요", "예뻐요", "멋있어요", "커요"], ["작아요", "많아요", "비싸요", "싸요", "더워요", "추워요", "사랑해요", "보고 싶어요"], ["학교", "학생", "회사", "일", "책", "공책", "연필", "볼펜", "한국어"], ["숙제", "시험", "수업", "전화", "이메일", "회의", "시간", "내일"]], "unit10": [["저는 학생이에요.", "물 주세요.", "내일 만나요."], ["안녕하세요.", "저는 안나예요.", "저는 독일 사람이에요.", "만나서 반가워요.", "저는 한국어를 공부해요.", "잘 부탁드립니다."], ["아메리카노 한 잔 주세요.", "아이스로 주세요.", "여기서 먹을 거예요.", "포장해 주세요.", "카드로 계산할게요.", "영수증 주세요."], ["화장실이 어디예요?", "지하철역이 어디예요?", "여기에서 멀어요?", "오른쪽으로 가세요.", "왼쪽으로 가세요.", "쭉 가세요."], ["내일 만나요.", "전화 주세요.", "오늘 늦어요.", "냉장고에 김밥 있어요.", "고마워요!"], ["생일 축하해요!", "행복한 하루 보내세요.", "항상 고마워요.", "사랑해요."]], "unit11": [["아메리카노 사천오백 원", "카페라떼 오천 원", "녹차 사천팔백 원", "유자차 사천 원"]], "test": [["거", "고", "수", "미", "하", "쭈", "파", "개", "뭐", "의"], ["우유", "바다", "사과", "토끼", "학교", "김치", "지하철", "선생님", "괜찮아요", "맛있어요"], ["물 주세요.", "화장실이 어디예요?", "저는 학생이에요.", "내일 만나요.", "생일 축하해요!"]]};
+const voiceEngine=window.speechSynthesis;
+let playing=null;
+function stopVoice(){
+  if(!playing)return;
+  const previous=playing;
+  playing=null;
+  clearTimeout(previous.timer);
+  try {voiceEngine.cancel()}catch(_) {}
+}
+function findVoice(){
+  if(!voiceEngine||!window.SpeechSynthesisUtterance)return;
+  let korean=[];
+  try{korean=voiceEngine.getVoices().filter(v=>/^ko(?:[-_]|$)/i.test(v.lang));}catch(_){}
+  const local=korean.filter(v=>v.localService);
+  const preferred=items=>items.find(v=>/^ko[-_]KR$/i.test(v.lang))||items[0];
+  return preferred(local)||(location.protocol==='https:'?preferred(korean):undefined);
+}
+findVoice();
+Object.entries(lessons).forEach(([id,groups])=>{
+  const card=document.getElementById(id);
+  const player=card.querySelector('.player');
+  const section=player.querySelector('select');
+  const hiddenTest=['dict6','test'].includes(id);
+  const listen=player.querySelector('.listen');
+  const again=player.querySelector('.again');
+  const next=player.querySelector('.next');
+  const status=player.querySelector('.voice');
+  const count=player.querySelector('.count');
+  let row=0,item=0,started=false;
+  function update(){
+    count.textContent='Element '+(item+1)+' von '+groups[row].length;
+    again.disabled=!started;
+    next.disabled=!started || (item===groups[row].length-1&&(hiddenTest||row===groups.length-1));
+    listen.textContent=started?'Lektion neu starten':'Anhören';
+    if(section)section.value=String(row);
+  }
+  function resetRow(){
+    stopVoice();
+    item=0;
+    row=section?Number(section.value):0;
+    started=false;
+    status.textContent='Tippe auf „Anhören“. Du hörst ein Element zweimal.';
+    if(hiddenTest)card.querySelector('details').open=false;
+    update();
+  }
+  function play(advance){
+    stopVoice();
+    if(hiddenTest)card.querySelector('details').open=false;
+    const voice=findVoice();
+    if(!voice){
+      status.textContent='Keine koreanische Stimme gefunden. Tippe noch einmal auf „Anhören“, installiere eine koreanische Stimme oder nutze „Prompt kopieren“.';
+      return;
+    }
+    if(advance){
+      if(item+1<groups[row].length)item++;
+      else if(!hiddenTest&&row+1<groups.length){row++; item=0}
+      else return;
+    }
+    const word=groups[row][item];
+    const phrase=/[.?!]$/.test(word)?word:word+'.';
+    const current={};
+    playing=current;
+    function failed(){
+      if(playing!==current)return;
+      stopVoice();
+      status.textContent='Kein Ton. Prüfe Lautstärke und koreanische Stimme. Tippe dann auf „Nochmal“ oder nutze „Prompt kopieren“.';
+    }
+    try{
+      const sound=new SpeechSynthesisUtterance(phrase+' '+phrase);
+      current.sound=sound;
+      sound.lang=voice.lang;
+      sound.voice=voice;
+      sound.rate=0.8;
+      sound.onerror=failed;
+      sound.onend=()=>{
+        if(playing!==current)return;
+        clearTimeout(current.timer);
+        playing=null;
+      };
+      current.timer=setTimeout(failed,30000);
+      started=true;
+      update();
+      if(hiddenTest){
+        if(!next.disabled)status.textContent='Schreibe, was du hörst. Tippe dann auf „Weiter“.';
+        else if(id==='dict6')status.textContent='Letztes Element. Schreibe fertig, bevor du die Lösung ansiehst.';
+        else if(row<groups.length-1)status.textContent='Letztes Element. Wähle dann den nächsten Teil.';
+        else status.textContent='Mache jetzt die Teile 4 und 5 auf Seite 121–122. Werte dann auf Seite 123–124 aus.';
+      }else{
+        const line=document.createElement('span');
+        line.lang='ko';
+        line.textContent=word;
+        status.replaceChildren(line);
+      }
+      if(voiceEngine.paused)voiceEngine.resume();
+      voiceEngine.speak(sound);
+    }catch(_){failed()}
+  }
+  if(section)section.addEventListener('change',resetRow);
+  listen.addEventListener('click',()=>{ if(started){if(section&&id!=='test')section.value='0';resetRow()} play(false) });
+  again.addEventListener('click',()=>play(false));
+  next.addEventListener('click',()=>play(true));
+  resetRow();
+  player.hidden=false;
+});
+window.addEventListener('pagehide',stopVoice);
+window.addEventListener('hashchange',stopVoice);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
+</script>
+<script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "86f1c8a3428a40";if(window.wcs) {wcs_do();}</script>
+</body></html>
