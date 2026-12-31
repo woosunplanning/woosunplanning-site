@@ -102,3 +102,29 @@ img{max-width:100%;display:block}
 .bookbox p{margin:6px 0}
 .notes{list-style:none;padding:0}
 .notes li{padding:16px 0;border-bottom:1px solid var(--line)}
+
+/* Featured release and purchase path */
+.release-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.release-actions .btn,.new-release-buy .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;line-height:1.35}
+.release-actions .btn:focus-visible,.new-release-buy .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.release-label{font-size:13px;color:var(--accent);font-weight:700;margin-bottom:4px}
+.release-purchase h2{font-size:18px;margin:0 0 8px}
+.release-purchase .buy{margin:0 0 20px}
+#featured-book,#purchase{scroll-margin-top:16px}
+@media (max-width:600px){
+  .release-hero{padding:24px 0 20px}
+  .release-hero h1{font-size:clamp(25px,7.2vw,30px);margin-bottom:10px}
+  .release-hero p{font-size:16px;line-height:1.55}
+  .release-actions{margin-top:14px}
+  .release-feature,.release-book{grid-template-columns:clamp(68px,22vw,118px) minmax(0,1fr);gap:12px 14px;align-items:start;padding:20px 0 28px}
+  .release-feature .release-body,.release-book .release-body{display:contents}
+  .release-feature .release-cover,.release-book .release-cover{grid-column:1;grid-row:1}
+  .release-feature .cover,.release-book .cover{width:100%;max-width:none}
+  .release-feature .release-intro,.release-book .release-intro{grid-column:2;grid-row:1}
+  .release-feature h2,.release-book h1{font-size:clamp(20px,5.6vw,25px);margin:4px 0 6px}
+  .release-feature .sub,.release-book .sub{font-size:14px;line-height:1.45;margin:0}
+  .release-feature .new-release-buy,.release-feature .release-summary,.release-book .release-purchase,.release-book .release-summary{grid-column:1/-1;margin:0}
+  .new-release-buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .new-release-buy .btn{padding:8px 6px;font-size:14px}
+  .release-purchase .buy{margin:0}
+}
